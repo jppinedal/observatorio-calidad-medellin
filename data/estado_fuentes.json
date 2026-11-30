@@ -1,0 +1,129 @@
+{
+  "fuentes": {
+    "adres_bdua": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2026-11-28",
+      "filas": 109,
+      "mensaje": null,
+      "meta": {},
+      "ultimo_exito": "2026-11-30T00:08:13+00:00",
+      "ultimo_intento": "2026-11-30T00:08:13+00:00"
+    },
+    "dane_eevv": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2026-07-31",
+      "filas": 76,
+      "mensaje": null,
+      "meta": {
+        "2024": "https://www.dane.gov.co/files/operaciones/EEVV/2026/6-feb-2026/anex-EEVV-DefuncionesNoFetalesCuadroUnificado-2024.xlsx",
+        "2025": "https://www.dane.gov.co/files/operaciones/EEVV/2026/24-sep-2026/anex-EEVV-DefuncionesNoFetalesCuadroUnificado-2025.xlsx",
+        "2026": "https://www.dane.gov.co/files/operaciones/EEVV/2026/24-sep-2026/anex-EEVV-DefuncionesNoFetalesCuadroAnoCorrido-2026pr.xlsx"
+      },
+      "ultimo_exito": "2026-11-30T00:12:08+00:00",
+      "ultimo_intento": "2026-11-30T00:12:08+00:00"
+    },
+    "dane_poblacion": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2026-06-30",
+      "filas": 27,
+      "mensaje": null,
+      "meta": {
+        "archivo": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/PPED-AreaMun-2018-2042_VP.xlsx"
+      },
+      "ultimo_exito": "2026-11-30T00:08:35+00:00",
+      "ultimo_intento": "2026-11-30T00:08:35+00:00"
+    },
+    "gis_comunas": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2022-12-31",
+      "filas": 242,
+      "mensaje": null,
+      "meta": {},
+      "ultimo_exito": "2026-11-30T00:08:59+00:00",
+      "ultimo_intento": "2026-11-30T00:08:59+00:00"
+    },
+    "gobant_materna": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2025-12-31",
+      "filas": 16,
+      "mensaje": null,
+      "meta": {},
+      "ultimo_exito": "2026-11-30T00:12:09+00:00",
+      "ultimo_intento": "2026-11-30T00:12:09+00:00"
+    },
+    "medata_aph": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2022-12-31",
+      "filas": 157,
+      "mensaje": null,
+      "meta": {},
+      "ultimo_exito": "2026-11-30T00:09:02+00:00",
+      "ultimo_intento": "2026-11-30T00:09:02+00:00"
+    },
+    "minsalud_pdf": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2025-12-31",
+      "filas": 161,
+      "mensaje": null,
+      "meta": {},
+      "ultimo_exito": "2026-11-30T00:10:11+00:00",
+      "ultimo_intento": "2026-11-30T00:10:11+00:00"
+    },
+    "reps_datos_abiertos": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2026-03-12",
+      "filas": 218,
+      "mensaje": null,
+      "meta": {},
+      "ultimo_exito": "2026-11-30T00:08:20+00:00",
+      "ultimo_intento": "2026-11-30T00:08:20+00:00"
+    },
+    "sispro_res256": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2026-09-30",
+      "filas": 24787,
+      "mensaje": null,
+      "meta": {
+        "Efectividad / DTS": "2026-11-27T15:40:55.29",
+        "Efectividad / IPS": "2026-10-20T16:37:31.613",
+        "Experiencia / IPS": "2026-11-27T15:31:46.883",
+        "Seguridad / IPS": "2026-11-27T15:48:04.45"
+      },
+      "ultimo_exito": "2026-11-30T00:35:10+00:00",
+      "ultimo_intento": "2026-11-30T00:35:10+00:00"
+    },
+    "supersalud_reclamos": {
+      "avisos": [],
+      "estado": "ok",
+      "fecha_corte_max": "2026-08-31",
+      "filas": 423,
+      "mensaje": null,
+      "meta": {
+        "informe_mensual": "https://docs.supersalud.gov.co/PortalWeb/ProteccionUsuario/EstadisticasPQRD/RQ-PQRD%20y%20solicitudes%20de%20informaci%C3%B3n%20Agosto%202026.xlsx",
+        "semestres": {
+          "2025-S2": {
+            "filas_origen": 1142605,
+            "id": "d36192e86d874296aeaf95cd1a53e904",
+            "modificado": 1777407775902
+          },
+          "2026-S1": {
+            "filas_origen": 1110972,
+            "id": "dcb2f8d4db22408b82b91dea61359d84",
+            "modificado": 1794500921741
+          }
+        }
+      },
+      "ultimo_exito": "2026-11-30T00:07:57+00:00",
+      "ultimo_intento": "2026-11-30T00:07:57+00:00"
+    }
+  }
+}

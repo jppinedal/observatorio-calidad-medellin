@@ -1,0 +1,467 @@
+{
+ "indicadores": {
+  "afiliados_bdua": {
+   "filas": 109,
+   "fecha_corte_max": "2026-11-28",
+   "fecha_corte_min": "2026-11-28",
+   "suprimidas": 6,
+   "con_detalle_ips": false
+  },
+  "ambulancias": {
+   "filas": 3,
+   "fecha_corte_max": "2022-11-05",
+   "fecha_corte_min": "2022-11-05",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "aph_meses_con_datos": {
+   "filas": 5,
+   "fecha_corte_max": "2022-12-31",
+   "fecha_corte_min": "2018-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "aph_registros": {
+   "filas": 5,
+   "fecha_corte_max": "2022-12-31",
+   "fecha_corte_min": "2018-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "aph_registros_comuna": {
+   "filas": 107,
+   "fecha_corte_max": "2022-12-31",
+   "fecha_corte_min": "2018-12-31",
+   "suprimidas": 4,
+   "con_detalle_ips": false
+  },
+  "aph_registros_finalizacion": {
+   "filas": 29,
+   "fecha_corte_max": "2022-12-31",
+   "fecha_corte_min": "2018-12-31",
+   "suprimidas": 2,
+   "con_detalle_ips": false
+  },
+  "aph_registros_naturaleza": {
+   "filas": 11,
+   "fecha_corte_max": "2022-12-31",
+   "fecha_corte_min": "2018-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "camas_cuidado_intensivo": {
+   "filas": 3,
+   "fecha_corte_max": "2022-11-05",
+   "fecha_corte_min": "2022-11-05",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "camas_total": {
+   "filas": 3,
+   "fecha_corte_max": "2022-11-05",
+   "fecha_corte_min": "2022-11-05",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "capacidad_instalada": {
+   "filas": 169,
+   "fecha_corte_max": "2022-11-05",
+   "fecha_corte_min": "2022-11-05",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "defunciones_en_institucion_pct": {
+   "filas": 4,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2024-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "encuesta_eps_experiencia_global": {
+   "filas": 134,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "encuesta_eps_recomendaria": {
+   "filas": 27,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "mortalidad_general_comuna": {
+   "filas": 242,
+   "fecha_corte_max": "2022-12-31",
+   "fecha_corte_min": "2012-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "mortalidad_general_defunciones": {
+   "filas": 9,
+   "fecha_corte_max": "2026-07-31",
+   "fecha_corte_min": "2024-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "mortalidad_general_tasa": {
+   "filas": 6,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2024-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "mortalidad_gran_causa_defunciones": {
+   "filas": 63,
+   "fecha_corte_max": "2026-07-31",
+   "fecha_corte_min": "2024-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "mortalidad_gran_causa_tasa": {
+   "filas": 42,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2024-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "mortalidad_materna": {
+   "filas": 16,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2019-12-31",
+   "suprimidas": 3,
+   "con_detalle_ips": false
+  },
+  "poblacion": {
+   "filas": 27,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2018-06-30",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_eps_macromotivo": {
+   "filas": 139,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 61,
+   "con_detalle_ips": false
+  },
+  "reclamos_eps_macromotivo_tasa": {
+   "filas": 80,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 22,
+   "con_detalle_ips": false
+  },
+  "reclamos_eps_total": {
+   "filas": 6,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_eps_total_tasa": {
+   "filas": 6,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_por_eps": {
+   "filas": 179,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 16,
+   "con_detalle_ips": false
+  },
+  "reclamos_por_eps_tasa": {
+   "filas": 110,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_por_macromotivo": {
+   "filas": 24,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_por_macromotivo_tasa": {
+   "filas": 24,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_por_motivo": {
+   "filas": 72,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_por_motivo_tasa": {
+   "filas": 72,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2025-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reclamos_tasa_oficial": {
+   "filas": 3,
+   "fecha_corte_max": "2026-08-31",
+   "fecha_corte_min": "2026-08-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reps_prestadores_ips": {
+   "filas": 12,
+   "fecha_corte_max": "2026-03-12",
+   "fecha_corte_min": "2026-03-12",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reps_prestadores_transporte": {
+   "filas": 8,
+   "fecha_corte_max": "2026-03-12",
+   "fecha_corte_min": "2026-03-12",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reps_sedes_ips": {
+   "filas": 12,
+   "fecha_corte_max": "2026-03-12",
+   "fecha_corte_min": "2026-03-12",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "reps_sedes_transporte": {
+   "filas": 8,
+   "fecha_corte_max": "2026-03-12",
+   "fecha_corte_min": "2026-03-12",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "res256_d12_mortalidad_materna": {
+   "filas": 4,
+   "fecha_corte_max": "2024-12-31",
+   "fecha_corte_min": "2021-12-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "res256_d13_mortalidad_infantil": {
+   "filas": 48,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-06-30",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "res256_p13_cesarea": {
+   "filas": 201,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2021-06-30",
+   "suprimidas": 100,
+   "con_detalle_ips": true
+  },
+  "res256_p14_mortalidad_perinatal": {
+   "filas": 228,
+   "fecha_corte_max": "2026-06-30",
+   "fecha_corte_min": "2021-06-30",
+   "suprimidas": 129,
+   "con_detalle_ips": true
+  },
+  "res256_p17_reingreso_ira": {
+   "filas": 215,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2021-06-30",
+   "suprimidas": 109,
+   "con_detalle_ips": true
+  },
+  "res256_p206_caidas_hospitalizacion": {
+   "filas": 564,
+   "fecha_corte_max": "2026-03-31",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 64,
+   "con_detalle_ips": true
+  },
+  "res256_p207_caidas_urgencias": {
+   "filas": 496,
+   "fecha_corte_max": "2026-03-31",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 111,
+   "con_detalle_ips": true
+  },
+  "res256_p208_caidas_consulta_externa": {
+   "filas": 3993,
+   "fecha_corte_max": "2026-03-31",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 378,
+   "con_detalle_ips": true
+  },
+  "res256_p209_caidas_apoyo_diagnostico": {
+   "filas": 4582,
+   "fecha_corte_max": "2026-03-31",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 315,
+   "con_detalle_ips": true
+  },
+  "res256_p210_eventos_medicamentos_hospitalizacion": {
+   "filas": 634,
+   "fecha_corte_max": "2026-03-31",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 132,
+   "con_detalle_ips": true
+  },
+  "res256_p211_eventos_medicamentos_urgencias": {
+   "filas": 496,
+   "fecha_corte_max": "2026-03-31",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 127,
+   "con_detalle_ips": true
+  },
+  "res256_p212_ulceras_presion": {
+   "filas": 564,
+   "fecha_corte_max": "2026-03-31",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 44,
+   "con_detalle_ips": true
+  },
+  "res256_p213_reingreso_urgencias_72h": {
+   "filas": 509,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2021-06-30",
+   "suprimidas": 147,
+   "con_detalle_ips": true
+  },
+  "res256_p214_reingreso_15d": {
+   "filas": 652,
+   "fecha_corte_max": "2025-12-31",
+   "fecha_corte_min": "2021-06-30",
+   "suprimidas": 224,
+   "con_detalle_ips": true
+  },
+  "res256_p215_cancelacion_cirugia": {
+   "filas": 507,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 33,
+   "con_detalle_ips": true
+  },
+  "res256_p310_triage2": {
+   "filas": 251,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 8,
+   "con_detalle_ips": true
+  },
+  "res256_p314_satisfaccion": {
+   "filas": 3644,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 34,
+   "con_detalle_ips": true
+  },
+  "res256_p314_satisfaccion_transporte": {
+   "filas": 69,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 0,
+   "con_detalle_ips": false
+  },
+  "res256_p315_recomendaria": {
+   "filas": 3589,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 38,
+   "con_detalle_ips": true
+  },
+  "res256_p31_cita_medicina_general": {
+   "filas": 1036,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 40,
+   "con_detalle_ips": true
+  },
+  "res256_p32_cita_odontologia": {
+   "filas": 689,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 16,
+   "con_detalle_ips": true
+  },
+  "res256_p33_cita_medicina_interna": {
+   "filas": 462,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 21,
+   "con_detalle_ips": true
+  },
+  "res256_p34_cita_pediatria": {
+   "filas": 425,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 27,
+   "con_detalle_ips": true
+  },
+  "res256_p35_cita_ginecologia": {
+   "filas": 431,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 13,
+   "con_detalle_ips": true
+  },
+  "res256_p36_cita_obstetricia": {
+   "filas": 211,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 6,
+   "con_detalle_ips": true
+  },
+  "res256_p37_cita_cirugia_general": {
+   "filas": 287,
+   "fecha_corte_max": "2026-09-30",
+   "fecha_corte_min": "2021-03-31",
+   "suprimidas": 8,
+   "con_detalle_ips": true
+  }
+ },
+ "fecha_corte_afiliados_para_tasas": "2026-11-28",
+ "archivos": {
+  "estado.json": 4108,
+  "geo/comunas.geojson": 84788,
+  "indicadores.json": 72248,
+  "ips/res256_p13_cesarea.json": 18512,
+  "ips/res256_p14_mortalidad_perinatal.json": 21094,
+  "ips/res256_p17_reingreso_ira.json": 19671,
+  "ips/res256_p206_caidas_hospitalizacion.json": 51779,
+  "ips/res256_p207_caidas_urgencias.json": 44648,
+  "ips/res256_p208_caidas_consulta_externa.json": 366105,
+  "ips/res256_p209_caidas_apoyo_diagnostico.json": 425539,
+  "ips/res256_p210_eventos_medicamentos_hospitalizacion.json": 58048,
+  "ips/res256_p211_eventos_medicamentos_urgencias.json": 44438,
+  "ips/res256_p212_ulceras_presion.json": 51697,
+  "ips/res256_p213_reingreso_urgencias_72h.json": 49909,
+  "ips/res256_p214_reingreso_15d.json": 64174,
+  "ips/res256_p215_cancelacion_cirugia.json": 43725,
+  "ips/res256_p310_triage2.json": 20555,
+  "ips/res256_p314_satisfaccion.json": 344260,
+  "ips/res256_p315_recomendaria.json": 338615,
+  "ips/res256_p31_cita_medicina_general.json": 92571,
+  "ips/res256_p32_cita_odontologia.json": 60658,
+  "ips/res256_p33_cita_medicina_interna.json": 40121,
+  "ips/res256_p34_cita_pediatria.json": 36186,
+  "ips/res256_p35_cita_ginecologia.json": 37368,
+  "ips/res256_p36_cita_obstetricia.json": 14643,
+  "ips/res256_p37_cita_cirugia_general.json": 23094,
+  "observatorio.parquet": 234207,
+  "series/contexto.json": 26864,
+  "series/mortalidad.json": 127169,
+  "series/oferta.json": 32516,
+  "series/percepcion_experiencia.json": 304396,
+  "series/seguridad_efectividad.json": 142229,
+  "series/urgencias_traslados.json": 56238
+ }
+}
