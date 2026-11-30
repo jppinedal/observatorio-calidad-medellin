@@ -1,5 +1,5 @@
 import { PortadaAnimada } from "@/componentes/inicio/PortadaAnimada";
-import { NoDisponible, Seccion, Semaforo, Tarjeta } from "@/componentes/ui/Bloques";
+import { ListaNoDisponible, Seccion, Semaforo, Tarjeta } from "@/componentes/ui/Bloques";
 import { Mosaico } from "@/componentes/visual/Mosaico";
 import { fecha } from "@/lib/formato";
 import { KPIS, PAGINAS } from "@/lib/secciones";
@@ -86,13 +86,7 @@ export default function Inicio() {
         titulo="Lo que no está disponible como dato abierto"
         descripcion="No se estima ni se rellena: se dice dónde buscar."
       >
-        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {catalogo().no_disponibles.map((dato) => (
-            <li key={dato.id}>
-              <NoDisponible dato={dato} />
-            </li>
-          ))}
-        </ul>
+        <ListaNoDisponible datos={catalogo().no_disponibles} />
       </Seccion>
     </>
   );

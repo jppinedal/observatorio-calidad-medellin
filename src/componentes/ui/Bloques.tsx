@@ -167,6 +167,23 @@ export function NoDisponible({ dato }: { dato: Ausencia }) {
   );
 }
 
+/** Varias ausencias juntas, en filas: lo mismo que `NoDisponible` ocupando menos. */
+export function ListaNoDisponible({ datos }: { datos: Ausencia[] }) {
+  return (
+    <ul className="grid overflow-hidden rounded-2xl border border-borde bg-superficie md:grid-cols-2">
+      {datos.map((dato) => (
+        <li key={dato.id} className="border-b border-borde p-4 md:odd:border-r">
+          <p className="text-sm font-semibold">{dato.nombre}</p>
+          <p className="mt-1 text-xs text-suave">{dato.mensaje}.</p>
+          <p className="mt-1 text-xs">
+            Fuente alternativa: <a href={dato.url}>{dato.alternativa}</a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Advertencia({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <div className="rounded-r-xl border-l-4 border-ambar bg-superficie p-4 text-sm">

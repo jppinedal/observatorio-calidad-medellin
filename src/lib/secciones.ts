@@ -26,9 +26,9 @@ export const KPIS: Kpi[] = [
   { indicador: "res256_p310_triage2", ruta: "/urgencias/", tono: "carmin", ancho: "lg:col-span-3", chispa: true },
   { indicador: "res256_p314_satisfaccion", ruta: "/experiencia/", tono: "papel", ancho: "lg:col-span-2", cien: true },
   { indicador: "res256_p315_recomendaria", ruta: "/experiencia/", tono: "papel", ancho: "lg:col-span-2", cien: true },
-  { indicador: "res256_p31_cita_medicina_general", ruta: "/seguridad/", tono: "ambar", ancho: "lg:col-span-2", chispa: true },
+  { indicador: "res256_p31_cita_medicina_general", ruta: "/seguridad/", tono: "papel", ancho: "lg:col-span-2", chispa: true },
   { indicador: "res256_p206_caidas_hospitalizacion", ruta: "/seguridad/", tono: "papel", ancho: "lg:col-span-2", chispa: true },
-  { indicador: "reclamos_tasa_oficial", ruta: "/experiencia/", tono: "grafito", ancho: "lg:col-span-2" },
+  { indicador: "reclamos_tasa_oficial", ruta: "/experiencia/", tono: "papel", ancho: "lg:col-span-2" },
   { indicador: "res256_d13_mortalidad_infantil", ruta: "/mortalidad/", tono: "papel", ancho: "lg:col-span-2", chispa: true },
   { indicador: "mortalidad_general_tasa", ruta: "/mortalidad/", tono: "tinta", ancho: "sm:col-span-2 lg:col-span-6" },
 ];
