@@ -1,9 +1,16 @@
 """Lectura de los formatos de cada fuente, con ejemplos inventados mínimos."""
 
+from datetime import datetime, timezone
+
+import polars as pl
 import pytest
 
+from etl import extract_dane
+from etl.common.catalogo import Catalogo
+from etl.common.contexto import Contexto
 from etl.common.periodos import corte_reps, periodo_sispro
 from etl.common.powerbi import decodificar
+from etl.config import MEDELLIN, Rutas
 from etl.extract_dane import elegir_archivo, leer_causas, leer_sitio
 from etl.extract_minsalud import filas_porcentajes, ips_por_departamento
 from etl.extract_sispro import enlaces, serie
@@ -141,3 +148,30 @@ def test_ips_por_departamento_valida_la_suma():
     assert ips_por_departamento(texto) == [("Antioquia", 3), ("Vaupés", 1)]
     with pytest.raises(RuntimeError):
         ips_por_departamento(texto.replace("Total 4", "Total 9"))
+
+
+def test_dane_conserva_los_anios_que_ya_no_relee(monkeypatch):
+    actual = datetime.now(timezone.utc).year
+    catalogo = Catalogo.cargar(Rutas().catalogo)
+
+    class Sesion:
+        def texto(self, url):
+            return '<a href="/cuadro.xlsx">cuadro</a>'
+
+    ctx = Contexto(rutas=Rutas(), catalogo=catalogo, sesion=Sesion())
+
+    def fila(anio, valor):
+        salida = ctx.constructor("dane_eevv", "https://ejemplo.test")
+        salida.agregar("mortalidad_general_defunciones", MEDELLIN, str(anio), f"{anio}-12-31", valor=valor)
+        return salida
+
+    ctx.previo = pl.concat([fila(actual - atras, 1).tabla() for atras in (4, 3, 2)])
+    monkeypatch.setattr(extract_dane, "elegir_archivo", lambda enlaces, anio: (enlaces[0], False))
+    monkeypatch.setattr(
+        extract_dane, "_procesar_anio",
+        lambda ctx, salida, anio, url, preliminar: salida.filas.extend(fila(anio, 2).filas),
+    )
+    tabla = extract_dane.extraer(ctx).sort("periodo")
+    assert tabla["periodo"].to_list() == [str(actual - atras) for atras in (4, 3, 2, 1, 0)]
+    assert tabla["valor"].to_list() == [1, 1, 2, 2, 2]  # lo releído reemplaza lo guardado
+

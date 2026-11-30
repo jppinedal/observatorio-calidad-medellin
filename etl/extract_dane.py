@@ -231,4 +231,6 @@ def extraer(ctx: Contexto) -> pl.DataFrame:
     if not procesados:
         raise RuntimeError("; ".join(errores))
     ctx.avisos.extend(errores)
+    if ctx.previo is not None:  # los años que ya no se vuelven a leer se quedan como estaban
+        tablas.append(ctx.previo.filter(pl.col("periodo").cast(pl.Int32) < actual - ANIOS_ATRAS))
     return pl.concat(tablas)
