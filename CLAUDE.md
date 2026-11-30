@@ -165,6 +165,11 @@ docs/           inventario, diccionario, mantenimiento y evidencia
   `docs/mantenimiento.md`: `tests/test_documentacion.py` lo comprueba.
 - No escribir años fijos en la web ni en los lectores: tomarlos de los datos.
 
+## Licencia
+
+Código con licencia MIT (`LICENSE`), elegida por el usuario. No cubre los datos ni los textos
+de las fuentes, que conservan sus condiciones.
+
 ## Commits
 
 Pequeños, un tema por commit, en español y con prefijo: `feat`, `fix`, `docs`, `test`,

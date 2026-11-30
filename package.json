@@ -2,6 +2,7 @@
   "name": "observatorio-calidad-medellin",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Observatorio ciudadano de calidad de la atención hospitalaria en Medellín",
   "engines": {
     "node": "22.x"

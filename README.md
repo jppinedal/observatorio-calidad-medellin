@@ -274,8 +274,12 @@ agregar un indicador.
 
 ## Licencia
 
-El código todavía no tiene una licencia declarada: mientras no se elija una, se reservan
-todos los derechos. Los datos conservan la licencia de cada fuente.
+El código y la documentación propia se publican con la [licencia MIT](LICENSE): se pueden
+usar, cambiar y redistribuir conservando el aviso de autoría.
+
+La licencia MIT **no cubre los datos** de `data/` y `public/data/` ni los textos tomados de
+las fuentes, como las definiciones de las fichas técnicas. Cada uno conserva las condiciones
+de su fuente (ver «Fuentes y licencias»).
 
 ## Documentación
 

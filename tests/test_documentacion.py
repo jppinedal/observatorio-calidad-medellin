@@ -92,6 +92,13 @@ def test_las_reglas_con_numeros_coinciden_con_el_codigo(readme):
     assert f"con menos de {MIN_AFILIADOS_TASA:,}".replace(",", ".") in texto
 
 
+def test_la_licencia_del_codigo_es_la_declarada(readme):
+    assert leer(RAIZ / "LICENSE").startswith("MIT License")
+    assert json.loads(leer(RAIZ / "package.json"))["license"] == "MIT"
+    seccion = " ".join(readme.split("## Licencia")[1].split("\n## ")[0].split())
+    assert "[licencia MIT](LICENSE)" in seccion and "**no cubre los datos**" in seccion
+
+
 def test_la_guia_de_mantenimiento_cubre_cada_fuente():
     guia = leer(RAIZ / "docs" / "mantenimiento.md")
     for extractor in run.EXTRACTORES:
