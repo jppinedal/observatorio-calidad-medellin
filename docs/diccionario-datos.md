@@ -6,7 +6,8 @@
 ## Cómo leer los datos
 
 - Valor vacío con `suprimido = true`: oculto por privacidad. No es cero.
-- Valor vacío con `suprimido = false`: no se puede calcular (la mortalidad de la comuna «sin información» no tiene población).
+- Valor vacío con `suprimido = false`: no se puede calcular (la mortalidad de la comuna «sin información» no tiene población) o, en el detalle con `n_excluidos = 1`, el reporte se excluyó.
+- En las proporciones de la Res. 256 los totales excluyen los reportes con numerador mayor que el denominador; `n_excluidos` dice cuántos. La regla no detecta otros errores de reporte.
 - Un periodo que no aparece es un periodo sin reporte. No es cero.
 - No sume ni promedie tasas: vuelva a dividir la suma de numeradores por la de denominadores.
 - En un desglose con celdas ocultas, la suma de las partes no alcanza el total.
@@ -51,7 +52,8 @@ Archivos: `observatorio.parquet`, `series/<dimensión>.json`, `ips/<indicador>.j
 | `url_fuente` | texto | sí | Página, informe o archivo del que sale la cifra. |
 | `eps_codigo` | texto | no | Código de la EPS en Supersalud y BDUA; une reclamos con afiliados. La encuesta no lo trae. |
 | `categoria` | texto | no | Desglose: causa de muerte, motivo de reclamo, tipo de capacidad, naturaleza jurídica, finalización o respuesta. Vacío en totales. |
-| `n_reportantes` | entero | no | Cuántos prestadores, incluidos profesionales independientes, hay detrás de un total por territorio de la Res. 256. Vacío en las demás filas. |
+| `n_reportantes` | entero | no | Cuántos prestadores, incluidos profesionales independientes, entran en un total por territorio de la Res. 256, sin contar los excluidos. Vacío en las demás filas. |
+| `n_excluidos` | entero | no | Reportes excluidos por tener numerador mayor que el denominador (proporciones de la Res. 256). En un total, cuántos; en el detalle por institución, `1` si ese reporte se excluyó y queda sin cifras. Vacío donde la regla no aplica. |
 | `suprimido` | lógico | sí | `true` si la cifra se ocultó por privacidad o para que otra no se deduzca. |
 
 ## Directorio de instituciones
@@ -264,6 +266,7 @@ Este diccionario en forma estructurada.
 | `notas` | Advertencias de lectura. |
 | `quiebre_serie` | `{desde, nota}`: a partir de ese periodo la serie no es comparable. |
 | `desgloses` | Columnas cuyas partes suman un total; guían la supresión complementaria. |
+| `excluye_imposibles` | `true` si se excluyen los reportes con numerador mayor que el denominador. |
 
 ## Tablas extraídas de PDF (`data/pdf_csv/`)
 
@@ -331,7 +334,7 @@ Expresa la proporción de reingresos de pacientes hospitalizados en menos de 15 
 - **Serie:** 2021-06 a 2025-12 (último corte 2025-12-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=111)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Reingreso a urgencias en menos de 72 horas
 
@@ -349,7 +352,7 @@ Expresa la proporción de pacientes atendidos en urgencias que reingresan al mis
 - **Serie:** 2021-06 a 2025-12 (último corte 2025-12-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=110)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Caídas de pacientes en hospitalización
 
@@ -367,7 +370,7 @@ Es un estimador de las caídas de pacientes en hospitalización en un mes de seg
 - **Serie:** 2021-03 a 2026-03 (último corte 2026-03-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=103)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Caídas de pacientes en urgencias
 
@@ -385,7 +388,7 @@ Es un estimador de las caídas de pacientes en urgencias en un mes de seguimient
 - **Serie:** 2021-03 a 2026-03 (último corte 2026-03-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=104)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Caídas de pacientes en consulta externa
 
@@ -403,7 +406,7 @@ Es un estimador de las caídas de pacientes en consulta externa en un mes de seg
 - **Serie:** 2021-03 a 2026-03 (último corte 2026-03-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=105)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Caídas en apoyo diagnóstico y terapéutico
 
@@ -421,7 +424,7 @@ Es un estimador de las caídas de pacientes en Apoyo Diagnóstico y Complementac
 - **Serie:** 2021-03 a 2026-03 (último corte 2026-03-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=106)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Eventos adversos por medicamentos en hospitalización
 
@@ -439,7 +442,7 @@ Expresa el número de eventos adversos relacionados con la administración de me
 - **Serie:** 2021-03 a 2026-03 (último corte 2026-03-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=107)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Cortes nacionales atípicos en 2023-09 y 2024-03. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Eventos adversos por medicamentos en urgencias
 
@@ -457,7 +460,7 @@ Expresa el número de eventos adversos relacionados con la administración de me
 - **Serie:** 2021-03 a 2026-03 (último corte 2026-03-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=108)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Corte nacional atípico en 2024-12. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Úlceras por presión
 
@@ -475,7 +478,7 @@ Expresa el número de pacientes hospitalizados que durante su permanencia desarr
 - **Serie:** 2021-03 a 2026-03 (último corte 2026-03-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=109)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Cancelación de cirugía programada
 
@@ -492,7 +495,7 @@ Expresa la proporción de cirugías programadas en quirófano que son canceladas
 - **Desglose:** ninguno.
 - **Serie:** 2021-03 a 2026-09 (último corte 2026-09-30).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=112)
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Reingreso por infección respiratoria aguda en menores de 5 años
 
@@ -510,7 +513,7 @@ Expresa la proporción de reingreso hospitalario por IRA en menores de 5 años, 
 - **Serie:** 2021-S1 a 2025-12 (último corte 2025-12-31).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=78)
 - ⚠️ **Quiebre de serie desde 2025-01:** En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores.
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Partos por cesárea
 
@@ -527,7 +530,7 @@ Expresa la proporción de nacimientos por cesárea en la Institución Prestadora
 - **Desglose:** ninguno.
 - **Serie:** 2021-S1 a 2026-06 (último corte 2026-06-30).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=74)
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Espera en urgencias para pacientes Triage II
 
@@ -682,7 +685,7 @@ Expresa la relación entre de defunciones de fetos de 22 semanas completas (154 
 - **Desglose:** ninguno.
 - **Serie:** 2021-S1 a 2026-06 (último corte 2026-06-30).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=75)
-- **Notas:** Se asigna a la IPS que atiende, no al municipio de residencia. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Se asigna a la IPS que atiende, no al municipio de residencia. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Mortalidad infantil (menores de 1 año)
 
@@ -852,7 +855,7 @@ Expresa la proporción de usuarios satisfechos con los servicios recibidos en la
 - **Desglose:** ninguno.
 - **Serie:** 2021-03 a 2026-09 (último corte 2026-09-30).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=127)
-- **Notas:** Solo las sedes de transporte especial que reportan, cruzadas por código con el REPS vigente. En Medellín son pocas. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Solo las sedes de transporte especial que reportan, cruzadas por código con el REPS vigente. En Medellín son pocas. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Registros de atención prehospitalaria
 
@@ -952,7 +955,7 @@ Expresa la proporción de usuarios satisfechos con los servicios recibidos en la
 - **Desglose:** ninguno.
 - **Serie:** 2021-03 a 2026-09 (último corte 2026-09-30).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=127)
-- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Usuarios que recomendarían su IPS
 
@@ -969,7 +972,7 @@ Expresa la proporción de usuarios que recomendaría su IPS a familiares y amigo
 - **Desglose:** ninguno.
 - **Serie:** 2021-03 a 2026-09 (último corte 2026-09-30).
 - **Fuente:** `sispro_res256`. [Ficha técnica oficial](https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=128)
-- **Notas:** Corte nacional atípico en 2024-09. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.
+- **Notas:** Corte nacional atípico en 2024-09. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.
 
 ### Tasa oficial de reclamos en salud
 

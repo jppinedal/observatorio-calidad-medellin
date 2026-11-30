@@ -122,7 +122,13 @@
      "columna": "n_reportantes",
      "tipo": "entero",
      "obligatoria": false,
-     "descripcion": "Cuántos prestadores, incluidos profesionales independientes, hay detrás de un total por territorio de la Res. 256. Vacío en las demás filas."
+     "descripcion": "Cuántos prestadores, incluidos profesionales independientes, entran en un total por territorio de la Res. 256, sin contar los excluidos. Vacío en las demás filas."
+    },
+    {
+     "columna": "n_excluidos",
+     "tipo": "entero",
+     "obligatoria": false,
+     "descripcion": "Reportes excluidos por tener numerador mayor que el denominador (proporciones de la Res. 256). En un total, cuántos; en el detalle por institución, `1` si ese reporte se excluyó y queda sin cifras. Vacío donde la regla no aplica."
     },
     {
      "columna": "suprimido",
@@ -321,7 +327,8 @@
  },
  "reglas": [
   "Valor vacío con `suprimido = true`: oculto por privacidad. No es cero.",
-  "Valor vacío con `suprimido = false`: no se puede calcular (la mortalidad de la comuna «sin información» no tiene población).",
+  "Valor vacío con `suprimido = false`: no se puede calcular (la mortalidad de la comuna «sin información» no tiene población) o, en el detalle con `n_excluidos = 1`, el reporte se excluyó.",
+  "En las proporciones de la Res. 256 los totales excluyen los reportes con numerador mayor que el denominador; `n_excluidos` dice cuántos. La regla no detecta otros errores de reporte.",
   "Un periodo que no aparece es un periodo sin reporte. No es cero.",
   "No sume ni promedie tasas: vuelva a dividir la suma de numeradores por la de denominadores.",
   "En un desglose con celdas ocultas, la suma de las partes no alcanza el total.",

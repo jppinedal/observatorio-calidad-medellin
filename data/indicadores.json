@@ -78,9 +78,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=111",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -104,9 +105,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=110",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -130,9 +132,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=103",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -156,9 +159,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=104",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -182,9 +186,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=105",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -208,9 +213,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=106",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -234,9 +240,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Cortes nacionales atípicos en 2023-09 y 2024-03. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=107",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -260,9 +267,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Corte nacional atípico en 2024-12. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=108",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -286,9 +294,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=109",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -308,9 +317,10 @@
       "denominador": "Número total de cirugías programadas",
       "unidad_ficha": "Por 100 (%)",
       "periodicidad_ficha": "Semestral",
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=112",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -334,9 +344,10 @@
         "desde": "2025-01",
         "nota": "En 2025 el denominador nacional cambia de escala sin explicación oficial: no comparar con periodos anteriores."
       },
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=78",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -356,9 +367,10 @@
       "denominador": "Total de nacidos vivos",
       "unidad_ficha": "Por 100 (%)",
       "periodicidad_ficha": "Semestral",
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=74",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -378,9 +390,10 @@
       "denominador": "Número total de nacidos vivos más el número de muertes fetales con 22 semanas completas (154 días) de gestación o con 500 gramos o más de peso",
       "unidad_ficha": "Por 1.000 nacimientos",
       "periodicidad_ficha": "Anual",
-      "notas": "Se asigna a la IPS que atiende, no al municipio de residencia. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Se asigna a la IPS que atiende, no al municipio de residencia. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=75",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -403,6 +416,7 @@
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=123",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -425,6 +439,7 @@
       "notas": "Corte nacional atípico en 2025-09. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=114",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -447,6 +462,7 @@
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=115",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -469,6 +485,7 @@
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=116",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -491,6 +508,7 @@
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=117",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -513,6 +531,7 @@
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=118",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -535,6 +554,7 @@
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=119",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -557,6 +577,7 @@
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=120",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -576,9 +597,10 @@
       "denominador": "Número de usuarios que respondieron la pregunta",
       "unidad_ficha": "Por 100 (%)",
       "periodicidad_ficha": "Semestral",
-      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=127",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -598,9 +620,10 @@
       "denominador": "Número de usuarios que respondieron la pregunta",
       "unidad_ficha": "Por 100 (%)",
       "periodicidad_ficha": "Semestral",
-      "notas": "Corte nacional atípico en 2024-09. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Corte nacional atípico en 2024-09. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=128",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -620,9 +643,10 @@
       "denominador": "Número de usuarios que respondieron la pregunta",
       "unidad_ficha": "Por 100 (%)",
       "periodicidad_ficha": "Semestral",
-      "notas": "Solo las sedes de transporte especial que reportan, cruzadas por código con el REPS vigente. En Medellín son pocas. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Solo las sedes de transporte especial que reportan, cruzadas por código con el REPS vigente. En Medellín son pocas. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados. Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador, porque no son posibles; cada cifra indica cuántos se excluyeron.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=127",
       "ficha_oficial": true,
+      "excluye_imposibles": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -645,6 +669,7 @@
       "notas": "SISPRO no documenta la ventana de cálculo de cada corte trimestral. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=13",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -667,6 +692,7 @@
       "notas": "",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=12",
       "ficha_oficial": true,
+      "excluye_imposibles": false,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
