@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { PinBotiquin } from "@/componentes/infografia/PinBotiquin";
 import { Insignia } from "@/componentes/ui/Bloques";
 import { Selector } from "@/componentes/ui/Selector";
 import { buscarSedes } from "@/lib/busqueda";
@@ -9,6 +10,7 @@ import { expandir } from "@/lib/compacto";
 import { numero } from "@/lib/formato";
 import type { Compacto, Ficha, FichaSede, Sede } from "@/lib/tipos";
 
+import { DondeQueda } from "./DondeQueda";
 import { DatosDeSede, ReportesDeSede, type Referencia } from "./FichaDeSede";
 
 const PASO = 20;
@@ -97,19 +99,22 @@ export function Buscador({
   return (
     <div className="space-y-6">
       <section aria-label="Búsqueda de sedes" className="space-y-4">
-        <div className="tono-carmin rounded-2xl p-5 sm:p-6">
-          <label htmlFor={idTexto} className="antetitulo block">
-            Nombre, código o dirección
-          </label>
-          <input
-            id={idTexto}
-            type="search"
-            value={texto}
-            onChange={(e) => filtrar(setTexto)(e.target.value)}
-            autoComplete="off"
-            placeholder="Escriba el nombre de una clínica u hospital"
-            className="mt-2 min-h-14 w-full rounded-full border-0 bg-superficie px-6 text-lg text-texto placeholder:text-suave"
-          />
+        <div className="tono-carmin flex items-center gap-4 rounded-2xl p-5 sm:p-6">
+          <PinBotiquin className="hidden h-20 w-16 shrink-0 drop-shadow-lg sm:block" />
+          <div className="min-w-0 flex-1">
+            <label htmlFor={idTexto} className="antetitulo block">
+              Nombre, código o dirección
+            </label>
+            <input
+              id={idTexto}
+              type="search"
+              value={texto}
+              onChange={(e) => filtrar(setTexto)(e.target.value)}
+              autoComplete="off"
+              placeholder="Escriba el nombre de una clínica u hospital"
+              className="mt-2 min-h-14 w-full rounded-full border-0 bg-superficie px-6 text-lg text-texto placeholder:text-suave"
+            />
+          </div>
         </div>
         <div className="flex flex-wrap gap-6">
           <Selector
@@ -152,14 +157,17 @@ export function Buscador({
                   type="button"
                   onClick={() => elegir(s.codigo_habilitacion)}
                   aria-current={s.codigo_habilitacion === elegida ? "true" : undefined}
-                  className="w-full rounded-2xl border border-l-4 border-borde bg-superficie p-3 text-left text-sm transition-colors hover:border-l-carmin hover:bg-realce aria-current:border-l-carmin aria-current:bg-realce"
+                  className="group flex w-full items-start gap-3 rounded-2xl border border-l-4 border-borde bg-superficie p-3 text-left text-sm transition-colors hover:border-l-carmin hover:bg-realce aria-current:border-l-carmin aria-current:bg-realce"
                 >
-                  <span className="block font-semibold break-words">{s.nombre_sede}</span>
-                  <span className="block text-suave">{s.direccion ?? "Sin dirección"}</span>
-                  <span className="mt-1.5 flex flex-wrap gap-1">
-                    <Insignia>{s.naturaleza_juridica ?? "Sin dato"}</Insignia>
-                    {s.es_ese && <Insignia>ESE</Insignia>}
-                    {s.clase !== "IPS" && <Insignia>Transporte</Insignia>}
+                  <PinBotiquin className="h-9 w-7 shrink-0 transition-transform group-hover:-translate-y-1 group-aria-current:-translate-y-1 group-aria-current:scale-125" />
+                  <span className="block min-w-0 flex-1">
+                    <span className="block font-semibold break-words">{s.nombre_sede}</span>
+                    <span className="block text-suave">{s.direccion ?? "Sin dirección"}</span>
+                    <span className="mt-1.5 flex flex-wrap gap-1">
+                      <Insignia>{s.naturaleza_juridica ?? "Sin dato"}</Insignia>
+                      {s.es_ese && <Insignia>ESE</Insignia>}
+                      {s.clase !== "IPS" && <Insignia>Transporte</Insignia>}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -174,19 +182,26 @@ export function Buscador({
 
         <section aria-label="Ficha de la sede" className="min-w-0 space-y-4">
           {!sede ? (
-            <p className="rounded-2xl border-2 border-dashed border-borde p-8 text-center text-suave">
-              {elegida && lista
-                ? "Esa sede no está en el registro vigente de Medellín."
-                : "Elija una sede de la lista para ver sus datos."}
-            </p>
+            <div className="tono-plano flex flex-col items-center gap-4 rounded-2xl p-8 text-center">
+              <PinBotiquin className="h-28 w-24 drop-shadow-lg" />
+              <p className="rounded-full bg-superficie px-5 py-2 text-texto">
+                {elegida && lista
+                  ? "Esa sede no está en el registro vigente de Medellín."
+                  : "Elija una sede de la lista para ver sus datos."}
+              </p>
+            </div>
           ) : (
             <>
-              <div className="tono-tinta rounded-2xl border-t-8 border-t-carmin p-5">
-                <p className="antetitulo tenue">Ficha de la sede</p>
-                <h2 ref={titulo} tabIndex={-1} className="titular mt-2 text-2xl break-words sm:text-3xl">
-                  {sede.nombre_sede}
-                </h2>
+              <div className="tono-tinta flex items-center gap-4 rounded-2xl border-t-8 border-t-carmin p-5">
+                <PinBotiquin className="h-20 w-16 shrink-0" />
+                <div className="min-w-0">
+                  <p className="antetitulo tenue">Ficha de la sede</p>
+                  <h2 ref={titulo} tabIndex={-1} className="titular mt-2 text-2xl break-words sm:text-3xl">
+                    {sede.nombre_sede}
+                  </h2>
+                </div>
               </div>
+              <DondeQueda direccion={sede.direccion} />
               <DatosDeSede sede={sede} />
               {datos === undefined && <p aria-live="polite">Cargando la ficha…</p>}
               {datos === "error" && <p role="alert">No se pudo cargar la ficha de esta sede.</p>}
