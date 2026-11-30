@@ -66,5 +66,9 @@ class Rutas:
         return self.raiz / "data" / "tmp"
 
     @property
+    def diccionario(self) -> Path:
+        return self.raiz / "docs" / "diccionario-datos.md"
+
+    @property
     def publico(self) -> Path:
         return self.raiz / "public" / "data"

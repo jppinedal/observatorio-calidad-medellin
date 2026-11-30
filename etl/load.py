@@ -5,7 +5,9 @@
   directorio/*.json         instituciones de Medellín y su capacidad declarada
   descargas/*.zip           todos los datos en CSV
   observatorio.parquet      la tabla completa
-  indicadores.json, estado.json, geo/comunas.geojson, manifiesto.json
+  indicadores.json, diccionario.json, estado.json, geo/comunas.geojson, manifiesto.json
+
+Además escribe docs/diccionario-datos.md.
 
 Los JSON de datos usan {"comunes": {...}, "columnas": [...], "filas": [[...]]}: los nombres
 no se repiten y lo que es igual en todas las filas va una sola vez en «comunes».
@@ -22,6 +24,7 @@ from pathlib import Path
 
 import polars as pl
 
+from etl import diccionario
 from etl.common import directorio
 from etl.common.almacen import escribir_atomico
 from etl.config import Rutas
@@ -78,6 +81,7 @@ def _leeme(catalogo: dict) -> bytes:
     lineas += ["", "observatorio.csv: indicadores en formato largo. suprimido=true significa oculto",
                "por privacidad; un valor vacío sin esa marca significa que no hay dato.",
                "indicadores.csv: ficha de cada indicador.",
+               "diccionario.csv: tipo y significado de cada columna.",
                "ips.csv y capacidad_sedes.csv: instituciones de Medellín (REPS).", "", "Fuentes y licencias:"]
     for fuente in catalogo.get("fuentes", {}).values():
         lineas.append(f"- {fuente['nombre']} | {fuente['licencia']} | {fuente['url']}")
@@ -92,6 +96,7 @@ def paquete_csv(df: pl.DataFrame, catalogo: dict, tablas: dict[str, pl.DataFrame
         schema={c: pl.String for c in COLUMNAS_FICHA},
     )
     contenidos = {"observatorio.csv": como_csv(df), "indicadores.csv": como_csv(fichas),
+                  "diccionario.csv": como_csv(diccionario.tabla_de_columnas()),
                   "LEEME.txt": _leeme(catalogo)}
     contenidos.update({f"{nombre}.csv": como_csv(tabla) for nombre, tabla in tablas.items()})
     return comprimir(contenidos)
@@ -153,6 +158,9 @@ def publicar(df: pl.DataFrame, rutas: Rutas) -> list[str]:
         escribir(f"directorio/{nombre}.json", como_json(tabla))
     catalogo = json.loads(rutas.catalogo.read_text(encoding="utf-8"))
     escribir_binario(ZIP_CSV, paquete_csv(df, catalogo, tablas))
+    descripcion = diccionario.construir(df, catalogo)
+    escribir("diccionario.json", json.dumps(descripcion, ensure_ascii=False, indent=1) + "\n")
+    escribir_atomico(rutas.diccionario, diccionario.a_markdown(descripcion, catalogo))
 
     escribir("indicadores.json", rutas.catalogo.read_text(encoding="utf-8"))
     if rutas.estado.exists():
