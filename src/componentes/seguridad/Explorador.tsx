@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { SerieIndicador } from "@/componentes/graficas/SerieIndicador";
+import { SillaEspera } from "@/componentes/infografia/Iconos";
+import { Sillas } from "@/componentes/infografia/Sillas";
 import { Cifra, Semaforo } from "@/componentes/ui/Bloques";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Tabla } from "@/componentes/ui/Tabla";
@@ -46,15 +48,16 @@ export function Explorador({
   return (
     <>
       <div className="space-y-3">
-        <div role="group" aria-label="Tema" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Tema" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {grupos.map((g) => (
             <button
               key={g.titulo}
               type="button"
               aria-pressed={g.titulo === grupo.titulo}
               onClick={() => elegir(g.indicadores[0])}
-              className="pildora text-base"
+              className="puesto"
             >
+              <SillaEspera className="size-12" />
               {g.titulo}
             </button>
           ))}
@@ -88,6 +91,7 @@ export function Explorador({
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-suave">{ficha.definicion}</p>
         </div>
+        <Sillas key={elegido} ficha={ficha} filas={filas} />
         <div className="grid gap-4 lg:grid-cols-[20rem_1fr]">
           <div className="space-y-3">
             <Mosaico key={elegido} ficha={ficha} filas={filas} tono="tinta" titulo="Cifra más reciente" />
