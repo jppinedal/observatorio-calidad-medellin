@@ -13,9 +13,9 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
 | F0 | Inventario de datos (`docs/data-inventory.md`) | Aprobada |
 | F1 | ETL y pruebas | Aprobada |
 | F2 | Diccionario de datos (`docs/diccionario-datos.md`) | Aprobada |
-| F3 | Frontend | En revisión |
-| F4 | CI/CD y despliegue | Pendiente (el workflow del ETL ya existe) |
-| F5 | README y documentación | Pendiente (hay `etl/README.md`) |
+| F3 | Frontend | Aprobada |
+| F4 | CI/CD y despliegue | En revisión (sin subir ni probar en GitHub) |
+| F5 | README y documentación | Pendiente (`README.md` ya explica el despliegue) |
 
 ## Reglas de datos
 
@@ -56,10 +56,13 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
   Seguridad y efectividad; Mortalidad (series y mapa por comuna); Urgencias y traslados;
   Experiencia del usuario (satisfacción y PQRD por EPS); Buscador de IPS (indicadores y
   servicios REPS de cada IPS); Metodología y fuentes (descarga CSV de todos los datos).
-- **CI** (`.github/workflows/`): mensual y `workflow_dispatch`; corre ETL y pruebas, hace
-  commit de los datos y dispara el redeploy. Sin cron ni funciones serverless del hosting.
-- **Despliegue** (F4): Vercel Hobby (`vercel.json`) y Azure Static Web Apps Free
-  (`staticwebapp.config.json` y workflow), explicados en el README.
+- **CI** (`.github/workflows/`): `ci.yml` prueba cada cambio; `etl.yml`, mensual y manual,
+  corre ETL y pruebas, compila la web con los datos nuevos, hace commit y llama a
+  `azure.yml`. Sin cron ni funciones serverless del hosting.
+- **Despliegue**: Vercel Hobby (`vercel.json`, publica cada cambio de `main`) y Azure Static
+  Web Apps Free (`staticwebapp.config.json` y `azure.yml`, solo con el secreto del token),
+  explicados en el README. Las cabeceras de ambos deben coincidir (hay una prueba) y el
+  servidor local las envía. Node 22 en `.nvmrc` y `engines`.
 - Sin secretos en el repositorio. `SOCRATA_APP_TOKEN` va en entorno o en GitHub Secrets.
 
 ## Comandos
@@ -84,7 +87,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m etl.herramientas.generar_catalogo
 ```
 
-Web (Node 22.12 o posterior):
+Web (Node 22, 22.12 o posterior):
 
 ```powershell
 npm ci
@@ -124,7 +127,7 @@ public/fichas/  una ficha por sede para el buscador (generada al compilar, sin v
 src/app/        una carpeta por página
 src/componentes/  marco/, ui/, graficas/, mapa/ y uno por página con interacción
 src/lib/        lectura, formato, series, semáforo y mapa; sin interfaz y con pruebas
-scripts/        preparar-datos, corregir-export y servidor local
+scripts/        preparar-datos, corregir-export, servidor local y prueba del despliegue
 tests/          pruebas de Python, sin acceso a la red
 docs/           inventario y evidencia
 ```
@@ -177,4 +180,8 @@ Pequeños, un tema por commit, en español y con prefijo: `feat`, `fix`, `docs`,
   evalúa sobre la suma del prestador, nunca fila por fila.
 - Next 16 en Windows exporta mal los archivos de precarga: `scripts/corregir-export.mjs`
   los renombra después de compilar.
+- Vercel Hobby solo despliega commits del dueño: el commit mensual lo firma el bot salvo
+  que se defina la variable `AUTOR_DE_DATOS`. Sin probar contra Vercel.
+- Los push hechos con `GITHUB_TOKEN` no disparan flujos: por eso `etl.yml` llama a
+  `azure.yml` con el commit nuevo.
 - Next 16 no tiene `next lint`. Su documentación está en `node_modules/next/dist/docs/`.
