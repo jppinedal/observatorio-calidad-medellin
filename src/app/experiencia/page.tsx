@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
 
 import { Reclamos } from "@/componentes/experiencia/Reclamos";
-import { Barras } from "@/componentes/graficas/Barras";
-import { SERIE } from "@/componentes/graficas/Series";
+import { Encuesta } from "@/componentes/infografia/Encuesta";
+import { PortadaConsulta } from "@/componentes/infografia/PortadaConsulta";
+import { Satisfaccion } from "@/componentes/infografia/Satisfaccion";
 import { BloqueIndicador } from "@/componentes/ui/BloqueIndicador";
-import {
-  Advertencia,
-  NoDisponible,
-  Seccion,
-  textoCifra,
-  TituloPagina,
-} from "@/componentes/ui/Bloques";
+import { Advertencia, Corte, NoDisponible, Seccion, textoCifra } from "@/componentes/ui/Bloques";
 import { Desplegable } from "@/componentes/ui/Desplegable";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
 import { TablaCruzada } from "@/componentes/ui/TablaCruzada";
 import { Mosaico } from "@/componentes/visual/Mosaico";
+import { esTotal, ultima } from "@/lib/series";
 import { ficha, filasDeDimension, manifiesto, noDisponible } from "@/lib/servidor";
 
 export const metadata: Metadata = { title: "Experiencia del usuario" };
@@ -37,23 +33,53 @@ const SEMESTRALES = [
 
 const RESPUESTAS = ["Muy bueno", "Bueno", "Ni bueno ni malo", "Malo", "Muy malo"];
 
+const MEDIDAS = [
+  {
+    id: "res256_p314_satisfaccion",
+    nombre: "Satisfacción con la IPS",
+    carita: "calificaron bien su experiencia con la institución",
+  },
+  {
+    id: "res256_p315_recomendaria",
+    nombre: "Recomendaría la IPS",
+    carita: "recomendarían la institución",
+  },
+];
+
 export default function Experiencia() {
   const filas = filasDeDimension("percepcion_experiencia");
   const de = (...ids: string[]) => filas.filter((f) => ids.includes(f.indicador_id));
   const nombreEps = (eps: string | null) => eps ?? "Total nacional";
-  const recomendaria = de("encuesta_eps_recomendaria").sort((a, b) => (b.valor ?? 0) - (a.valor ?? 0));
+  const recomendaria = de("encuesta_eps_recomendaria");
+  const satisfaccion = ultima(filas, MEDIDAS[0].id, "05001");
   const experiencia = de("encuesta_eps_experiencia_global").sort((a, b) =>
     nombreEps(a.eps).localeCompare(nombreEps(b.eps), "es"),
   );
 
   return (
     <>
-      <TituloPagina rotulo="Personas" antetitulo="La voz de quienes usan el sistema" titulo="Experiencia del usuario">
+      <PortadaConsulta
+        titulo="Experiencia del usuario"
+        destacado={
+          satisfaccion && (
+            <div className="mt-6 space-y-1">
+              <p className="flex flex-wrap items-end gap-x-3">
+                <span className="cifra text-6xl sm:text-7xl">{textoCifra(satisfaccion)}</span>
+                <span className="max-w-56 pb-1 text-sm font-semibold">
+                  de satisfacción global con la IPS en Medellín, según las encuestas que reportan las
+                  propias instituciones
+                </span>
+              </p>
+              <Corte fila={satisfaccion} />
+            </div>
+          )
+        }
+      >
         <p>
           Qué reportan las instituciones sobre la satisfacción, qué reclamos radican las personas
           ante la Superintendencia de Salud y qué responde la encuesta nacional sobre las EPS.
         </p>
-      </TituloPagina>
+      </PortadaConsulta>
       <Indice secciones={SECCIONES} />
 
       <Seccion
@@ -61,8 +87,9 @@ export default function Experiencia() {
         titulo="Satisfacción con la IPS"
         descripcion="Encuestas que cada institución aplica a sus propios usuarios y reporta según la Resolución 256."
       >
-        <BloqueIndicador ficha={ficha("res256_p314_satisfaccion")} filas={filas} tono="carmin" cien />
-        <BloqueIndicador ficha={ficha("res256_p315_recomendaria")} filas={filas} tono="papel" cien />
+        <Satisfaccion medidas={MEDIDAS} filas={de(...MEDIDAS.map((m) => m.id)).filter(esTotal)} />
+        <BloqueIndicador ficha={ficha("res256_p314_satisfaccion")} filas={filas} tono="tinta" />
+        <BloqueIndicador ficha={ficha("res256_p315_recomendaria")} filas={filas} tono="papel" />
       </Seccion>
 
       <Seccion
@@ -95,16 +122,7 @@ export default function Experiencia() {
         <Advertencia titulo="Es nacional y habla de las EPS">
           No tiene cifras de Medellín ni de Antioquia, y no califica hospitales ni clínicas.
         </Advertencia>
-        <Barras
-          titulo="Usuarios que sí recomendarían su EPS"
-          unidad="Porcentaje de usuarios encuestados en todo el país"
-          series={[SERIE.colombia]}
-          grupos={recomendaria.map((f) => ({
-            clave: nombreEps(f.eps),
-            etiqueta: nombreEps(f.eps),
-            valores: [{ serie: SERIE.colombia, valor: f.valor, texto: textoCifra(f) }],
-          }))}
-        />
+        <Encuesta experiencia={experiencia} recomendaria={recomendaria} />
         <Desplegable titulo="Ver la experiencia global por EPS">
           <TablaCruzada
             titulo="Experiencia con la EPS en los últimos seis meses (% de usuarios)"

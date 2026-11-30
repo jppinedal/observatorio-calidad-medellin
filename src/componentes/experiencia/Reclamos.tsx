@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { Barras } from "@/componentes/graficas/Barras";
 import { SERIE, SERIES_TERRITORIOS } from "@/componentes/graficas/Series";
+import { CaritasPorGrupo } from "@/componentes/infografia/CaritasPorGrupo";
 import { Cifra, textoCifra } from "@/componentes/ui/Bloques";
 import { Desplegable } from "@/componentes/ui/Desplegable";
 import { Selector } from "@/componentes/ui/Selector";
@@ -80,7 +80,7 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
         {fecha(corteAfiliados)}, una foto posterior al semestre, y no se calcula con menos de 1.000
         afiliados. Una tasa alta indica más reclamos por afiliado, no mide la gravedad.
       </p>
-      <Barras
+      <CaritasPorGrupo
         titulo={`Reclamos por EPS, ${nombreSemestre}`}
         unidad={UNIDAD}
         series={[SERIE.medellin]}
@@ -119,7 +119,7 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
       </Desplegable>
 
       <h3 className="titular pt-4 text-2xl">Por motivo</h3>
-      <Barras
+      <CaritasPorGrupo
         titulo={`Reclamos por macromotivo, ${nombreSemestre}`}
         unidad={UNIDAD}
         series={SERIES_TERRITORIOS}
@@ -135,6 +135,22 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
       />
       <Desplegable titulo="Ver los motivos en detalle">
         <div className="space-y-6">
+          <Tabla
+            titulo={`${UNIDAD}, por macromotivo, ${nombreSemestre}`}
+            columnas={[
+              { titulo: "Macromotivo" },
+              ...TERRITORIOS.map((t) => ({ titulo: t.nombre, numerica: true })),
+            ]}
+            filas={categorias(macro).map((categoria) => ({
+              clave: categoria,
+              celdas: [
+                oracion(categoria),
+                ...TERRITORIOS.map((t) => (
+                  <Cifra key={t.clave} fila={buscar(macro, categoria, t.codigo)} conUnidad={false} />
+                )),
+              ],
+            }))}
+          />
           <Tabla
             titulo={`${UNIDAD}, por motivo general, ${nombreSemestre}`}
             columnas={[{ titulo: "Motivo" }, ...TERRITORIOS.map((t) => ({ titulo: t.nombre, numerica: true }))]}
