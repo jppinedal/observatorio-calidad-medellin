@@ -127,10 +127,10 @@
    "con_detalle_ips": false
   },
   "mortalidad_materna": {
-   "filas": 16,
+   "filas": 44,
    "fecha_corte_max": "2025-12-31",
-   "fecha_corte_min": "2019-12-31",
-   "suprimidas": 3,
+   "fecha_corte_min": "2005-12-31",
+   "suprimidas": 4,
    "con_detalle_ips": false
   },
   "poblacion": {
@@ -246,16 +246,16 @@
    "con_detalle_ips": false
   },
   "res256_d12_mortalidad_materna": {
-   "filas": 4,
+   "filas": 11,
    "fecha_corte_max": "2024-12-31",
-   "fecha_corte_min": "2021-12-31",
+   "fecha_corte_min": "2014-12-31",
    "suprimidas": 0,
    "con_detalle_ips": false
   },
   "res256_d13_mortalidad_infantil": {
-   "filas": 48,
+   "filas": 78,
    "fecha_corte_max": "2026-09-30",
-   "fecha_corte_min": "2021-06-30",
+   "fecha_corte_min": "2016-06-30",
    "suprimidas": 0,
    "con_detalle_ips": false
   },
@@ -430,7 +430,7 @@
  },
  "fecha_corte_afiliados_para_tasas": "2026-11-28",
  "archivos": {
-  "descargas/observatorio-csv.zip": 495985,
+  "descargas/observatorio-csv.zip": 497425,
   "directorio/capacidad_sedes.json": 64941,
   "directorio/ips.json": 183965,
   "estado.json": 4108,
@@ -459,9 +459,9 @@
   "ips/res256_p35_cita_ginecologia.json": 37368,
   "ips/res256_p36_cita_obstetricia.json": 14643,
   "ips/res256_p37_cita_cirugia_general.json": 23094,
-  "observatorio.parquet": 234207,
+  "observatorio.parquet": 236346,
   "series/contexto.json": 26864,
-  "series/mortalidad.json": 127169,
+  "series/mortalidad.json": 141137,
   "series/oferta.json": 32516,
   "series/percepcion_experiencia.json": 304396,
   "series/seguridad_efectividad.json": 142229,

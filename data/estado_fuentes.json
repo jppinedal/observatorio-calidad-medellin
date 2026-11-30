@@ -7,8 +7,8 @@
       "filas": 109,
       "mensaje": null,
       "meta": {},
-      "ultimo_exito": "2026-11-30T00:08:13+00:00",
-      "ultimo_intento": "2026-11-30T00:08:13+00:00"
+      "ultimo_exito": "2026-11-30T00:41:20+00:00",
+      "ultimo_intento": "2026-11-30T00:41:20+00:00"
     },
     "dane_eevv": {
       "avisos": [],
@@ -21,8 +21,8 @@
         "2025": "https://www.dane.gov.co/files/operaciones/EEVV/2026/24-sep-2026/anex-EEVV-DefuncionesNoFetalesCuadroUnificado-2025.xlsx",
         "2026": "https://www.dane.gov.co/files/operaciones/EEVV/2026/24-sep-2026/anex-EEVV-DefuncionesNoFetalesCuadroAnoCorrido-2026pr.xlsx"
       },
-      "ultimo_exito": "2026-11-30T00:12:08+00:00",
-      "ultimo_intento": "2026-11-30T00:12:08+00:00"
+      "ultimo_exito": "2026-11-30T00:41:39+00:00",
+      "ultimo_intento": "2026-11-30T00:41:39+00:00"
     },
     "dane_poblacion": {
       "avisos": [],
@@ -33,8 +33,8 @@
       "meta": {
         "archivo": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/PPED-AreaMun-2018-2042_VP.xlsx"
       },
-      "ultimo_exito": "2026-11-30T00:08:35+00:00",
-      "ultimo_intento": "2026-11-30T00:08:35+00:00"
+      "ultimo_exito": "2026-11-30T00:41:40+00:00",
+      "ultimo_intento": "2026-11-30T00:41:40+00:00"
     },
     "gis_comunas": {
       "avisos": [],
@@ -43,18 +43,18 @@
       "filas": 242,
       "mensaje": null,
       "meta": {},
-      "ultimo_exito": "2026-11-30T00:08:59+00:00",
-      "ultimo_intento": "2026-11-30T00:08:59+00:00"
+      "ultimo_exito": "2026-11-30T00:42:03+00:00",
+      "ultimo_intento": "2026-11-30T00:42:03+00:00"
     },
     "gobant_materna": {
       "avisos": [],
       "estado": "ok",
       "fecha_corte_max": "2025-12-31",
-      "filas": 16,
+      "filas": 44,
       "mensaje": null,
       "meta": {},
-      "ultimo_exito": "2026-11-30T00:12:09+00:00",
-      "ultimo_intento": "2026-11-30T00:12:09+00:00"
+      "ultimo_exito": "2026-11-30T00:41:41+00:00",
+      "ultimo_intento": "2026-11-30T00:41:41+00:00"
     },
     "medata_aph": {
       "avisos": [],
@@ -63,8 +63,8 @@
       "filas": 157,
       "mensaje": null,
       "meta": {},
-      "ultimo_exito": "2026-11-30T00:09:02+00:00",
-      "ultimo_intento": "2026-11-30T00:09:02+00:00"
+      "ultimo_exito": "2026-11-30T00:42:07+00:00",
+      "ultimo_intento": "2026-11-30T00:42:07+00:00"
     },
     "minsalud_pdf": {
       "avisos": [],
@@ -73,8 +73,8 @@
       "filas": 161,
       "mensaje": null,
       "meta": {},
-      "ultimo_exito": "2026-11-30T00:10:11+00:00",
-      "ultimo_intento": "2026-11-30T00:10:11+00:00"
+      "ultimo_exito": "2026-11-30T00:43:14+00:00",
+      "ultimo_intento": "2026-11-30T00:43:14+00:00"
     },
     "reps_datos_abiertos": {
       "avisos": [],
@@ -83,14 +83,14 @@
       "filas": 218,
       "mensaje": null,
       "meta": {},
-      "ultimo_exito": "2026-11-30T00:37:28+00:00",
-      "ultimo_intento": "2026-11-30T00:37:28+00:00"
+      "ultimo_exito": "2026-11-30T00:41:24+00:00",
+      "ultimo_intento": "2026-11-30T00:41:24+00:00"
     },
     "sispro_res256": {
       "avisos": [],
       "estado": "ok",
       "fecha_corte_max": "2026-09-30",
-      "filas": 24787,
+      "filas": 24824,
       "mensaje": null,
       "meta": {
         "Efectividad / DTS": "2026-11-27T15:40:55.29",
@@ -98,8 +98,8 @@
         "Experiencia / IPS": "2026-11-27T15:31:46.883",
         "Seguridad / IPS": "2026-11-27T15:48:04.45"
       },
-      "ultimo_exito": "2026-11-30T00:35:10+00:00",
-      "ultimo_intento": "2026-11-30T00:35:10+00:00"
+      "ultimo_exito": "2026-11-30T00:40:30+00:00",
+      "ultimo_intento": "2026-11-30T00:40:30+00:00"
     },
     "supersalud_reclamos": {
       "avisos": [],
@@ -122,8 +122,8 @@
           }
         }
       },
-      "ultimo_exito": "2026-11-30T00:07:57+00:00",
-      "ultimo_intento": "2026-11-30T00:07:57+00:00"
+      "ultimo_exito": "2026-11-30T00:41:15+00:00",
+      "ultimo_intento": "2026-11-30T00:41:15+00:00"
     }
   }
 }
