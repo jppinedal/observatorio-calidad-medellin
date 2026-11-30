@@ -14,8 +14,8 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
 | F1 | ETL y pruebas | Aprobada |
 | F2 | Diccionario de datos (`docs/diccionario-datos.md`) | Aprobada |
 | F3 | Frontend | Aprobada |
-| F4 | CI/CD y despliegue | En revisión (sin subir ni probar en GitHub) |
-| F5 | README y documentación | Pendiente (`README.md` ya explica el despliegue) |
+| F4 | CI/CD y despliegue | Aprobada (sin subir ni probar en GitHub) |
+| F5 | README y documentación (`README.md`, `docs/mantenimiento.md`) | En revisión |
 
 ## Reglas de datos
 
@@ -129,7 +129,7 @@ src/componentes/  marco/, ui/, graficas/, mapa/ y uno por página con interacci�
 src/lib/        lectura, formato, series, semáforo y mapa; sin interfaz y con pruebas
 scripts/        preparar-datos, corregir-export, servidor local y prueba del despliegue
 tests/          pruebas de Python, sin acceso a la red
-docs/           inventario y evidencia
+docs/           inventario, diccionario, mantenimiento y evidencia
 ```
 
 ## Convenciones de la web
@@ -161,6 +161,9 @@ docs/           inventario y evidencia
   `docs/diccionario-datos.md`.
 - Toda columna, código o archivo nuevo se describe en `etl/diccionario.py`.
 - Las pruebas no usan la red. Las que miran los datos publicados llevan la marca `datos`.
+- Al cambiar fuentes, páginas, comandos o lo no disponible, actualizar `README.md` y
+  `docs/mantenimiento.md`: `tests/test_documentacion.py` lo comprueba.
+- No escribir años fijos en la web ni en los lectores: tomarlos de los datos.
 
 ## Commits
 
