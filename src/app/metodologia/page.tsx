@@ -99,6 +99,10 @@ export default function Metodologia() {
                 "En los indicadores de la Resolución 256 son la suma de los numeradores dividida por la suma de los denominadores de quienes reportaron. Si cambia quién reporta, cambia la cifra.",
               ],
               [
+                "Reportes imposibles",
+                "En las proporciones de la Resolución 256 se excluyen los reportes con numerador mayor que el denominador, como más caídas que personas atendidas. Cada cifra indica cuántos se excluyeron. La regla solo detecta ese error: pueden quedar otros.",
+              ],
+              [
                 "Privacidad",
                 "Se ocultan los conteos entre 1 y 4, y las celdas que permitirían deducirlos. Los ceros se muestran. Solo aparecen con nombre las instituciones; los profesionales independientes cuentan en los totales.",
               ],

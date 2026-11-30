@@ -60,6 +60,16 @@ export function comparacionReciente(filas: Fila[], indicador: string): Comparaci
   };
 }
 
+/** Territorios en los que se excluyeron reportes por inconsistentes. */
+export function reportesExcluidos(
+  celdas: Partial<Record<ClaveTerritorio, Fila>>,
+): { nombre: string; reportes: number }[] {
+  return TERRITORIOS.flatMap((t) => {
+    const reportes = celdas[t.clave]?.n_excluidos ?? 0;
+    return reportes > 0 ? [{ nombre: t.nombre, reportes }] : [];
+  });
+}
+
 export interface Punto {
   periodo: string;
   fecha_corte: string;

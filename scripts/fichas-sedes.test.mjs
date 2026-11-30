@@ -20,6 +20,13 @@ describe("fichas por sede", () => {
     expect(fichas.get("050010000201")).toEqual({ indicadores: {}, capacidad: [] });
   });
 
+  it("marca los reportes excluidos por inconsistentes", () => {
+    const excluido = { ...indicadores[0], valor: null, numerador: null, denominador: null, n_excluidos: 1 };
+    const incluido = { ...indicadores[0], periodo: "2026-06", fecha_corte: "2026-06-30", n_excluidos: 0 };
+    const puntos = armarFichas(sedes, [], [excluido, incluido]).get("050010000101").indicadores.a;
+    expect(puntos.map((p) => p.excluido)).toEqual([true, false]);
+  });
+
   it("expande el JSON compacto", () => {
     expect(expandir({ comunes: { z: 1 }, columnas: ["a"], filas: [[2], [3]] })).toEqual([{ z: 1, a: 2 }, { z: 1, a: 3 }]);
   });

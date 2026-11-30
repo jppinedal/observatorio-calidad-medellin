@@ -2,8 +2,8 @@
 
 import { Advertencia, Cifra, Insignia } from "@/componentes/ui/Bloques";
 import { Tabla } from "@/componentes/ui/Tabla";
-import { periodo as textoPeriodo } from "@/lib/formato";
-import { datosDeLineas, serieComparada, TERRITORIOS, type Punto } from "@/lib/series";
+import { numero, periodo as textoPeriodo } from "@/lib/formato";
+import { datosDeLineas, reportesExcluidos, serieComparada, TERRITORIOS, type Punto } from "@/lib/series";
 import type { Ficha, Fila } from "@/lib/tipos";
 
 import { GraficaLineas } from "./GraficaLineas";
@@ -19,11 +19,16 @@ export function TablaDeSerie({
   tituloVisible?: boolean;
 }) {
   const presentes = TERRITORIOS.filter((t) => puntos.some((p) => p.celdas[t.clave]));
+  const conExcluidos = puntos.some((p) => reportesExcluidos(p.celdas).length > 0);
   return (
     <Tabla
       titulo={titulo}
       tituloVisible={tituloVisible}
-      columnas={[{ titulo: "Periodo" }, ...presentes.map((t) => ({ titulo: t.nombre, numerica: true }))]}
+      columnas={[
+        { titulo: "Periodo" },
+        ...presentes.map((t) => ({ titulo: t.nombre, numerica: true })),
+        ...(conExcluidos ? [{ titulo: "Reportes excluidos" }] : []),
+      ]}
       filas={[...puntos].reverse().map((p) => ({
         clave: p.periodo,
         celdas: [
@@ -31,6 +36,13 @@ export function TablaDeSerie({
             {textoPeriodo(p.periodo)} {p.preliminar && <Insignia>preliminar</Insignia>}
           </span>,
           ...presentes.map((t) => <Cifra key={t.clave} fila={p.celdas[t.clave]} conUnidad={false} />),
+          ...(conExcluidos
+            ? [
+                reportesExcluidos(p.celdas)
+                  .map((e) => `${e.nombre} ${numero(e.reportes)}`)
+                  .join(", ") || "Ninguno",
+              ]
+            : []),
         ],
       }))}
     />

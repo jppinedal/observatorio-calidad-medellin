@@ -8,7 +8,7 @@ import { fecha, marcaDeEje, numero, oracion, periodo, valorFormateado } from "./
 import { claseDe, cortes } from "./mapa";
 import { GRUPOS_SEGURIDAD, INDICADORES_SEDE, KPIS } from "./secciones";
 import { semaforo } from "./semaforo";
-import { comparacionReciente, datosDeLineas, serieComparada, ultima } from "./series";
+import { comparacionReciente, datosDeLineas, reportesExcluidos, serieComparada, ultima } from "./series";
 import type { Catalogo, Fila, Sede } from "./tipos";
 
 function fila(extra: Partial<Fila>): Fila {
@@ -16,7 +16,8 @@ function fila(extra: Partial<Fila>): Fila {
     indicador_id: "x", dimension: "d", fuente: "f", territorio_cod: "05001", territorio: "Medellín",
     ips_codigo_habilitacion: null, ips_nombre: null, eps: null, periodo: "2026-03", valor: 1,
     numerador: 1, denominador: 100, unidad: "%", fecha_corte: "2026-03-31", es_preliminar: false,
-    url_fuente: "u", eps_codigo: null, categoria: null, n_reportantes: null, suprimido: false,
+    url_fuente: "u", eps_codigo: null, categoria: null, n_reportantes: null, n_excluidos: null,
+    suprimido: false,
     ...extra,
   };
 }
@@ -97,6 +98,19 @@ describe("series", () => {
   it("no deja que una línea cruce un quiebre de serie", () => {
     const datos = datosDeLineas(serieComparada(filas, "x", "2025-01"), (p) => p);
     expect(datos.map((d) => [d.medellin_antes, d.medellin])).toEqual([[3, null], [null, 1], [null, null]]);
+  });
+
+  it("dice dónde se excluyeron reportes", () => {
+    const celdas = {
+      medellin: fila({ n_excluidos: 6 }),
+      antioquia: fila({ n_excluidos: 0 }),
+      colombia: fila({ n_excluidos: 40 }),
+    };
+    expect(reportesExcluidos(celdas)).toEqual([
+      { nombre: "Medellín", reportes: 6 },
+      { nombre: "Colombia", reportes: 40 },
+    ]);
+    expect(reportesExcluidos({ medellin: fila({}) })).toEqual([]);
   });
 
   it("sin quiebre usa una sola clave", () => {

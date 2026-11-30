@@ -4,7 +4,7 @@ import { semaforo } from "@/lib/semaforo";
 import { comparacionReciente } from "@/lib/series";
 import type { Ficha, Fila } from "@/lib/tipos";
 
-import { Cifra, Corte, Semaforo, Tarjeta } from "./Bloques";
+import { Cifra, Corte, Excluidos, Semaforo, Tarjeta } from "./Bloques";
 
 export function Comparacion({
   ficha,
@@ -50,6 +50,7 @@ export function Comparacion({
       </dl>
       <Semaforo estado={semaforo(datos.medellin, datos.colombia, ficha.sentido)} />
       <Corte fila={datos.medellin} />
+      <Excluidos celdas={datos} />
       {enlace && <p className="mt-auto text-sm">{enlace}</p>}
     </Tarjeta>
   );

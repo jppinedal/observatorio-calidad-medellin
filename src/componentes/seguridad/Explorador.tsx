@@ -66,7 +66,7 @@ export function Explorador({
             <Comparacion ficha={ficha} filas={filas} titulo="Cifra más reciente" />
             {reportantes != null && (
               <p className="text-sm text-suave">
-                {numero(reportantes)} prestadores de Medellín reportan ese periodo.
+                La cifra de Medellín usa los reportes de {numero(reportantes)} prestadores.
               </p>
             )}
             <FichaIndicador ficha={ficha} />

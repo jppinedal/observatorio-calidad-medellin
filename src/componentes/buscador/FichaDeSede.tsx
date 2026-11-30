@@ -50,6 +50,7 @@ export function ReportesDeSede({
   referencia: Referencia;
 }) {
   const presentes = indicadores.filter((id) => datos.indicadores[id]?.length);
+  const hayExcluidos = presentes.some((id) => datos.indicadores[id].some((p) => p.excluido));
   const capacidad = [...datos.capacidad].sort(
     (a, b) => a.grupo.localeCompare(b.grupo, "es") || a.descripcion.localeCompare(b.descripcion, "es"),
   );
@@ -68,6 +69,12 @@ export function ReportesDeSede({
             Son cifras autorreportadas. Con pocos casos cambian mucho y cada institución atiende
             pacientes distintos, así que no sirven para ordenar hospitales.
           </Advertencia>
+          {hayExcluidos && (
+            <p className="text-sm">
+              «Excluido»: ese reporte traía un numerador mayor que el denominador, lo que no es
+              posible. No se publican sus cifras ni entra en los totales.
+            </p>
+          )}
           <Tabla
             titulo="Último reporte de la sede, junto a Medellín y Colombia del mismo periodo"
             columnas={[
@@ -88,7 +95,11 @@ export function ReportesDeSede({
                     {nombre}
                     <span className="block text-xs text-suave">{unidad}</span>
                   </span>,
-                  <Cifra key="s" fila={{ ...ultimo, unidad }} conUnidad={false} />,
+                  ultimo.excluido ? (
+                    "Excluido"
+                  ) : (
+                    <Cifra key="s" fila={{ ...ultimo, unidad }} conUnidad={false} />
+                  ),
                   <Cifra key="m" fila={del?.medellin && { ...del.medellin, unidad }} conUnidad={false} />,
                   <Cifra key="c" fila={del?.colombia && { ...del.colombia, unidad }} conUnidad={false} />,
                   textoPeriodo(ultimo.periodo),
@@ -116,9 +127,13 @@ export function ReportesDeSede({
                         clave: p.periodo,
                         celdas: [
                           textoPeriodo(p.periodo),
-                          <Cifra key="v" fila={{ ...p, unidad: fichas[id].unidad }} conUnidad={false} />,
-                          conteo(p.numerador, p.suprimido),
-                          conteo(p.denominador, p.suprimido),
+                          p.excluido ? (
+                            "Excluido"
+                          ) : (
+                            <Cifra key="v" fila={{ ...p, unidad: fichas[id].unidad }} conUnidad={false} />
+                          ),
+                          conteo(p.numerador, p),
+                          conteo(p.denominador, p),
                         ],
                       }))}
                     />
@@ -147,7 +162,8 @@ export function ReportesDeSede({
   );
 }
 
-function conteo(valor: number | null, suprimido: boolean): string {
+function conteo(valor: number | null, punto: { suprimido: boolean; excluido: boolean }): string {
   if (valor !== null) return numero(valor, Number.isInteger(valor) ? 0 : 1);
-  return suprimido ? "Oculto" : "Sin dato";
+  if (punto.excluido) return "—";
+  return punto.suprimido ? "Oculto" : "Sin dato";
 }

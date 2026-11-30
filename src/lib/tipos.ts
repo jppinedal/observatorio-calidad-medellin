@@ -23,6 +23,8 @@ export interface Fila {
   eps_codigo: string | null;
   categoria: string | null;
   n_reportantes: number | null;
+  /** Reportes excluidos por traer numerador mayor que el denominador; null si no aplica. */
+  n_excluidos: number | null;
   suprimido: boolean;
 }
 
@@ -109,6 +111,8 @@ export interface PuntoSede {
   numerador: number | null;
   denominador: number | null;
   suprimido: boolean;
+  /** El reporte se excluyó por inconsistente y no trae cifras. */
+  excluido: boolean;
 }
 
 /** public/fichas/<código>.json, generado antes de compilar. */

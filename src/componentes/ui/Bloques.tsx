@@ -1,7 +1,8 @@
 /** Piezas básicas de la interfaz. */
 
-import { fecha, periodo as textoPeriodo, unidadVisible, valorFormateado } from "@/lib/formato";
+import { fecha, numero, periodo as textoPeriodo, unidadVisible, valorFormateado } from "@/lib/formato";
 import { ETIQUETAS, type Estado } from "@/lib/semaforo";
+import { reportesExcluidos } from "@/lib/series";
 import type { Fila, NoDisponible as Ausencia } from "@/lib/tipos";
 
 export function TituloPagina({ titulo, children }: { titulo: string; children?: React.ReactNode }) {
@@ -106,6 +107,18 @@ export function Corte({ fila }: { fila: Pick<Fila, "periodo" | "fecha_corte" | "
     <p className="text-sm text-suave">
       Periodo {textoPeriodo(fila.periodo)} · corte {fecha(fila.fecha_corte)}{" "}
       {fila.es_preliminar && <Insignia>Cifra preliminar</Insignia>}
+    </p>
+  );
+}
+
+/** Aviso de cuántos reportes se dejaron fuera de las cifras que se están viendo. */
+export function Excluidos({ celdas }: { celdas: Parameters<typeof reportesExcluidos>[0] }) {
+  const excluidos = reportesExcluidos(celdas);
+  if (excluidos.length === 0) return null;
+  return (
+    <p className="text-sm text-suave">
+      Reportes excluidos por inconsistentes:{" "}
+      {excluidos.map((e) => `${e.nombre} ${numero(e.reportes)}`).join(", ")}.
     </p>
   );
 }

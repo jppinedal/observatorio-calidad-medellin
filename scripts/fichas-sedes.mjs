@@ -32,6 +32,7 @@ export function armarFichas(sedes, capacidad, indicadores) {
       numerador: fila.numerador,
       denominador: fila.denominador,
       suprimido: fila.suprimido,
+      excluido: (fila.n_excluidos ?? 0) > 0,
     });
   }
   for (const ficha of fichas.values()) {
