@@ -12,8 +12,8 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
 |---|---|---|
 | F0 | Inventario de datos (`docs/data-inventory.md`) | Aprobada |
 | F1 | ETL y pruebas | Aprobada |
-| F2 | Diccionario de datos (`docs/diccionario-datos.md`) | En revisión |
-| F3 | Frontend | Pendiente |
+| F2 | Diccionario de datos (`docs/diccionario-datos.md`) | Aprobada |
+| F3 | Frontend | En revisión |
 | F4 | CI/CD y despliegue | Pendiente (el workflow del ETL ya existe) |
 | F5 | README y documentación | Pendiente (hay `etl/README.md`) |
 
@@ -46,9 +46,9 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
 - **ETL** (`etl/`): Python 3.12, polars, requests, duckdb, pdfplumber y pandera. Un módulo
   `extract_*.py` por fuente; `transform.py` y `load.py`. Salida estática en `public/data/`
   (JSON, y Parquet con DuckDB-WASM si los datos pasan de unos 5 MB).
-- **Frontend** (F3): Next.js con App Router y `output: 'export'`, TypeScript, Tailwind,
-  ECharts o Recharts; mapa por comunas con MapLibre o Leaflet. En español, adaptable,
-  WCAG AA y con modo oscuro.
+- **Frontend** (`src/`): Next.js 16 con App Router y `output: 'export'`, TypeScript,
+  Tailwind 4, Recharts para las líneas, barras en HTML y Leaflet sin mapa base para las
+  comunas. En español, adaptable, WCAG AA y con modo oscuro.
 - Páginas: Inicio (KPIs con semáforo frente a la línea nacional y fecha de corte);
   Seguridad y efectividad; Mortalidad (series y mapa por comuna); Urgencias y traslados;
   Experiencia del usuario (satisfacción y PQRD por EPS); Buscador de IPS (indicadores y
@@ -81,15 +81,66 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m etl.herramientas.generar_catalogo
 ```
 
+Web (Node 22.12 o posterior):
+
+```powershell
+npm ci
+```
+
+```powershell
+npm run dev
+```
+
+```powershell
+npm run build
+```
+
+```powershell
+npm run servir
+```
+
+```powershell
+npm test
+```
+
+```powershell
+npm run tipos
+```
+
+```powershell
+npm run lint
+```
+
 ## Estructura
 
 ```
 etl/            extractores, transform, load, run; common/ compartido
 data/           indicadores.json, cache/ (último dato válido), pdf_csv/, manual/
 public/data/    salida publicada (generada)
-tests/          sin acceso a la red
+public/fichas/  una ficha por sede para el buscador (generada al compilar, sin versionar)
+src/app/        una carpeta por página
+src/componentes/  marco/, ui/, graficas/, mapa/ y uno por página con interacción
+src/lib/        lectura, formato, series, semáforo y mapa; sin interfaz y con pruebas
+scripts/        preparar-datos, corregir-export y servidor local
+tests/          pruebas de Python, sin acceso a la red
 docs/           inventario y evidencia
 ```
+
+## Convenciones de la web
+
+- La web no calcula ni estima cifras: elige, ordena y da formato a lo publicado.
+- Solo los componentes de servidor leen `public/data` (`lib/servidor.ts`). Al navegador va
+  lo mínimo.
+- Las comparaciones usan siempre el mismo periodo. El semáforo compara Medellín con
+  Colombia con una tolerancia de ±5 % (criterio propio). No se aplica a indicadores
+  neutros, como las tasas sin ajuste por edad, ni a instituciones.
+- Toda cifra muestra periodo y fecha de corte. Lo ausente usa `NoDisponible`.
+- Toda gráfica tiene su tabla; las series se distinguen por color y forma. El color nunca
+  es la única señal.
+- No usar `Intl` para formatear: el texto compilado y el del navegador deben coincidir.
+- Los textos de las fuentes se pintan como texto, nunca como HTML.
+- Revisar con axe (`npm run servir -- --axe` publica `/__axe.js`) en claro, oscuro y a
+  360 px de ancho.
 
 ## Convenciones de código
 
@@ -118,3 +169,9 @@ Pequeños, un tema por commit, en español y con prefijo: `feat`, `fix`, `docs`,
 - DANE: los bloques se reconocen por el nombre, no por el código. El libro de 2023 está
   protegido con contraseña.
 - Los lectores de PDF son de la edición 2025.
+- Los totales de caídas y eventos adversos incluyen reportes imposibles de la fuente
+  (numerador muy superior al denominador). En P.2.7, 2025-09 y 2026-03, inflan la cifra de
+  Medellín unas diez veces. Falta decidir si se excluyen.
+- Next 16 en Windows exporta mal los archivos de precarga: `scripts/corregir-export.mjs`
+  los renombra después de compilar.
+- Next 16 no tiene `next lint`. Su documentación está en `node_modules/next/dist/docs/`.
