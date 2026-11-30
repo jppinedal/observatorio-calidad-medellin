@@ -1,0 +1,23 @@
+# Entornos y cachés de herramientas
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.next/
+out/
+
+# Descargas temporales: pueden traer registros individuales y nunca se versionan
+data/tmp/
+
+# Exportaciones manuales del REPS (pueden traer datos de contacto)
+data/manual/reps/*
+!data/manual/reps/README.md
+
+# Archivos a medio escribir
+*.part
+*.tmp
+
+# Secretos
+.env
+.env.*

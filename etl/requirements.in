@@ -1,0 +1,8 @@
+polars
+requests
+duckdb
+pdfplumber
+pandera[polars]
+openpyxl
+fastexcel
+pytest
