@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+// Fuentes libres (OFL) servidas por el propio sitio.
+import "@fontsource-variable/lexend";
+import "@fontsource-variable/playfair-display";
 import "./globals.css";
 
 import { AvisoGlobal } from "@/componentes/marco/AvisoGlobal";
@@ -34,7 +37,7 @@ export default function Plantilla({ children }: { children: React.ReactNode }) {
         </a>
         <Encabezado />
         <AvisoGlobal />
-        <main id="contenido" tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 py-6">
+        <main id="contenido" tabIndex={-1} className="numeradas mx-auto w-full max-w-6xl px-4 py-5 sm:py-8">
           {children}
         </main>
         <Pie />

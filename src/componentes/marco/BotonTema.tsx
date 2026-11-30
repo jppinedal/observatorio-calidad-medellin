@@ -25,14 +25,9 @@ export function BotonTema() {
   }
 
   return (
-    <button
-      type="button"
-      onClick={alternar}
-      aria-pressed={oscuro}
-      className="inline-flex min-h-9 items-center gap-2 rounded-md border border-borde bg-superficie px-3 text-sm hover:bg-realce"
-    >
-      <span aria-hidden="true">{oscuro ? "●" : "○"}</span>
-      Modo oscuro
+    <button type="button" onClick={alternar} aria-pressed={oscuro} className="pildora min-h-9 shrink-0 whitespace-nowrap">
+      <span aria-hidden="true">{oscuro ? "●" : "◐"}</span>
+      <span className="sr-only sm:not-sr-only">Modo oscuro</span>
     </button>
   );
 }

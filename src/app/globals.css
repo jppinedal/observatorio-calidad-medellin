@@ -2,52 +2,71 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Colores por función. Las tres series pasan la validación de daltonismo y contraste 3:1. */
+/*
+ * Guía visual: titulares editoriales en serif, bloques negro y carmín con secciones
+ * numeradas y mosaicos de cifras grandes. El color intenso se reserva para pocos bloques:
+ * son datos de salud, enfermedad y muerte.
+ *
+ * Las tres series (Medellín, Antioquia, Colombia) y las rampas del mapa pasan la validación
+ * de daltonismo y contraste en ambos temas.
+ */
 :root {
-  --fondo: #f9f9f7;
-  --superficie: #fcfcfb;
-  --realce: #f0efec;
-  --texto: #0b0b0b;
-  --suave: #52514e;
-  --borde: #d6d5ce;
-  --rejilla: #e1e0d9;
-  --acento: #1c5cab;
+  --fondo: #f4f3f0;
+  --superficie: #ffffff;
+  --realce: #ebe9e4;
+  --texto: #111113;
+  --suave: #55524d;
+  --borde: #dad7cf;
+  --rejilla: #e8e6e0;
+  --tinta: #0e0e10;
+  --sobre-tinta: #f6f5f2;
+  --carmin: #c8102e;
+  --sobre-carmin: #ffffff;
+  --ambar: #f2a516;
+  --sobre-ambar: #17120a;
+  --grafito: #4f5057;
+  --sobre-grafito: #ffffff;
+  --acento: #a40d26;
   --sobre-acento: #ffffff;
-  --serie-medellin: #2a78d6;
-  --serie-antioquia: #d95926;
-  --serie-colombia: #148f64;
-  --bien: #006300;
-  --alerta: #8a5a00;
-  --mal: #b02a2a;
-  /* Mapa: un solo tono, de claro a oscuro */
-  --mapa-1: #cde2fb;
-  --mapa-2: #9ec5f4;
-  --mapa-3: #5598e7;
-  --mapa-4: #256abf;
-  --mapa-5: #104281;
+  --serie-medellin: #c8102e;
+  --serie-antioquia: #c98500;
+  --serie-colombia: #1d6fb8;
+  --bien: #0f6e66;
+  --alerta: #6c6962;
+  --mal-fondo: #111113;
+  --mal-texto: #ffffff;
+  --mapa-1: #e5969f;
+  --mapa-2: #d4606e;
+  --mapa-3: #bb2339;
+  --mapa-4: #8b1226;
+  --mapa-5: #560713;
 }
 
 .dark {
-  --fondo: #0d0d0d;
-  --superficie: #1a1a19;
-  --realce: #262624;
-  --texto: #f0efec;
-  --suave: #c3c2b7;
-  --borde: #454540;
-  --rejilla: #2c2c2a;
-  --acento: #86b6ef;
-  --sobre-acento: #0b0b0b;
-  --serie-medellin: #3987e5;
-  --serie-antioquia: #d95926;
-  --serie-colombia: #199e70;
-  --bien: #4cc94c;
-  --alerta: #fab219;
-  --mal: #f08a8a;
-  --mapa-1: #0d366b;
-  --mapa-2: #184f95;
-  --mapa-3: #2a78d6;
-  --mapa-4: #6da7ec;
-  --mapa-5: #cde2fb;
+  --fondo: #09090a;
+  --superficie: #151517;
+  --realce: #232327;
+  --texto: #f2f1ed;
+  --suave: #b9b6ae;
+  --borde: #38383d;
+  --rejilla: #29292d;
+  --tinta: #1b1b1f;
+  --sobre-tinta: #f6f5f2;
+  --grafito: #3c3d44;
+  --acento: #ff8090;
+  --sobre-acento: #16060a;
+  --serie-medellin: #e0455e;
+  --serie-antioquia: #b98c00;
+  --serie-colombia: #3987e5;
+  --bien: #45d3c0;
+  --alerta: #aaa79f;
+  --mal-fondo: #f2f1ed;
+  --mal-texto: #111113;
+  --mapa-1: #84313d;
+  --mapa-2: #ad3546;
+  --mapa-3: #d34c5f;
+  --mapa-4: #ec8591;
+  --mapa-5: #fbc3ca;
 }
 
 @theme inline {
@@ -57,15 +76,29 @@
   --color-texto: var(--texto);
   --color-suave: var(--suave);
   --color-borde: var(--borde);
+  --color-tinta: var(--tinta);
+  --color-sobre-tinta: var(--sobre-tinta);
+  --color-carmin: var(--carmin);
+  --color-sobre-carmin: var(--sobre-carmin);
+  --color-ambar: var(--ambar);
+  --color-sobre-ambar: var(--sobre-ambar);
+  --color-grafito: var(--grafito);
+  --color-sobre-grafito: var(--sobre-grafito);
   --color-acento: var(--acento);
   --color-sobre-acento: var(--sobre-acento);
   --color-bien: var(--bien);
   --color-alerta: var(--alerta);
-  --color-mal: var(--mal);
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titular: "Playfair Display Variable", Georgia, "Times New Roman", serif;
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 8rem;
+  }
+  body {
+    font-weight: 350;
+  }
   :focus-visible {
     outline: 3px solid var(--acento);
     outline-offset: 2px;
@@ -73,12 +106,164 @@
   a {
     color: var(--acento);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
   }
   h1,
   h2,
   h3 {
     text-wrap: balance;
+  }
+  strong,
+  b {
+    font-weight: 600;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Antetítulo en versalitas espaciadas. */
+  .antetitulo {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  /* Titular editorial. Las cifras nunca van en serif. */
+  .titular {
+    font-family: var(--font-titular);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+  .cifra {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* Secciones numeradas: 01, 02, 03… */
+  .numeradas {
+    counter-reset: seccion;
+  }
+  .numero-de-seccion::before {
+    counter-increment: seccion;
+    content: counter(seccion, decimal-leading-zero);
+  }
+
+  /* Bloques de color. Dentro, enlaces y foco usan el color del texto del bloque. */
+  .tono-papel {
+    background: var(--superficie);
+    color: var(--texto);
+    --tenue: var(--suave);
+    --marca: var(--serie-medellin);
+    border: 1px solid var(--borde);
+  }
+  .tono-tinta {
+    background: var(--tinta);
+    color: var(--sobre-tinta);
+    --tenue: color-mix(in srgb, var(--sobre-tinta) 74%, var(--tinta));
+    --marca: #ff5a70;
+  }
+  .tono-carmin {
+    background: var(--carmin);
+    color: var(--sobre-carmin);
+    --tenue: var(--sobre-carmin);
+    --marca: var(--sobre-carmin);
+  }
+  .tono-ambar {
+    background: var(--ambar);
+    color: var(--sobre-ambar);
+    --tenue: var(--sobre-ambar);
+    --marca: var(--sobre-ambar);
+  }
+  .tono-grafito {
+    background: var(--grafito);
+    color: var(--sobre-grafito);
+    --tenue: var(--sobre-grafito);
+    --marca: var(--sobre-grafito);
+  }
+  .tono-tinta a,
+  .tono-carmin a,
+  .tono-ambar a,
+  .tono-grafito a {
+    color: inherit;
+  }
+  .tono-tinta :focus-visible,
+  .tono-carmin :focus-visible,
+  .tono-ambar :focus-visible,
+  .tono-grafito :focus-visible {
+    outline-color: currentColor;
+  }
+  .tenue {
+    color: var(--tenue, var(--suave));
+  }
+
+  /* Botones tipo píldora para filtrar y elegir. */
+  .pildora {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    background: var(--superficie);
+    color: var(--texto);
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color 150ms, border-color 150ms, transform 150ms;
+  }
+  .pildora:hover {
+    border-color: var(--texto);
+  }
+  .pildora[aria-pressed="true"],
+  .pildora[aria-current="page"] {
+    background: var(--texto);
+    border-color: var(--texto);
+    color: var(--superficie);
+    font-weight: 500;
+  }
+
+  /* Tarjeta que se levanta al pasar el puntero y es clicable entera. */
+  .clicable {
+    position: relative;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .clicable:hover,
+  .clicable:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.55);
+  }
+  .clicable .enlace-total::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .aparece {
+    animation: aparece 480ms ease both;
+    animation-delay: calc(var(--orden, 0) * 55ms);
+  }
+  .crece {
+    transform-origin: left center;
+    animation: crece 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes crece {
+  from {
+    scale: 0 1;
   }
 }
 
@@ -105,15 +290,19 @@
 /* Mapa de comunas. Los selectores dobles ganan a la hoja de Leaflet, que se carga después. */
 .mapa-comunas.leaflet-container {
   background: var(--superficie);
+  font-family: var(--font-sans);
 }
 .mapa-comunas path.comuna {
   stroke: var(--superficie);
   stroke-width: 2px;
   fill-opacity: 1;
+  cursor: pointer;
 }
 .mapa-comunas path.comuna:hover,
-.mapa-comunas path.comuna:focus {
+.mapa-comunas path.comuna:focus,
+.mapa-comunas path.comuna.elegida {
   stroke: var(--texto);
+  stroke-width: 3px;
   outline: none;
 }
 .mapa-comunas path.clase-0 { fill: var(--mapa-1); }
