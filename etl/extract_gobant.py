@@ -17,7 +17,7 @@ FUENTE = "gobant_materna"
 DATASET = "22wy-39ih"
 URL = f"https://www.datos.gov.co/d/{DATASET}"
 VENTANA = 3
-PRIMER_ANIO = 2019
+PRIMER_ANIO = 2005  # el dataset empieza en 2005
 FACTOR = 100000
 FILTROS = {MEDELLIN: f"codigomunicipio='{MEDELLIN}'", ANTIOQUIA: None}
 

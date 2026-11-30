@@ -26,7 +26,7 @@ PAGINA_ANUAL = (
     SITIO + "/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones/"
     "defunciones-no-fetales/defunciones-no-fetales-{anio}"
 )
-ANIOS_ATRAS = 2  # el libro definitivo de 2023 está protegido con contraseña y no se abre
+ANIOS_ATRAS = 2  # los libros definitivos de 2019 a 2023 están protegidos y no se abren
 GRUPOS = {
     "0": "Signos, síntomas y afecciones mal definidas",
     "1": "Enfermedades transmisibles",

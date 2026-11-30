@@ -21,6 +21,7 @@ from etl.config import ANTIOQUIA, COLOMBIA, MEDELLIN
 FUENTE = "sispro_res256"
 PAGINA = "https://rssvr2.sispro.gov.co/IndicadoresMOCA/Resolucion256-2016.aspx"
 PRIMER_PERIODO = "2021-01"
+PRIMER_PERIODO_MORTALIDAD = "2014-01"  # series largas para la página de mortalidad
 PERIODOS_IPS = 8  # cortes recientes con detalle por IPS
 
 DOMINIOS = {"1": "Efectividad", "2": "Experiencia", "3": "Riesgo", "4": "Seguridad"}
@@ -108,7 +109,7 @@ def serie(filas: list[dict], desde: str = PRIMER_PERIODO) -> list[tuple[str, str
 
 
 def _territorios(ctx: Contexto, informe, salida, sispro_id: int, indicador: str, territorios,
-                 contar: str | None) -> None:
+                 contar: str | None, desde: str = PRIMER_PERIODO) -> None:
     agregados = list(SUMAS) + ([("distintos", contar)] if contar else [])
     for territorio in territorios:
         filas = informe.consultar(
@@ -117,7 +118,7 @@ def _territorios(ctx: Contexto, informe, salida, sispro_id: int, indicador: str,
         )
         if not filas:
             ctx.avisos.append(f"{indicador}: sin datos para {territorio}")
-        for periodo, corte, f in serie(filas):
+        for periodo, corte, f in serie(filas, desde):
             num, den = _numero(f["suma_Numerador"]), _numero(f["suma_Denominador"])
             salida.agregar(
                 indicador, territorio, periodo, corte,
@@ -215,5 +216,6 @@ def extraer(ctx: Contexto) -> pl.DataFrame:
     informe = InformePowerBI(ctx.sesion, disponibles[("Efectividad", "DTS")])
     ctx.meta["Efectividad / DTS"] = informe.modelo.get("LastRefreshTime")
     for sispro_id, indicador, territorios in (INFANTIL, MATERNA):
-        _territorios(ctx, informe, salida, sispro_id, indicador, territorios, None)
+        _territorios(ctx, informe, salida, sispro_id, indicador, territorios, None,
+                     PRIMER_PERIODO_MORTALIDAD)
     return salida.tabla()
