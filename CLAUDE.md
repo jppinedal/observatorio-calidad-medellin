@@ -1,0 +1,115 @@
+# Observatorio ciudadano de calidad de la atención hospitalaria, Medellín
+
+App web pública y gratuita con indicadores de calidad de la atención hospitalaria en
+Medellín (DIVIPOLA `05001`), comparados con Antioquia (`05`) y Colombia (`00`). Usa solo
+datos abiertos oficiales, los más recientes, y muestra siempre la fecha de corte.
+
+## Forma de trabajo
+
+Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de seguir.
+
+| Fase | Contenido | Estado |
+|---|---|---|
+| F0 | Inventario de datos (`docs/data-inventory.md`) | Aprobada |
+| F1 | ETL y pruebas | En revisión |
+| F2 | Diccionario de datos | Pendiente |
+| F3 | Frontend | Pendiente |
+| F4 | CI/CD y despliegue | Pendiente (el workflow del ETL ya existe) |
+| F5 | README y documentación | Pendiente (hay `etl/README.md`) |
+
+## Reglas de datos
+
+- Nunca inventar ni estimar cifras. Lo que no exista se muestra como «No disponible como
+  dato abierto», con la fuente alternativa (lista `no_disponibles` del catálogo).
+- Esquema largo común: `indicador_id, dimension, fuente, territorio_cod, territorio,
+  ips_codigo_habilitacion, ips_nombre, eps, periodo, valor, numerador, denominador, unidad,
+  fecha_corte, es_preliminar, url_fuente`. Extensiones: `eps_codigo, categoria,
+  n_reportantes, suprimido`.
+- Cada indicador tiene ficha en `data/indicadores.json`: definición, fórmula, numerador,
+  denominador, sentido, fuente y enlace. Solo la Res. 256 tiene ficha técnica oficial.
+- Solo agregados, sin datos personales. Se ocultan los conteos de 1 a 4 (los ceros se
+  muestran), con supresión complementaria.
+- Aviso visible: los indicadores de la Res. 256 son autorreportados por las IPS y la app
+  no es un ranking oficial.
+- Si una fuente falla, se conserva el último dato válido y se registra el intento.
+- Preliminar o definitivo: toda cifra lleva `es_preliminar`.
+- No unir series a través de un `quiebre_serie`; no comparar residencia con ocurrencia.
+- El libro de la Secretaría de Salud solo sirve para contrastar: prohíbe su reproducción.
+- DANE: citar la fuente. Falta autorización escrita antes del lanzamiento.
+- No iniciar sesión en el portal del REPS ni evadir CAPTCHA: esas descargas son manuales.
+
+## Arquitectura (todo gratuito)
+
+- **ETL** (`etl/`): Python 3.12, polars, requests, duckdb, pdfplumber y pandera. Un módulo
+  `extract_*.py` por fuente; `transform.py` y `load.py`. Salida estática en `public/data/`
+  (JSON, y Parquet con DuckDB-WASM si los datos pasan de unos 5 MB).
+- **Frontend** (F3): Next.js con App Router y `output: 'export'`, TypeScript, Tailwind,
+  ECharts o Recharts; mapa por comunas con MapLibre o Leaflet. En español, adaptable,
+  WCAG AA y con modo oscuro.
+- Páginas: Inicio (KPIs con semáforo frente a la línea nacional y fecha de corte);
+  Seguridad y efectividad; Mortalidad (series y mapa por comuna); Urgencias y traslados;
+  Experiencia del usuario (satisfacción y PQRD por EPS); Buscador de IPS (indicadores y
+  servicios REPS de cada IPS); Metodología y fuentes (descarga CSV de todos los datos).
+- **CI** (`.github/workflows/`): mensual y `workflow_dispatch`; corre ETL y pruebas, hace
+  commit de los datos y dispara el redeploy. Sin cron ni funciones serverless del hosting.
+- **Despliegue** (F4): Vercel Hobby (`vercel.json`) y Azure Static Web Apps Free
+  (`staticwebapp.config.json` y workflow), explicados en el README.
+- Sin secretos en el repositorio. `SOCRATA_APP_TOKEN` va en entorno o en GitHub Secrets.
+
+## Comandos
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r etl/requirements.txt
+```
+
+```powershell
+.venv\Scripts\python.exe -m etl.run
+```
+
+```powershell
+.venv\Scripts\python.exe -m pytest
+```
+
+```powershell
+.venv\Scripts\python.exe -m etl.herramientas.generar_catalogo
+```
+
+## Estructura
+
+```
+etl/            extractores, transform, load, run; common/ compartido
+data/           indicadores.json, cache/ (último dato válido), pdf_csv/, manual/
+public/data/    salida publicada (generada)
+tests/          sin acceso a la red
+docs/           inventario y evidencia
+```
+
+## Convenciones de código
+
+- Español en nombres, comentarios, mensajes y documentación.
+- Un extractor define `FUENTE` y `extraer(ctx) -> pl.DataFrame` con el esquema común, y se
+  registra en `run.EXTRACTORES`. Fuente e indicadores van en el catálogo.
+- Las descargas crudas van a `data/tmp/` y se borran. Nunca guardar ni imprimir registros
+  individuales. Pedir solo las columnas necesarias, sin contactos ni documentos.
+- Validar lo leído (sumas, rangos, columnas) y fallar con un mensaje claro: el orquestador
+  conserva el dato anterior.
+- No editar a mano `data/indicadores.json`, `data/cache/` ni `public/data/`.
+- Las pruebas no usan la red.
+
+## Commits
+
+Pequeños, un tema por commit, en español y con prefijo: `feat`, `fix`, `docs`, `test`,
+`ci`, `chore` o `datos`. Correr las pruebas antes. No subir (`push`) sin que lo pidan.
+
+## Trampas conocidas
+
+- SISPRO solo se lee por informes Power BI sin API documentada; los enlaces se toman de la
+  página en cada corrida. `Periodo` es texto con varios formatos.
+- La BDUA no tiene columna de periodo: se guarda una foto por mes.
+- DANE: los bloques se reconocen por el nombre, no por el código. El libro de 2023 está
+  protegido con contraseña.
+- Los lectores de PDF son de la edición 2025.
