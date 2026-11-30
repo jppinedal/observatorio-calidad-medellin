@@ -5,9 +5,10 @@ import { Causas } from "@/componentes/mortalidad/Causas";
 import { MapaMortalidad } from "@/componentes/mortalidad/MapaMortalidad";
 import { BloqueIndicador } from "@/componentes/ui/BloqueIndicador";
 import { Cifra, Corte, NoDisponible, Seccion, Tarjeta, TituloPagina } from "@/componentes/ui/Bloques";
-import { Comparacion } from "@/componentes/ui/Comparacion";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
+import { BarrasComparadas } from "@/componentes/visual/BarrasComparadas";
+import { Mosaico } from "@/componentes/visual/Mosaico";
 import { periodo as textoPeriodo } from "@/lib/formato";
 import { extremos, filasDe, serieComparada, ultimoAcumulado } from "@/lib/series";
 import { comunas, ficha, filasDeDimension, noDisponible } from "@/lib/servidor";
@@ -44,11 +45,11 @@ export default function Mortalidad() {
 
   return (
     <>
-      <TituloPagina titulo="Mortalidad">
+      <TituloPagina rotulo="Mortalidad" antetitulo="Cifras sobre vidas perdidas" titulo="Mortalidad">
         <p>
-          Las muertes dependen de muchas cosas además de la atención hospitalaria: edad de la
-          población, violencia, condiciones de vida. Estas cifras describen, no califican a los
-          hospitales.
+          Detrás de cada cifra hay personas. Las muertes dependen de muchas cosas además de la
+          atención hospitalaria: la edad de la población, la violencia, las condiciones de vida.
+          Estas cifras describen; no califican a los hospitales.
         </p>
       </TituloPagina>
       <Indice secciones={SECCIONES} />
@@ -58,16 +59,17 @@ export default function Mortalidad() {
         titulo="Mortalidad general"
         descripcion="Defunciones no fetales según el lugar de residencia (DANE, Estadísticas Vitales). Las tasas son brutas: no están ajustadas por edad, así que no indican qué territorio está mejor."
       >
-        <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[20rem_1fr]">
           <div className="space-y-3">
-            <Comparacion
+            <Mosaico
               ficha={ficha("mortalidad_general_tasa")}
               filas={de("mortalidad_general_tasa")}
+              tono="tinta"
               titulo="Tasa bruta más reciente"
             />
             <FichaIndicador ficha={ficha("mortalidad_general_tasa")} />
           </div>
-          <Tarjeta className="min-w-0 space-y-5">
+          <Tarjeta className="min-w-0 space-y-6">
             {tablaAnual("mortalidad_general_defunciones", "Número de defunciones")}
             {tablaAnual("mortalidad_general_tasa", "Tasa bruta por 100.000 habitantes")}
           </Tarjeta>
@@ -92,23 +94,27 @@ export default function Mortalidad() {
         titulo="Mortalidad materna"
         descripcion="Las líneas de Medellín y Antioquia vienen de la Gobernación de Antioquia; la de Colombia, de SISPRO. Al ser fuentes distintas, la comparación con el país es solo de referencia. En Medellín son pocas muertes al año: la razón cambia mucho de un año a otro y se oculta cuando son menos de 5."
       >
-        <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[20rem_1fr]">
           <div className="space-y-3">
-            <Tarjeta className="space-y-2">
-              <h3 className="font-semibold">
+            <div className="tono-tinta space-y-4 rounded-2xl p-5">
+              <h3 className="text-base font-semibold">
                 Acumulado {trienio[0] ? textoPeriodo(trienio[0].periodo) : "de tres años"}
               </h3>
               <p>
-                <span className="block text-sm text-suave">Medellín</span>
-                <Cifra fila={trienioMedellin} grande />
+                <span className="block">
+                  <Cifra fila={trienioMedellin} grande />
+                </span>
+                <span className="tenue text-xs">Medellín</span>
               </p>
-              <p className="text-sm">
-                <span className="block text-suave">Antioquia</span>
-                <Cifra fila={trienioAntioquia} />
-              </p>
-              <p className="text-sm text-suave">No hay acumulado nacional del mismo periodo.</p>
+              <BarrasComparadas
+                barras={[
+                  { nombre: "Medellín", fila: trienioMedellin, principal: true },
+                  { nombre: "Antioquia", fila: trienioAntioquia },
+                ]}
+              />
+              <p className="tenue text-xs">No hay acumulado nacional del mismo periodo.</p>
               {trienioMedellin && <Corte fila={trienioMedellin} />}
-            </Tarjeta>
+            </div>
             <FichaIndicador ficha={ficha("mortalidad_materna")} conNombre />
             <FichaIndicador ficha={ficha("res256_d12_mortalidad_materna")} conNombre />
           </div>

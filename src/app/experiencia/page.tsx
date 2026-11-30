@@ -11,10 +11,11 @@ import {
   textoCifra,
   TituloPagina,
 } from "@/componentes/ui/Bloques";
-import { Comparacion } from "@/componentes/ui/Comparacion";
+import { Desplegable } from "@/componentes/ui/Desplegable";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
 import { TablaCruzada } from "@/componentes/ui/TablaCruzada";
+import { Mosaico } from "@/componentes/visual/Mosaico";
 import { ficha, filasDeDimension, manifiesto, noDisponible } from "@/lib/servidor";
 
 export const metadata: Metadata = { title: "Experiencia del usuario" };
@@ -47,7 +48,7 @@ export default function Experiencia() {
 
   return (
     <>
-      <TituloPagina titulo="Experiencia del usuario">
+      <TituloPagina rotulo="Personas" antetitulo="La voz de quienes usan el sistema" titulo="Experiencia del usuario">
         <p>
           Qué reportan las instituciones sobre la satisfacción, qué reclamos radican las personas
           ante la Superintendencia de Salud y qué responde la encuesta nacional sobre las EPS.
@@ -60,8 +61,8 @@ export default function Experiencia() {
         titulo="Satisfacción con la IPS"
         descripcion="Encuestas que cada institución aplica a sus propios usuarios y reporta según la Resolución 256."
       >
-        <BloqueIndicador ficha={ficha("res256_p314_satisfaccion")} filas={filas} />
-        <BloqueIndicador ficha={ficha("res256_p315_recomendaria")} filas={filas} />
+        <BloqueIndicador ficha={ficha("res256_p314_satisfaccion")} filas={filas} tono="carmin" cien />
+        <BloqueIndicador ficha={ficha("res256_p315_recomendaria")} filas={filas} tono="papel" cien />
       </Seccion>
 
       <Seccion
@@ -71,11 +72,11 @@ export default function Experiencia() {
       >
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-3">
-            <Comparacion ficha={ficha("reclamos_tasa_oficial")} filas={de("reclamos_tasa_oficial")} />
+            <Mosaico ficha={ficha("reclamos_tasa_oficial")} filas={de("reclamos_tasa_oficial")} tono="grafito" />
             <FichaIndicador ficha={ficha("reclamos_tasa_oficial")} />
           </div>
           <div className="space-y-3">
-            <Comparacion
+            <Mosaico
               ficha={ficha("reclamos_eps_total_tasa")}
               filas={de("reclamos_eps_total_tasa")}
               titulo="Reclamos contra EPS por semestre"
@@ -104,19 +105,16 @@ export default function Experiencia() {
             valores: [{ serie: SERIE.colombia, valor: f.valor, texto: textoCifra(f) }],
           }))}
         />
-        <details className="rounded-lg border border-borde bg-superficie p-3">
-          <summary className="cursor-pointer font-semibold">Ver la experiencia global por EPS</summary>
-          <div className="mt-3">
-            <TablaCruzada
-              titulo="Experiencia con la EPS en los últimos seis meses (% de usuarios)"
-              encabezado="EPS"
-              filas={experiencia}
-              porFila={(f) => nombreEps(f.eps)}
-              porColumna={(f) => f.categoria ?? ""}
-              ordenColumnas={RESPUESTAS}
-            />
-          </div>
-        </details>
+        <Desplegable titulo="Ver la experiencia global por EPS">
+          <TablaCruzada
+            titulo="Experiencia con la EPS en los últimos seis meses (% de usuarios)"
+            encabezado="EPS"
+            filas={experiencia}
+            porFila={(f) => nombreEps(f.eps)}
+            porColumna={(f) => f.categoria ?? ""}
+            ordenColumnas={RESPUESTAS}
+          />
+        </Desplegable>
         <FichaIndicador ficha={ficha("encuesta_eps_recomendaria")} conNombre />
         <FichaIndicador ficha={ficha("encuesta_eps_experiencia_global")} conNombre />
       </Seccion>

@@ -14,7 +14,7 @@ import {
 import { marcaDeEje, valorFormateado } from "@/lib/formato";
 import type { PuntoDeGrafica } from "@/lib/series";
 
-import { Leyenda, Marca, type SerieGrafica } from "./Series";
+import { Marca, type SerieGrafica } from "./Series";
 
 interface PropsTooltip {
   active?: boolean;
@@ -31,9 +31,9 @@ function Detalle({
 }: PropsTooltip & { series: SerieGrafica[]; unidad: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-md border border-borde bg-superficie p-2 text-sm shadow">
-      <p className="font-semibold">{label}</p>
-      <ul>
+    <div className="rounded-xl bg-tinta p-3 text-sm text-sobre-tinta shadow-lg">
+      <p className="antetitulo opacity-75">{label}</p>
+      <ul className="mt-1 space-y-0.5">
         {series.map((s) => {
           const entrada = payload.find(
             (p) => (p.dataKey === s.clave || p.dataKey === `${s.clave}_antes`) && typeof p.value === "number",
@@ -41,9 +41,9 @@ function Detalle({
           if (!entrada) return null;
           return (
             <li key={s.clave} className="flex items-center gap-2">
-              <span aria-hidden="true" className="inline-block h-0.5 w-3" style={{ background: s.color }} />
-              <strong>{valorFormateado(entrada.value as number, unidad)}</strong>
-              <span className="text-suave">{s.nombre}</span>
+              <span aria-hidden="true" className="inline-block h-1 w-4 rounded-full" style={{ background: s.color }} />
+              <strong className="tabular-nums">{valorFormateado(entrada.value as number, unidad)}</strong>
+              <span className="opacity-75">{s.nombre}</span>
             </li>
           );
         })}
@@ -52,6 +52,7 @@ function Detalle({
   );
 }
 
+/** Las series y su leyenda las maneja quien la usa. */
 export function GraficaLineas({
   titulo,
   datos,
@@ -66,58 +67,63 @@ export function GraficaLineas({
   /** Etiqueta del primer periodo posterior a un quiebre de serie, si lo hay. */
   etiquetaQuiebre?: string;
 }) {
-  const claves = series.flatMap((s) =>
+  // Medellín se dibuja al final para que quede encima.
+  const claves = [...series].reverse().flatMap((s) =>
     etiquetaQuiebre ? [{ ...s, dato: `${s.clave}_antes` }, { ...s, dato: s.clave }] : [{ ...s, dato: s.clave }],
   );
   // El rótulo del quiebre se escribe hacia el lado donde hay espacio.
   const quiebreALaDerecha = datos.findIndex((d) => d.etiqueta === etiquetaQuiebre) >= datos.length / 2;
+  // Solo se rotula el último valor de Medellín; el resto se lee en el eje, al pasar y en la tabla.
+  const ultimo = datos.reduce((n, d, i) => (typeof d.medellin === "number" ? i : n), -1);
 
   return (
-    <figure className="grafica rounded-lg border border-borde bg-superficie p-3">
-      <figcaption className="mb-2">
-        <span className="block font-semibold">{titulo}</span>
-        <span className="block text-sm text-suave">
-          {unidad}. Las cifras exactas están en la tabla de abajo.
-        </span>
-      </figcaption>
-      <Leyenda series={series} />
-      <div className="mt-2 h-72 w-full">
-        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height: 288 }}>
-          <LineChart data={datos} margin={{ top: 16, right: 12, bottom: 4, left: 0 }} title={titulo}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="etiqueta" minTickGap={16} interval="preserveStartEnd" tickMargin={6} />
-            <YAxis width={64} tickFormatter={marcaDeEje} domain={[0, "auto"]} />
-            <Tooltip content={(props) => <Detalle {...(props as PropsTooltip)} series={series} unidad={unidad} />} />
-            {etiquetaQuiebre && (
-              <ReferenceLine
-                x={etiquetaQuiebre}
-                label={{
-                  value: "Cambio de serie",
-                  position: quiebreALaDerecha ? "insideTopRight" : "insideTopLeft",
-                }}
-              />
-            )}
-            {claves.map((c) => (
-              <Line
-                key={c.dato}
-                dataKey={c.dato}
-                name={c.nombre}
-                stroke={c.color}
-                strokeWidth={2}
-                connectNulls={false}
-                isAnimationActive={false}
-                dot={({ cx, cy, index }: { cx?: number; cy?: number; index?: number }) =>
-                  typeof cx === "number" && typeof cy === "number" && typeof datos[index ?? 0]?.[c.dato] === "number" ? (
-                    <Marca key={`${c.dato}-${index}`} forma={c.forma} color={c.color} x={cx} y={cy} />
-                  ) : (
-                    <g key={`${c.dato}-${index}`} />
-                  )
+    <div className="h-80 w-full">
+      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height: 320 }}>
+        <LineChart data={datos} margin={{ top: 26, right: 20, bottom: 4, left: 0 }} title={titulo}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="etiqueta" minTickGap={16} interval="preserveStartEnd" tickMargin={8} />
+          <YAxis width={56} tickFormatter={marcaDeEje} domain={[0, "auto"]} />
+          <Tooltip content={(props) => <Detalle {...(props as PropsTooltip)} series={series} unidad={unidad} />} />
+          {etiquetaQuiebre && (
+            <ReferenceLine
+              x={etiquetaQuiebre}
+              label={{
+                value: "Cambio de serie",
+                position: quiebreALaDerecha ? "insideTopRight" : "insideTopLeft",
+              }}
+            />
+          )}
+          {claves.map((c) => (
+            <Line
+              key={c.dato}
+              dataKey={c.dato}
+              name={c.nombre}
+              stroke={c.color}
+              strokeWidth={c.clave === "medellin" ? 3 : 2}
+              strokeLinecap="round"
+              connectNulls={false}
+              isAnimationActive={false}
+              activeDot={{ r: 7, stroke: "var(--superficie)", strokeWidth: 2 }}
+              dot={({ cx, cy, index }: { cx?: number; cy?: number; index?: number }) => {
+                const valor = datos[index ?? 0]?.[c.dato];
+                if (typeof cx !== "number" || typeof cy !== "number" || typeof valor !== "number") {
+                  return <g key={`${c.dato}-${index}`} />;
                 }
-              />
-            ))}
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-    </figure>
+                return (
+                  <g key={`${c.dato}-${index}`}>
+                    <Marca forma={c.forma} color={c.color} x={cx} y={cy} />
+                    {c.dato === "medellin" && index === ultimo && (
+                      <text x={cx + 6} y={cy - 12} textAnchor="end" fill="var(--texto)" fontSize={13} fontWeight={600}>
+                        {valorFormateado(valor, unidad)}
+                      </text>
+                    )}
+                  </g>
+                );
+              }}
+            />
+          ))}
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
   );
 }

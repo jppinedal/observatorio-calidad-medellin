@@ -26,20 +26,20 @@ export default function PaginaBuscador() {
 
   return (
     <>
-      <TituloPagina titulo="Buscador de IPS">
+      <TituloPagina rotulo="Buscar" antetitulo="Registro de prestadores" titulo="Buscador de IPS">
         <p>
           Sedes de instituciones prestadoras de salud y de transporte especial de pacientes
           habilitadas en Medellín. No incluye profesionales independientes.
         </p>
       </TituloPagina>
-      <div className="mb-6">
-        <NoDisponible dato={noDisponible("reps_servicios")} />
-      </div>
       <Buscador
         indicadores={INDICADORES_SEDE}
         fichas={fichas(INDICADORES_SEDE)}
         referencia={referencia}
       />
+      <div className="mt-8">
+        <NoDisponible dato={noDisponible("reps_servicios")} />
+      </div>
     </>
   );
 }

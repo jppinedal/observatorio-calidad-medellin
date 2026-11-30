@@ -5,13 +5,14 @@ import { SERIE } from "@/componentes/graficas/Series";
 import { BloqueIndicador } from "@/componentes/ui/BloqueIndicador";
 import {
   Advertencia,
-  Cifra,
   NoDisponible,
   Seccion,
   Tarjeta,
   textoCifra,
   TituloPagina,
+  Cifra,
 } from "@/componentes/ui/Bloques";
+import { Desplegable } from "@/componentes/ui/Desplegable";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
 import { Tabla } from "@/componentes/ui/Tabla";
@@ -34,6 +35,7 @@ const OFERTA = [
   { id: "reps_sedes_transporte", nombre: "Sedes de transporte especial" },
   { id: "ambulancias", nombre: "Ambulancias declaradas" },
 ];
+const TONOS_OFERTA = ["tono-papel", "tono-papel", "tono-grafito"];
 
 export default function Urgencias() {
   const filas = filasDeDimension("seguridad_efectividad", "urgencias_traslados", "oferta");
@@ -44,7 +46,7 @@ export default function Urgencias() {
 
   return (
     <>
-      <TituloPagina titulo="Urgencias y traslados">
+      <TituloPagina rotulo="Urgencias" antetitulo="Cuando cada minuto cuenta" titulo="Urgencias y traslados">
         <p>Tiempos de espera en urgencias, transporte de pacientes y atención en el sitio del evento.</p>
       </TituloPagina>
       <Indice secciones={SECCIONES} />
@@ -54,12 +56,26 @@ export default function Urgencias() {
         titulo="Atención en urgencias"
         descripcion="Reportes de las instituciones según la Resolución 256 de 2016."
       >
-        <BloqueIndicador ficha={ficha("res256_p310_triage2")} filas={filas} />
+        <BloqueIndicador ficha={ficha("res256_p310_triage2")} filas={filas} tono="carmin" />
         <BloqueIndicador ficha={ficha("res256_p213_reingreso_urgencias_72h")} filas={filas} />
       </Seccion>
 
       <Seccion id="traslados" titulo="Traslado especial de pacientes">
-        <BloqueIndicador ficha={ficha("res256_p314_satisfaccion_transporte")} filas={filas} />
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {OFERTA.map(({ id, nombre }, i) => {
+            const medellin = ultima(filas, id, "05001");
+            return (
+              <li key={id} className={`${TONOS_OFERTA[i]} aparece rounded-2xl p-5`}>
+                <p className="cifra text-5xl">{textoCifra(medellin && { ...medellin, unidad: "" })}</p>
+                <p className="mt-2 font-semibold">{nombre}</p>
+                <p className="tenue text-xs">
+                  Medellín{medellin ? ` · corte ${fecha(medellin.fecha_corte)}` : ""}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+        <BloqueIndicador ficha={ficha("res256_p314_satisfaccion_transporte")} filas={filas} tono="papel" cien />
         <Tarjeta>
           <Tabla
             titulo="Oferta habilitada en el REPS"
@@ -82,7 +98,7 @@ export default function Urgencias() {
               };
             })}
           />
-          <p className="mt-2 text-sm text-suave">
+          <p className="mt-3 text-sm text-suave">
             Las ambulancias son la última capacidad instalada publicada como dato abierto, la de{" "}
             {anioAmbulancias}. Son las declaradas en el registro, no las que están en servicio.
           </p>
@@ -110,9 +126,8 @@ export default function Urgencias() {
             valores: [{ serie: SERIE.medellin, valor: f.valor, texto: textoCifra(f) }],
           }))}
         />
-        <details className="rounded-lg border border-borde bg-superficie p-3">
-          <summary className="cursor-pointer font-semibold">Ver las tablas de detalle</summary>
-          <div className="mt-3 space-y-6">
+        <Desplegable titulo="Ver las tablas de detalle">
+          <div className="space-y-6">
             <TablaCruzada
               titulo="Registros por naturaleza del evento"
               encabezado="Naturaleza"
@@ -137,7 +152,7 @@ export default function Urgencias() {
               porColumna={(f) => f.periodo}
             />
           </div>
-        </details>
+        </Desplegable>
         <FichaIndicador ficha={ficha("aph_registros")} />
       </Seccion>
 

@@ -7,44 +7,58 @@ export interface Opcion {
   texto: string;
 }
 
+/** Elección entre pocas opciones con botones visibles; con muchas, una lista desplegable. */
 export function Selector({
   etiqueta,
   valor,
   alCambiar,
   opciones,
-  grupos,
 }: {
   etiqueta: string;
   valor: string;
   alCambiar: (valor: string) => void;
-  opciones?: Opcion[];
-  grupos?: { titulo: string; opciones: Opcion[] }[];
+  opciones: Opcion[];
 }) {
   const id = useId();
-  const pintar = (lista: Opcion[]) =>
-    lista.map((o) => (
-      <option key={o.valor} value={o.valor}>
-        {o.texto}
-      </option>
-    ));
+  if (opciones.length > 6) {
+    return (
+      <div className="flex max-w-full flex-col gap-1">
+        <label htmlFor={id} className="antetitulo text-suave">
+          {etiqueta}
+        </label>
+        <select
+          id={id}
+          value={valor}
+          onChange={(e) => alCambiar(e.target.value)}
+          className="pildora w-full max-w-xs appearance-auto"
+        >
+          {opciones.map((o) => (
+            <option key={o.valor} value={o.valor}>
+              {o.texto}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+  }
   return (
-    <div className="flex max-w-full flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-semibold">
+    <div role="group" aria-labelledby={id} className="flex flex-col gap-1.5">
+      <span id={id} className="antetitulo text-suave">
         {etiqueta}
-      </label>
-      <select
-        id={id}
-        value={valor}
-        onChange={(e) => alCambiar(e.target.value)}
-        className="min-h-10 w-full max-w-xl rounded-md border border-borde bg-superficie px-2 text-texto"
-      >
-        {grupos?.map((g) => (
-          <optgroup key={g.titulo} label={g.titulo}>
-            {pintar(g.opciones)}
-          </optgroup>
+      </span>
+      <div className="flex flex-wrap gap-2">
+        {opciones.map((o) => (
+          <button
+            key={o.valor}
+            type="button"
+            aria-pressed={o.valor === valor}
+            onClick={() => alCambiar(o.valor)}
+            className="pildora"
+          >
+            {o.texto}
+          </button>
         ))}
-        {opciones && pintar(opciones)}
-      </select>
+      </div>
     </div>
   );
 }

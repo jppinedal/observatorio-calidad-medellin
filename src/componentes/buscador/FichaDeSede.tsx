@@ -1,6 +1,7 @@
 "use client";
 
 import { Advertencia, Cifra, Tarjeta } from "@/componentes/ui/Bloques";
+import { Desplegable } from "@/componentes/ui/Desplegable";
 import { Tabla } from "@/componentes/ui/Tabla";
 import { fecha, numero, periodo as textoPeriodo } from "@/lib/formato";
 import type { Ficha, FichaSede, Sede } from "@/lib/tipos";
@@ -25,7 +26,7 @@ export function DatosDeSede({ sede }: { sede: Sede }) {
       <dl className="grid gap-3 text-sm sm:grid-cols-2">
         {campos.map(([nombre, valor]) => (
           <div key={nombre}>
-            <dt className="text-suave">{nombre}</dt>
+            <dt className="antetitulo text-suave">{nombre}</dt>
             <dd className="font-medium break-words">{valor}</dd>
           </div>
         ))}
@@ -57,7 +58,7 @@ export function ReportesDeSede({
 
   return (
     <>
-      <h3 className="text-lg font-semibold">Indicadores reportados</h3>
+      <h3 className="titular text-2xl">Indicadores reportados</h3>
       {presentes.length === 0 ? (
         <p>
           No hay reportes de la Resolución 256 de esta sede en los periodos publicados. Eso no dice
@@ -107,13 +108,11 @@ export function ReportesDeSede({
               };
             })}
           />
-          <h3 className="pt-2 text-lg font-semibold">Historia de la sede</h3>
+          <h3 className="titular pt-2 text-2xl">Historia de la sede</h3>
           <ul className="space-y-2">
             {presentes.map((id) => (
               <li key={id}>
-                <details className="rounded-lg border border-borde bg-superficie p-3">
-                  <summary className="cursor-pointer font-medium">{fichas[id].nombre}</summary>
-                  <div className="mt-2">
+                <Desplegable titulo={fichas[id].nombre}>
                     <Tabla
                       titulo={`${fichas[id].nombre} (${fichas[id].unidad})`}
                       tituloVisible={false}
@@ -137,15 +136,14 @@ export function ReportesDeSede({
                         ],
                       }))}
                     />
-                  </div>
-                </details>
+                </Desplegable>
               </li>
             ))}
           </ul>
         </>
       )}
 
-      <h3 className="pt-2 text-lg font-semibold">Capacidad instalada declarada</h3>
+      <h3 className="titular pt-2 text-2xl">Capacidad instalada declarada</h3>
       {capacidad.length === 0 ? (
         <p>No hay capacidad instalada publicada para esta sede.</p>
       ) : (

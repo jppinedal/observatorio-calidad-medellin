@@ -10,10 +10,10 @@ export const metadata: Metadata = { title: "Seguridad y efectividad" };
 export default function Seguridad() {
   return (
     <>
-      <TituloPagina titulo="Seguridad y efectividad">
+      <TituloPagina rotulo="Seguridad" antetitulo="Resolución 256 de 2016" titulo="Seguridad y efectividad">
         <p>
           Reingresos, caídas, eventos adversos, cesáreas, cancelación de cirugías, espera en
-          urgencias y oportunidad de citas, según los reportes de la Resolución 256 de 2016.
+          urgencias y oportunidad de citas, según lo que reportan las instituciones.
         </p>
       </TituloPagina>
       <Explorador

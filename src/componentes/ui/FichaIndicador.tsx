@@ -16,22 +16,27 @@ export function FichaIndicador({
     ["Unidad", ficha.unidad],
   ];
   return (
-    <details className="rounded-lg border border-borde bg-superficie p-3">
-      <summary className="cursor-pointer font-semibold">
-        Ficha del indicador
-        <span className={conNombre ? "font-normal text-suave" : "sr-only"}>: {ficha.nombre}</span>
+    <details className="group rounded-2xl border border-borde bg-superficie px-4 py-3">
+      <summary className="flex list-none items-center justify-between gap-3 text-sm font-semibold">
+        <span>
+          Ficha del indicador
+          <span className={conNombre ? "font-normal text-suave" : "sr-only"}>: {ficha.nombre}</span>
+        </span>
+        <span aria-hidden="true" className="text-xl leading-none transition-transform group-open:rotate-45">
+          +
+        </span>
       </summary>
-      <dl className="mt-3 space-y-2 text-sm">
+      <dl className="mt-3 space-y-3 text-sm">
         {campos.map(([nombre, valor]) => (
           <div key={nombre}>
-            <dt className="font-semibold">{nombre}</dt>
-            <dd className="text-suave">{valor}</dd>
+            <dt className="antetitulo text-acento">{nombre}</dt>
+            <dd className="mt-0.5">{valor}</dd>
           </div>
         ))}
         {ficha.notas && (
           <div>
-            <dt className="font-semibold">Notas</dt>
-            <dd className="text-suave">{ficha.notas}</dd>
+            <dt className="antetitulo text-acento">Notas</dt>
+            <dd className="mt-0.5">{ficha.notas}</dd>
           </div>
         )}
       </dl>

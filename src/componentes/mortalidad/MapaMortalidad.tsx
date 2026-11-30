@@ -3,17 +3,29 @@
 import { useMemo, useState } from "react";
 
 import { MapaComunas, type ValorComuna } from "@/componentes/mapa/MapaComunas";
-import { Cifra } from "@/componentes/ui/Bloques";
+import { Cifra, textoCifra } from "@/componentes/ui/Bloques";
 import { Selector } from "@/componentes/ui/Selector";
 import { Tabla } from "@/componentes/ui/Tabla";
+import { Chispa } from "@/componentes/visual/Chispa";
 import { numero } from "@/lib/formato";
 import { claseDe, cortes } from "@/lib/mapa";
 import type { Comunas } from "@/lib/servidor";
 import type { Fila } from "@/lib/tipos";
 
+/** Trazos de la evolución de una comuna: los años sin tasa cortan la línea. */
+function evolucion(filas: Fila[]): [number, number][][] {
+  const salida: [number, number][][] = [[]];
+  filas.forEach((f, i) => {
+    if (f.valor === null) salida.push([]);
+    else salida[salida.length - 1].push([i, f.valor]);
+  });
+  return salida.filter((trazo) => trazo.length > 0);
+}
+
 export function MapaMortalidad({ geojson, filas }: { geojson: Comunas; filas: Fila[] }) {
   const anios = [...new Set(filas.map((f) => f.periodo))].sort().reverse();
   const [anio, setAnio] = useState(anios[0]);
+  const [elegida, setElegida] = useState("");
 
   // La escala es la misma para todos los años: así los colores se pueden comparar.
   const limites = useMemo(
@@ -40,19 +52,26 @@ export function MapaMortalidad({ geojson, filas }: { geojson: Comunas; filas: Fi
     [delAnio, limites, anio],
   );
 
+  const comuna = delAnio.find((f) => f.territorio_cod === elegida);
+  const historia = filas
+    .filter((f) => f.territorio_cod === elegida)
+    .sort((a, b) => a.periodo.localeCompare(b.periodo));
+
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Selector
         etiqueta="Año del mapa"
         valor={anio}
         alCambiar={setAnio}
         opciones={anios.map((a) => ({ valor: a, texto: a }))}
       />
-      <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+      <div className="grid items-start gap-4 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-3">
           <MapaComunas
             geojson={geojson}
             valores={valores}
+            elegida={elegida}
+            alElegir={setElegida}
             titulo={`Mapa de Medellín: mortalidad general por comuna y corregimiento, ${anio}`}
           />
           <div>
@@ -73,23 +92,60 @@ export function MapaMortalidad({ geojson, filas }: { geojson: Comunas; filas: Fi
             </ul>
           </div>
         </div>
-        <div className="max-h-[34rem] overflow-y-auto">
-          <Tabla
-            titulo={`Tasa por comuna y corregimiento, ${anio}`}
-            columnas={[
-              { titulo: "Comuna o corregimiento" },
-              { titulo: "Tasa", numerica: true },
-              { titulo: "Defunciones", numerica: true },
-            ]}
-            filas={delAnio.map((f) => ({
-              clave: f.territorio_cod,
-              celdas: [
-                f.territorio,
-                <Cifra key="t" fila={f} conUnidad={false} />,
-                f.suprimido ? "Oculto" : f.numerador === null ? "Sin dato" : numero(f.numerador),
-              ],
-            }))}
-          />
+
+        <div className="space-y-4">
+          <div aria-live="polite" className="tono-tinta space-y-3 rounded-2xl p-5">
+            {comuna ? (
+              <>
+                <p className="antetitulo tenue">{anio}</p>
+                <p className="text-lg font-semibold leading-snug">{comuna.territorio}</p>
+                <p>
+                  <span className="cifra block text-5xl">{textoCifra({ ...comuna, unidad: "" })}</span>
+                  <span className="tenue mt-2 block text-xs">
+                    por 100.000 habitantes
+                    {comuna.numerador !== null && !comuna.suprimido
+                      ? ` · ${numero(comuna.numerador)} defunciones`
+                      : ""}
+                  </span>
+                </p>
+                <Chispa
+                  trazos={evolucion(historia)}
+                  puntos={historia.length}
+                  descripcion={`Evolución de la comuna, ${historia[0]?.periodo} a ${historia.at(-1)?.periodo}`}
+                />
+              </>
+            ) : (
+              <p className="tenue text-sm">
+                Elija una comuna en el mapa o en la tabla para ver su cifra y su evolución.
+              </p>
+            )}
+          </div>
+          <div className="max-h-80 overflow-y-auto rounded-2xl border border-borde bg-superficie p-3">
+            <Tabla
+              titulo={`Tasa por comuna y corregimiento, ${anio}`}
+              columnas={[
+                { titulo: "Comuna o corregimiento" },
+                { titulo: "Tasa", numerica: true },
+                { titulo: "Defunciones", numerica: true },
+              ]}
+              filas={delAnio.map((f) => ({
+                clave: f.territorio_cod,
+                celdas: [
+                  <button
+                    key="c"
+                    type="button"
+                    aria-pressed={f.territorio_cod === elegida}
+                    onClick={() => setElegida(f.territorio_cod)}
+                    className="text-left underline-offset-4 hover:underline aria-pressed:font-semibold aria-pressed:underline"
+                  >
+                    {f.territorio}
+                  </button>,
+                  <Cifra key="t" fila={f} conUnidad={false} />,
+                  f.suprimido ? "Oculto" : f.numerador === null ? "Sin dato" : numero(f.numerador),
+                ],
+              }))}
+            />
+          </div>
         </div>
       </div>
     </div>

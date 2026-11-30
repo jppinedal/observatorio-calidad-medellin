@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { NoDisponible, Seccion, Tarjeta, TituloPagina } from "@/componentes/ui/Bloques";
+import { Desplegable } from "@/componentes/ui/Desplegable";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
 import { Tabla } from "@/componentes/ui/Tabla";
@@ -58,24 +59,27 @@ export default function Metodologia() {
 
   return (
     <>
-      <TituloPagina titulo="Metodología y fuentes">
+      <TituloPagina rotulo="Método" antetitulo="Transparencia" titulo="Metodología y fuentes">
         <p>De dónde sale cada cifra, cómo se agrega, qué se oculta y cómo descargar todo.</p>
       </TituloPagina>
       <Indice secciones={SECCIONES} />
 
       <Seccion id="descargas" titulo="Descargas">
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {DESCARGAS.map((d) => (
             <li key={d.archivo}>
-              <Tarjeta className="h-full">
-                <a href={`/data/${d.archivo}`} download className="font-semibold">
+              <div className="tono-papel clicable h-full rounded-2xl p-5">
+                <p aria-hidden="true" className="antetitulo text-acento">
+                  {d.archivo.split(".").at(-1)}
+                </p>
+                <a href={`/data/${d.archivo}`} download className="enlace-total mt-1 block font-semibold">
                   {d.titulo}
                 </a>
-                <p className="text-sm text-suave">
+                <p className="mt-1 text-sm text-suave">
                   {d.detalle}
                   {archivos[d.archivo] ? ` ${tamano(archivos[d.archivo])}.` : ""}
                 </p>
-              </Tarjeta>
+              </div>
             </li>
           ))}
         </ul>
@@ -165,7 +169,7 @@ export default function Metodologia() {
       <Seccion id="indicadores" titulo="Indicadores">
         {Object.entries(DIMENSIONES).map(([dimension, titulo]) => (
           <div key={dimension} className="space-y-2">
-            <h3 className="pt-2 text-lg font-semibold">{titulo}</h3>
+            <h3 className="titular pt-3 text-2xl">{titulo}</h3>
             {indicadores
               .filter((i) => i.dimension === dimension)
               .map((i) => (
@@ -191,9 +195,8 @@ export default function Metodologia() {
           </ul>
         </Tarjeta>
         {Object.entries(tablas).map(([id, tabla]) => (
-          <details key={id} className="rounded-lg border border-borde bg-superficie p-3">
-            <summary className="cursor-pointer font-semibold">{tabla.titulo}</summary>
-            <p className="mt-2 text-sm text-suave">{tabla.descripcion.replaceAll("`", "")}</p>
+          <Desplegable key={id} titulo={tabla.titulo}>
+            <p className="text-sm text-suave">{tabla.descripcion.replaceAll("`", "")}</p>
             <div className="mt-2">
               <Tabla
                 titulo={`Columnas de ${tabla.titulo}`}
@@ -209,7 +212,7 @@ export default function Metodologia() {
                 }))}
               />
             </div>
-          </details>
+          </Desplegable>
         ))}
       </Seccion>
 

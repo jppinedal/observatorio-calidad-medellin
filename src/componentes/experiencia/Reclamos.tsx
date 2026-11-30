@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Barras } from "@/componentes/graficas/Barras";
 import { SERIE, SERIES_TERRITORIOS } from "@/componentes/graficas/Series";
 import { Cifra, textoCifra } from "@/componentes/ui/Bloques";
+import { Desplegable } from "@/componentes/ui/Desplegable";
 import { Selector } from "@/componentes/ui/Selector";
 import { Tabla } from "@/componentes/ui/Tabla";
 import { TablaCruzada } from "@/componentes/ui/TablaCruzada";
@@ -18,6 +19,7 @@ const UNIDAD = "Reclamos por 10.000 afiliados en el semestre";
 export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfiliados: string }) {
   const semestres = [...new Set(filas.map((f) => f.periodo))].sort().reverse();
   const [semestre, setSemestre] = useState(semestres[0]);
+  const [orden, setOrden] = useState("tasa");
 
   const del = (indicador: string, territorio?: string) =>
     filas.filter(
@@ -34,7 +36,10 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
       (tasas.get(b.eps)?.valor ?? -1) - (tasas.get(a.eps)?.valor ?? -1) ||
       (b.valor ?? 0) - (a.valor ?? 0),
   );
-  const conTasa = porEps.filter((f) => tasas.has(f.eps));
+  // Las barras siempre muestran la tasa; el orden puede seguir la tasa o el número de reclamos.
+  const conTasa = porEps
+    .filter((f) => tasas.has(f.eps))
+    .sort((a, b) => (orden === "numero" ? (b.valor ?? 0) - (a.valor ?? 0) : 0));
 
   const macro = del("reclamos_por_macromotivo_tasa");
   const motivo = del("reclamos_por_motivo_tasa");
@@ -50,15 +55,26 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
     lista.find((f) => f.categoria === categoria && f.territorio_cod === territorio);
 
   return (
-    <div className="space-y-4">
-      <Selector
-        etiqueta="Semestre de los reclamos"
-        valor={semestre}
-        alCambiar={setSemestre}
-        opciones={semestres.map((s) => ({ valor: s, texto: textoPeriodo(s) }))}
-      />
+    <div className="space-y-5">
+      <div className="flex flex-wrap gap-6">
+        <Selector
+          etiqueta="Semestre de los reclamos"
+          valor={semestre}
+          alCambiar={setSemestre}
+          opciones={semestres.map((s) => ({ valor: s, texto: textoPeriodo(s) }))}
+        />
+        <Selector
+          etiqueta="Ordenar las EPS por"
+          valor={orden}
+          alCambiar={setOrden}
+          opciones={[
+            { valor: "tasa", texto: "Tasa por afiliado" },
+            { valor: "numero", texto: "Número de reclamos" },
+          ]}
+        />
+      </div>
 
-      <h3 className="text-lg font-semibold">Por EPS en Medellín</h3>
+      <h3 className="titular pt-2 text-2xl">Por EPS en Medellín</h3>
       <p className="max-w-3xl text-sm text-suave">
         Cada EPS aparece separada por régimen. La tasa se calcula con los afiliados registrados al{" "}
         {fecha(corteAfiliados)}, una foto posterior al semestre, y no se calcula con menos de 1.000
@@ -78,34 +94,31 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
           };
         })}
       />
-      <details className="rounded-lg border border-borde bg-superficie p-3">
-        <summary className="cursor-pointer font-semibold">Ver la tabla de todas las EPS</summary>
-        <div className="mt-3">
-          <Tabla
-            titulo={`Reclamos por EPS en Medellín, ${nombreSemestre}`}
-            columnas={[
-              { titulo: "EPS y régimen" },
-              { titulo: "Reclamos", numerica: true },
-              { titulo: "Afiliados", numerica: true },
-              { titulo: "Tasa por 10.000", numerica: true },
-            ]}
-            filas={porEps.map((f) => {
-              const tasa = tasas.get(f.eps);
-              return {
-                clave: f.eps as string,
-                celdas: [
-                  f.eps,
-                  <Cifra key="r" fila={f} conUnidad={false} />,
-                  tasa?.denominador != null ? numero(tasa.denominador) : "—",
-                  tasa ? <Cifra key="t" fila={tasa} conUnidad={false} /> : "No se calcula",
-                ],
-              };
-            })}
-          />
-        </div>
-      </details>
+      <Desplegable titulo="Ver la tabla de todas las EPS">
+        <Tabla
+          titulo={`Reclamos por EPS en Medellín, ${nombreSemestre}`}
+          columnas={[
+            { titulo: "EPS y régimen" },
+            { titulo: "Reclamos", numerica: true },
+            { titulo: "Afiliados", numerica: true },
+            { titulo: "Tasa por 10.000", numerica: true },
+          ]}
+          filas={porEps.map((f) => {
+            const tasa = tasas.get(f.eps);
+            return {
+              clave: f.eps as string,
+              celdas: [
+                f.eps,
+                <Cifra key="r" fila={f} conUnidad={false} />,
+                tasa?.denominador != null ? numero(tasa.denominador) : "—",
+                tasa ? <Cifra key="t" fila={tasa} conUnidad={false} /> : "No se calcula",
+              ],
+            };
+          })}
+        />
+      </Desplegable>
 
-      <h3 className="pt-4 text-lg font-semibold">Por motivo</h3>
+      <h3 className="titular pt-4 text-2xl">Por motivo</h3>
       <Barras
         titulo={`Reclamos por macromotivo, ${nombreSemestre}`}
         unidad={UNIDAD}
@@ -120,9 +133,8 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
           }),
         }))}
       />
-      <details className="rounded-lg border border-borde bg-superficie p-3">
-        <summary className="cursor-pointer font-semibold">Ver los motivos en detalle</summary>
-        <div className="mt-3 space-y-6">
+      <Desplegable titulo="Ver los motivos en detalle">
+        <div className="space-y-6">
           <Tabla
             titulo={`${UNIDAD}, por motivo general, ${nombreSemestre}`}
             columnas={[{ titulo: "Motivo" }, ...TERRITORIOS.map((t) => ({ titulo: t.nombre, numerica: true }))]}
@@ -147,7 +159,7 @@ export function Reclamos({ filas, corteAfiliados }: { filas: Fila[]; corteAfilia
             textoColumna={oracion}
           />
         </div>
-      </details>
+      </Desplegable>
     </div>
   );
 }

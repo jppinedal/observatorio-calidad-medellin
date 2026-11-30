@@ -4,10 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { SerieIndicador } from "@/componentes/graficas/SerieIndicador";
 import { Cifra, Semaforo } from "@/componentes/ui/Bloques";
-import { Comparacion } from "@/componentes/ui/Comparacion";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
-import { Selector } from "@/componentes/ui/Selector";
 import { Tabla } from "@/componentes/ui/Tabla";
+import { Mosaico } from "@/componentes/visual/Mosaico";
 import { expandir } from "@/lib/compacto";
 import { fecha, numero, unidadVisible } from "@/lib/formato";
 import { semaforo } from "@/lib/semaforo";
@@ -41,29 +40,57 @@ export function Explorador({
   }
 
   const ficha = fichas[elegido];
-  const comparacion = comparacionReciente(filas, elegido);
-  const reportantes = comparacion?.medellin?.n_reportantes;
+  const grupo = grupos.find((g) => g.indicadores.includes(elegido)) ?? grupos[0];
+  const reportantes = comparacionReciente(filas, elegido)?.medellin?.n_reportantes;
 
   return (
     <>
-      <Selector
-        etiqueta="Indicador"
-        valor={elegido}
-        alCambiar={elegir}
-        grupos={grupos.map((g) => ({
-          titulo: g.titulo,
-          opciones: g.indicadores.map((id) => ({ valor: id, texto: fichas[id].nombre })),
-        }))}
-      />
+      <div className="space-y-3">
+        <div role="group" aria-label="Tema" className="flex flex-wrap gap-2">
+          {grupos.map((g) => (
+            <button
+              key={g.titulo}
+              type="button"
+              aria-pressed={g.titulo === grupo.titulo}
+              onClick={() => elegir(g.indicadores[0])}
+              className="pildora text-base"
+            >
+              {g.titulo}
+            </button>
+          ))}
+        </div>
+        {grupo.indicadores.length > 1 && (
+          <div role="group" aria-label="Indicador" className="flex flex-wrap gap-2 border-l-4 border-carmin pl-3">
+            {grupo.indicadores.map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={id === elegido}
+                onClick={() => elegir(id)}
+                className="pildora rounded-xl"
+              >
+                {fichas[id].nombre}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
-      <section aria-labelledby="detalle-titulo" className="mt-6 space-y-4">
-        <h2 id="detalle-titulo" ref={detalle} tabIndex={-1} className="text-xl font-semibold">
-          {ficha.nombre}
-        </h2>
-        <p className="max-w-3xl text-sm text-suave">{ficha.definicion}</p>
-        <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
+      <section aria-labelledby="detalle-titulo" className="mt-8 space-y-4">
+        <div>
+          <h2
+            id="detalle-titulo"
+            ref={detalle}
+            tabIndex={-1}
+            className="titular text-2xl sm:text-4xl"
+          >
+            {ficha.nombre}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-suave">{ficha.definicion}</p>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-[20rem_1fr]">
           <div className="space-y-3">
-            <Comparacion ficha={ficha} filas={filas} titulo="Cifra más reciente" />
+            <Mosaico key={elegido} ficha={ficha} filas={filas} tono="tinta" titulo="Cifra más reciente" />
             {reportantes != null && (
               <p className="text-sm text-suave">
                 La cifra de Medellín usa los reportes de {numero(reportantes)} prestadores.
@@ -72,53 +99,59 @@ export function Explorador({
             <FichaIndicador ficha={ficha} />
           </div>
           <div className="min-w-0">
-            <SerieIndicador ficha={ficha} filas={filas} />
+            <SerieIndicador key={elegido} ficha={ficha} filas={filas} />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="resumen-titulo" className="mt-10">
-        <h2 id="resumen-titulo" className="mb-3 text-xl font-semibold">
+      <section aria-labelledby="resumen-titulo" className="mt-14">
+        <h2 id="resumen-titulo" className="border-t-2 border-texto pt-3 text-xl font-bold uppercase tracking-tight sm:text-3xl">
           Resumen de todos los indicadores
         </h2>
-        {grupos.map((grupo) => (
-          <div key={grupo.titulo} className="mb-6">
-            <Tabla
-              titulo={grupo.titulo}
-              columnas={[
-                { titulo: "Indicador" },
-                { titulo: "Medellín", numerica: true },
-                { titulo: "Antioquia", numerica: true },
-                { titulo: "Colombia", numerica: true },
-                { titulo: "Frente al país" },
-                { titulo: "Corte" },
-              ]}
-              filas={grupo.indicadores.map((id) => {
-                const c = comparacionReciente(filas, id);
-                const unidad = unidadVisible(fichas[id].unidad);
-                return {
-                  clave: id,
-                  celdas: [
-                    <button
-                      key="n"
-                      type="button"
-                      onClick={() => elegir(id, true)}
-                      className="text-left text-acento underline underline-offset-2"
-                    >
-                      {fichas[id].nombre}
-                      {unidad && <span className="block text-xs text-suave no-underline">{unidad}</span>}
-                    </button>,
-                    <Cifra key="m" fila={c?.medellin} conUnidad={false} />,
-                    <Cifra key="a" fila={c?.antioquia} conUnidad={false} />,
-                    <Cifra key="c" fila={c?.colombia} conUnidad={false} />,
-                    <Semaforo key="s" estado={semaforo(c?.medellin, c?.colombia, fichas[id].sentido)} />,
-                    c ? fecha(c.fecha_corte) : "Sin dato",
-                  ],
-                };
-              })}
-            />
-          </div>
-        ))}
+        <div className="mt-5 space-y-5">
+          {grupos.map((g) => (
+            <div key={g.titulo} className="rounded-2xl border border-borde bg-superficie p-4">
+              <Tabla
+                titulo={g.titulo}
+                columnas={[
+                  { titulo: "Indicador" },
+                  { titulo: "Medellín", numerica: true },
+                  { titulo: "Antioquia", numerica: true },
+                  { titulo: "Colombia", numerica: true },
+                  { titulo: "Frente al país" },
+                  { titulo: "Corte" },
+                ]}
+                filas={g.indicadores.map((id) => {
+                  const c = comparacionReciente(filas, id);
+                  const unidad = unidadVisible(fichas[id].unidad);
+                  return {
+                    clave: id,
+                    celdas: [
+                      <button
+                        key="n"
+                        type="button"
+                        onClick={() => elegir(id, true)}
+                        className="text-left font-medium text-acento underline underline-offset-4"
+                      >
+                        {fichas[id].nombre}
+                        {unidad && <span className="block text-xs font-normal text-suave">{unidad}</span>}
+                      </button>,
+                      <Cifra key="m" fila={c?.medellin} conUnidad={false} />,
+                      <Cifra key="a" fila={c?.antioquia} conUnidad={false} />,
+                      <Cifra key="c" fila={c?.colombia} conUnidad={false} />,
+                      <span key="s" className="whitespace-nowrap">
+                        <Semaforo estado={semaforo(c?.medellin, c?.colombia, fichas[id].sentido)} />
+                      </span>,
+                      <span key="f" className="whitespace-nowrap">
+                        {c ? fecha(c.fecha_corte) : "Sin dato"}
+                      </span>,
+                    ],
+                  };
+                })}
+              />
+            </div>
+          ))}
+        </div>
       </section>
     </>
   );

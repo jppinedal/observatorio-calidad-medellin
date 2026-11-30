@@ -95,10 +95,10 @@ export function Buscador({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
-      <section aria-label="Búsqueda de sedes" className="space-y-3">
-        <div className="flex flex-col gap-1">
-          <label htmlFor={idTexto} className="text-sm font-semibold">
+    <div className="space-y-6">
+      <section aria-label="Búsqueda de sedes" className="space-y-4">
+        <div className="tono-carmin rounded-2xl p-5 sm:p-6">
+          <label htmlFor={idTexto} className="antetitulo block">
             Nombre, código o dirección
           </label>
           <input
@@ -107,94 +107,101 @@ export function Buscador({
             value={texto}
             onChange={(e) => filtrar(setTexto)(e.target.value)}
             autoComplete="off"
-            className="min-h-10 w-full rounded-md border border-borde bg-superficie px-3"
+            placeholder="Escriba el nombre de una clínica u hospital"
+            className="mt-2 min-h-14 w-full rounded-full border-0 bg-superficie px-6 text-lg text-texto placeholder:text-suave"
           />
         </div>
-        <Selector
-          etiqueta="Tipo de prestador"
-          valor={clase}
-          alCambiar={filtrar(setClase)}
-          opciones={[
-            { valor: "", texto: "Todos" },
-            { valor: "IPS", texto: "IPS" },
-            { valor: "Transporte especial de pacientes", texto: "Transporte especial de pacientes" },
-          ]}
-        />
-        <Selector
-          etiqueta="Naturaleza jurídica"
-          valor={naturaleza}
-          alCambiar={filtrar(setNaturaleza)}
-          opciones={[
-            { valor: "", texto: "Todas" },
-            { valor: "Pública", texto: "Pública" },
-            { valor: "Privada", texto: "Privada" },
-            { valor: "Mixta", texto: "Mixta" },
-          ]}
-        />
-        <p aria-live="polite" className="text-sm text-suave">
-          {!lista
-            ? "Cargando el directorio…"
-            : resultados.length === 1
-              ? "1 sede encontrada"
-              : `${numero(resultados.length)} sedes encontradas`}
-        </p>
-        <ul className="space-y-2 lg:max-h-[36rem] lg:overflow-y-auto">
-          {resultados.slice(0, visibles).map((s) => (
-            <li key={s.codigo_habilitacion}>
-              <button
-                type="button"
-                onClick={() => elegir(s.codigo_habilitacion)}
-                aria-current={s.codigo_habilitacion === elegida ? "true" : undefined}
-                className="w-full rounded-md border border-borde bg-superficie p-3 text-left text-sm hover:bg-realce aria-current:border-acento aria-current:bg-realce"
-              >
-                <span className="block font-semibold break-words">{s.nombre_sede}</span>
-                <span className="block text-suave">{s.direccion ?? "Sin dirección"}</span>
-                <span className="mt-1 flex flex-wrap gap-1">
-                  <Insignia>{s.naturaleza_juridica ?? "Sin dato"}</Insignia>
-                  {s.es_ese && <Insignia>ESE</Insignia>}
-                  {s.clase !== "IPS" && <Insignia>Transporte</Insignia>}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {resultados.length > visibles && (
-          <button
-            type="button"
-            onClick={() => setVisibles((n) => n + PASO)}
-            className="min-h-10 w-full rounded-md border border-borde bg-superficie px-3 font-semibold hover:bg-realce"
-          >
-            Mostrar más resultados
-          </button>
-        )}
+        <div className="flex flex-wrap gap-6">
+          <Selector
+            etiqueta="Tipo de prestador"
+            valor={clase}
+            alCambiar={filtrar(setClase)}
+            opciones={[
+              { valor: "", texto: "Todos" },
+              { valor: "IPS", texto: "IPS" },
+              { valor: "Transporte especial de pacientes", texto: "Transporte especial de pacientes" },
+            ]}
+          />
+          <Selector
+            etiqueta="Naturaleza jurídica"
+            valor={naturaleza}
+            alCambiar={filtrar(setNaturaleza)}
+            opciones={[
+              { valor: "", texto: "Todas" },
+              { valor: "Pública", texto: "Pública" },
+              { valor: "Privada", texto: "Privada" },
+              { valor: "Mixta", texto: "Mixta" },
+            ]}
+          />
+        </div>
       </section>
 
-      <section aria-label="Ficha de la sede" className="min-w-0 space-y-4">
-        {!sede ? (
-          <p className="rounded-lg border border-dashed border-borde p-4">
-            {elegida && lista
-              ? "Esa sede no está en el registro vigente de Medellín."
-              : "Elija una sede de la lista para ver sus datos."}
+      <div className="grid items-start gap-6 lg:grid-cols-[22rem_1fr]">
+        <section aria-label="Resultados" className="space-y-3">
+          <p aria-live="polite" className="antetitulo text-suave">
+            {!lista
+              ? "Cargando el directorio…"
+              : resultados.length === 1
+                ? "1 sede encontrada"
+                : `${numero(resultados.length)} sedes encontradas`}
           </p>
-        ) : (
-          <>
-            <h2 ref={titulo} tabIndex={-1} className="text-xl font-semibold break-words">
-              {sede.nombre_sede}
-            </h2>
-            <DatosDeSede sede={sede} />
-            {datos === undefined && <p aria-live="polite">Cargando la ficha…</p>}
-            {datos === "error" && <p role="alert">No se pudo cargar la ficha de esta sede.</p>}
-            {datos && datos !== "error" && (
-              <ReportesDeSede
-                datos={datos}
-                indicadores={indicadores}
-                fichas={fichas}
-                referencia={referencia}
-              />
-            )}
-          </>
-        )}
-      </section>
+          <ul className="space-y-2 lg:max-h-[40rem] lg:overflow-y-auto lg:p-1">
+            {resultados.slice(0, visibles).map((s) => (
+              <li key={s.codigo_habilitacion}>
+                <button
+                  type="button"
+                  onClick={() => elegir(s.codigo_habilitacion)}
+                  aria-current={s.codigo_habilitacion === elegida ? "true" : undefined}
+                  className="w-full rounded-2xl border border-l-4 border-borde bg-superficie p-3 text-left text-sm transition-colors hover:border-l-carmin hover:bg-realce aria-current:border-l-carmin aria-current:bg-realce"
+                >
+                  <span className="block font-semibold break-words">{s.nombre_sede}</span>
+                  <span className="block text-suave">{s.direccion ?? "Sin dirección"}</span>
+                  <span className="mt-1.5 flex flex-wrap gap-1">
+                    <Insignia>{s.naturaleza_juridica ?? "Sin dato"}</Insignia>
+                    {s.es_ese && <Insignia>ESE</Insignia>}
+                    {s.clase !== "IPS" && <Insignia>Transporte</Insignia>}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {resultados.length > visibles && (
+            <button type="button" onClick={() => setVisibles((n) => n + PASO)} className="pildora w-full justify-center">
+              Mostrar más resultados
+            </button>
+          )}
+        </section>
+
+        <section aria-label="Ficha de la sede" className="min-w-0 space-y-4">
+          {!sede ? (
+            <p className="rounded-2xl border-2 border-dashed border-borde p-8 text-center text-suave">
+              {elegida && lista
+                ? "Esa sede no está en el registro vigente de Medellín."
+                : "Elija una sede de la lista para ver sus datos."}
+            </p>
+          ) : (
+            <>
+              <div className="tono-tinta rounded-2xl border-t-8 border-t-carmin p-5">
+                <p className="antetitulo tenue">Ficha de la sede</p>
+                <h2 ref={titulo} tabIndex={-1} className="titular mt-2 text-2xl break-words sm:text-3xl">
+                  {sede.nombre_sede}
+                </h2>
+              </div>
+              <DatosDeSede sede={sede} />
+              {datos === undefined && <p aria-live="polite">Cargando la ficha…</p>}
+              {datos === "error" && <p role="alert">No se pudo cargar la ficha de esta sede.</p>}
+              {datos && datos !== "error" && (
+                <ReportesDeSede
+                  datos={datos}
+                  indicadores={indicadores}
+                  fichas={fichas}
+                  referencia={referencia}
+                />
+              )}
+            </>
+          )}
+        </section>
+      </div>
     </div>
   );
 }
