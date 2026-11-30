@@ -80,6 +80,8 @@ Ajustes frente a la lista pedida:
 > ⚠️ **Salto de serie en 2025.** Caídas en hospitalización, total país: 3,81 por 1.000 en dic-2024 y 0,41 en mar-2025 (el denominador pasa de 1,0 a 8,9 millones). Reingreso a 15 días: 16,44 en dic-2024, 23,31 en jun-2025 y 26,89 en dic-2025. No encontré una explicación oficial. No se deben unir en una misma línea los datos anteriores y posteriores a 2025.
 >
 > **Ampliación (ETL):** al recorrer las series completas, el denominador nacional también cambia de escala en P.2.7 a P.2.13 y en P.1.7. Cirugía cancelada, cesárea, mortalidad perinatal, Triage II y satisfacción no muestran ese salto. Además hay cortes atípicos en P.2.10 (sep-2023, mar-2024), P.2.11 (dic-2024), cita de medicina general (sep-2025) y recomendación (sep-2024). El catálogo marca todo esto.
+>
+> **Corrección (ETL):** parte de esas cifras venía de reportes imposibles, con numerador mayor que el denominador. Desde el 29 de noviembre de 2026 se excluyen de las proporciones, así que los totales publicados difieren de los de esta sección, que son los de SISPRO sin filtrar. Con la exclusión, los cortes atípicos de P.2.10 y P.2.11 desaparecen y el catálogo ya no los marca; el salto de 2025 se mantiene (caídas en hospitalización, país: 3,32 en dic-2024 y 0,39 en mar-2025).
 
 ### 2.2 Mortalidad
 

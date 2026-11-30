@@ -108,7 +108,8 @@ Añadidas:
 |---|---|
 | `eps_codigo` | Cruzar reclamos con afiliados |
 | `categoria` | Causa de muerte, motivo de reclamo, tipo de capacidad |
-| `n_reportantes` | Cuántas IPS hay detrás de un total |
+| `n_reportantes` | Cuántos prestadores entran en un total |
+| `n_excluidos` | Cuántos reportes quedaron fuera por inconsistentes |
 | `suprimido` | Distinguir «oculto por privacidad» de «sin dato» |
 
 - `territorio_cod`: `05001`, `05`, `00` (Colombia) o `05001-C14` (comuna).
@@ -121,6 +122,16 @@ muestran). En tasas basta que numerador o denominador estén en ese rango; en ti
 espera, que el denominador lo esté. Si en un desglose quedara una sola celda oculta, se
 oculta además la siguiente más pequeña para que no se deduzca del total. Las reglas están en
 `etl/common/supresion.py` y `etl/config.py`; el tipo de cada indicador, en el catálogo.
+
+## Reportes imposibles
+
+En las proporciones de la Res. 256 se excluye el reporte de un prestador en un periodo cuando
+su numerador supera al denominador (por ejemplo, más caídas que personas atendidas). La regla
+se aplica a la suma de las filas del prestador, porque SISPRO a veces trae el numerador y el
+denominador en filas distintas. El total anota cuántos se excluyeron (`n_excluidos`); en el
+detalle, la fila queda sin cifras. No se aplica a tiempos de espera ni a los indicadores que
+el Ministerio calcula por territorio, y no detecta otros errores de reporte. La marca
+`excluye_imposibles` del catálogo dice a qué indicadores alcanza.
 
 ## Cifras calculadas aquí
 

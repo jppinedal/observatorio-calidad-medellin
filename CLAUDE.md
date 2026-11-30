@@ -24,7 +24,7 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
 - Esquema largo común: `indicador_id, dimension, fuente, territorio_cod, territorio,
   ips_codigo_habilitacion, ips_nombre, eps, periodo, valor, numerador, denominador, unidad,
   fecha_corte, es_preliminar, url_fuente`. Extensiones: `eps_codigo, categoria,
-  n_reportantes, suprimido`.
+  n_reportantes, n_excluidos, suprimido`.
 - Cada indicador tiene ficha en `data/indicadores.json`: definición, fórmula, numerador,
   denominador, sentido, fuente y enlace. Solo la Res. 256 tiene ficha técnica oficial.
 - Solo agregados, sin datos personales. Se ocultan los conteos de 1 a 4 (los ceros se
@@ -34,6 +34,9 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
   cuentan en los totales y nunca en el detalle.
 - Aviso visible: los indicadores de la Res. 256 son autorreportados por las IPS y la app
   no es un ranking oficial.
+- En las proporciones de la Res. 256 se excluye de totales y detalle el reporte de un
+  prestador en un periodo cuyo numerador supere al denominador (marca `excluye_imposibles`),
+  y se cuenta en `n_excluidos` (decisión del usuario, 2026-11-29).
 - Si una fuente falla, se conserva el último dato válido y se registra el intento.
 - Preliminar o definitivo: toda cifra lleva `es_preliminar`.
 - No unir series a través de un `quiebre_serie`; no comparar residencia con ocurrencia.
@@ -169,9 +172,9 @@ Pequeños, un tema por commit, en español y con prefijo: `feat`, `fix`, `docs`,
 - DANE: los bloques se reconocen por el nombre, no por el código. El libro de 2023 está
   protegido con contraseña.
 - Los lectores de PDF son de la edición 2025.
-- Los totales de caídas y eventos adversos incluyen reportes imposibles de la fuente
-  (numerador muy superior al denominador). En P.2.7, 2025-09 y 2026-03, inflan la cifra de
-  Medellín unas diez veces. Falta decidir si se excluyen.
+- SISPRO puede traer varias filas de un prestador en un periodo (en reingreso 2024-06, el
+  numerador y el denominador en filas distintas). La exclusión de reportes imposibles se
+  evalúa sobre la suma del prestador, nunca fila por fila.
 - Next 16 en Windows exporta mal los archivos de precarga: `scripts/corregir-export.mjs`
   los renombra después de compilar.
 - Next 16 no tiene `next lint`. Su documentación está en `node_modules/next/dist/docs/`.
