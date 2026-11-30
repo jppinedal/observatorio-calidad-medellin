@@ -11,8 +11,8 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
 | Fase | Contenido | Estado |
 |---|---|---|
 | F0 | Inventario de datos (`docs/data-inventory.md`) | Aprobada |
-| F1 | ETL y pruebas | En revisión |
-| F2 | Diccionario de datos | Pendiente |
+| F1 | ETL y pruebas | Aprobada |
+| F2 | Diccionario de datos (`docs/diccionario-datos.md`) | En revisión |
 | F3 | Frontend | Pendiente |
 | F4 | CI/CD y despliegue | Pendiente (el workflow del ETL ya existe) |
 | F5 | README y documentación | Pendiente (hay `etl/README.md`) |
@@ -100,8 +100,10 @@ docs/           inventario y evidencia
   individuales. Pedir solo las columnas necesarias, sin contactos ni documentos.
 - Validar lo leído (sumas, rangos, columnas) y fallar con un mensaje claro: el orquestador
   conserva el dato anterior.
-- No editar a mano `data/indicadores.json`, `data/cache/` ni `public/data/`.
-- Las pruebas no usan la red.
+- No editar a mano `data/indicadores.json`, `data/cache/`, `public/data/` ni
+  `docs/diccionario-datos.md`.
+- Toda columna, código o archivo nuevo se describe en `etl/diccionario.py`.
+- Las pruebas no usan la red. Las que miran los datos publicados llevan la marca `datos`.
 
 ## Commits
 

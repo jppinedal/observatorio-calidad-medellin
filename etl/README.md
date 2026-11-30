@@ -71,8 +71,14 @@ inesperadas o con menos de la mitad de las filas anteriores.
 | `public/data/geo/comunas.geojson` | 16 comunas y 5 corregimientos |
 | `public/data/directorio/ips.json` | Sedes de IPS y de transporte especial de Medellín (REPS) |
 | `public/data/directorio/capacidad_sedes.json` | Capacidad declarada por sede (corte de 2022) |
-| `public/data/descargas/observatorio-csv.zip` | Todos los datos en CSV, con fichas y fuentes |
+| `public/data/descargas/observatorio-csv.zip` | Todos los datos en CSV, con fichas, columnas y fuentes |
+| `public/data/diccionario.json` | Columnas, códigos y cobertura de cada indicador |
 | `public/data/manifiesto.json` | Fechas de corte y tamaños |
+| [`docs/diccionario-datos.md`](../docs/diccionario-datos.md) | El mismo diccionario, para leer |
+
+El diccionario se genera en cada corrida. Una columna nueva sin descripción en
+`etl/diccionario.py` detiene la publicación, y las pruebas comprueban contra los datos lo
+que el texto afirma.
 
 Para el buscador de IPS, cruce `ips_codigo_habilitacion` (indicadores) con
 `codigo_habilitacion` (directorio). Algunas sedes que reportaron ya no están en el REPS
