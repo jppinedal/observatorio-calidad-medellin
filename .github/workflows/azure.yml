@@ -1,0 +1,67 @@
+name: Despliegue en Azure
+
+# Publica el sitio en Azure Static Web Apps. Sin el secreto del token no hace nada.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Lo llama la actualización de datos: sus push no disparan otros flujos.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit que se publica
+        type: string
+        required: true
+    secrets:
+      AZURE_STATIC_WEB_APPS_API_TOKEN:
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    name: Publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CONFIGURADO: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Sin configurar
+        if: env.CONFIGURADO != 'true'
+        run: echo "::notice::Falta el secreto AZURE_STATIC_WEB_APPS_API_TOKEN; no se publica en Azure."
+
+      - uses: actions/checkout@v7
+        if: env.CONFIGURADO == 'true'
+        with:
+          ref: ${{ inputs.ref }} # vacío en push y en ejecución manual: el commit del evento
+
+      - uses: actions/setup-node@v7
+        if: env.CONFIGURADO == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Probar y compilar
+        if: env.CONFIGURADO == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+          cp staticwebapp.config.json out/
+
+      # Acción de terceros que recibe un secreto: fijada a un commit (etiqueta v1).
+      - name: Subir a Azure
+        if: env.CONFIGURADO == 'true'
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: out
+          output_location: ""
+          skip_app_build: true
