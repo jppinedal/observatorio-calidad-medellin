@@ -6,6 +6,12 @@ __pycache__/
 node_modules/
 .next/
 out/
+next-env.d.ts
+*.tsbuildinfo
+.claude/
+
+# Fichas por sede: las genera la web antes de compilar
+public/fichas/
 
 # Descargas temporales: pueden traer registros individuales y nunca se versionan
 data/tmp/
