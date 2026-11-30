@@ -182,8 +182,18 @@ portada negra con bloque carmín y secciones numeradas, e infografía de cifras 
   cambiarlas, validar con el guion de la habilidad `dataviz` en ambos temas.
 - Piezas en `componentes/visual/`: `Mosaico`, `BarrasComparadas`, `Cien` y `Chispa`. Las
   minigráficas parten de cero y no cruzan huecos ni quiebres de serie.
-- Sin fotos, emojis ni cifras animadas que cuenten hacia arriba. Las animaciones respetan
-  «reducir movimiento».
+- Mortalidad y urgencias son infografías (`componentes/infografia/`), pedidas por el usuario
+  con referencias propias:
+  - Mortalidad: violeta de duelo y gris de piedra, lápidas, figura con guadaña, hoja de
+    calendario, muñecos y mapa con números. La letra gótica (Grenze Gotisch, `.gotico`) solo
+    va en el título y en la lápida.
+  - Urgencias: luz roja de ambulancia (`.tono-sirena`), trazo de pulso, relojes de una hora y
+    una figura por cada ambulancia.
+- En un pictograma la pantalla dice cuánto vale cada figura y la cifra exacta va al lado.
+- Las ilustraciones son propias; no se publican imágenes de terceros sin permiso. La foto de
+  `public/img/urgencias.*` es opcional (ver `docs/mantenimiento.md`).
+- Sin emojis ni cifras animadas que cuenten hacia arriba. Las animaciones respetan «reducir
+  movimiento» y no destellan.
 
 ## Licencia
 
