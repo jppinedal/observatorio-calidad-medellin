@@ -182,6 +182,13 @@ portada negra con bloque carmín y secciones numeradas, e infografía de cifras 
   cambiarlas, validar con el guion de la habilidad `dataviz` en ambos temas.
 - Piezas en `componentes/visual/`: `Mosaico`, `BarrasComparadas`, `Cien` y `Chispa`. Las
   minigráficas parten de cero y no cruzan huecos ni quiebres de serie.
+- Inicio: portada animada (`componentes/inicio/`), la visual principal. Cuatro escenas propias
+  (monitor, corazón, cuerpo digital y toma de la tensión) se relevan con transiciones; cada una
+  muestra una cifra publicada, elegida en `lib/portada.ts`. La barra de avance marca el ritmo.
+  Tiene botón de pausa, se detiene fuera de pantalla y no se mueve si se pide «reducir
+  movimiento». Los dibujos no llevan cifras, rostros ni personas reconocibles. El índice de
+  abajo apenas señala la escena activa. Lo que se mueva solo más de cinco segundos debe poder
+  pausarse.
 - Las páginas de tema son infografías (`componentes/infografia/`), pedidas por el usuario con
   referencias propias. Comparten `PortadaEscena`:
   - Seguridad: sala de espera, pared crema y cinta amarilla; una banca de sillas por
