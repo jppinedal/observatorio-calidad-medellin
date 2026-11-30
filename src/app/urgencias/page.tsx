@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 
 import { Barras } from "@/componentes/graficas/Barras";
 import { SERIE } from "@/componentes/graficas/Series";
+import { Flota } from "@/componentes/infografia/Flota";
+import { PortadaSirena } from "@/componentes/infografia/PortadaSirena";
+import { Prehospitalaria } from "@/componentes/infografia/Prehospitalaria";
+import { Relojes } from "@/componentes/infografia/Relojes";
 import { BloqueIndicador } from "@/componentes/ui/BloqueIndicador";
 import {
   Advertencia,
+  Cifra,
+  Corte,
   NoDisponible,
   Seccion,
   Tarjeta,
   textoCifra,
-  TituloPagina,
-  Cifra,
 } from "@/componentes/ui/Bloques";
 import { Desplegable } from "@/componentes/ui/Desplegable";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
@@ -18,7 +22,7 @@ import { Indice } from "@/componentes/ui/Indice";
 import { Tabla } from "@/componentes/ui/Tabla";
 import { TablaCruzada } from "@/componentes/ui/TablaCruzada";
 import { fecha, numero } from "@/lib/formato";
-import { extremos, filasDe, TERRITORIOS, ultima } from "@/lib/series";
+import { esTotal, extremos, filasDe, TERRITORIOS, ultima } from "@/lib/series";
 import { ficha, filasDeDimension, noDisponible } from "@/lib/servidor";
 
 export const metadata: Metadata = { title: "Urgencias y traslados" };
@@ -36,6 +40,8 @@ const OFERTA = [
   { id: "ambulancias", nombre: "Ambulancias declaradas" },
 ];
 const TONOS_OFERTA = ["tono-papel", "tono-papel", "tono-grafito"];
+const TRIAGE = "res256_p310_triage2";
+const APH = ["aph_registros", "aph_meses_con_datos", "aph_registros_naturaleza", "aph_registros_finalizacion"];
 
 export default function Urgencias() {
   const filas = filasDeDimension("seguridad_efectividad", "urgencias_traslados", "oferta");
@@ -43,12 +49,28 @@ export default function Urgencias() {
   const meses = new Map(filasDe(filas, "aph_meses_con_datos", "05001").map((f) => [f.periodo, f.valor]));
   const [desde, hasta] = extremos(registros) ?? ["", ""];
   const anioAmbulancias = ultima(filas, "ambulancias", "05001")?.fecha_corte.slice(0, 4);
+  const triage = ultima(filas, TRIAGE, "05001");
 
   return (
     <>
-      <TituloPagina rotulo="Urgencias" antetitulo="Cuando cada minuto cuenta" titulo="Urgencias y traslados">
+      <PortadaSirena
+        titulo="Urgencias y traslados"
+        destacado={
+          triage && (
+            <div className="mt-6 space-y-1">
+              <p className="flex flex-wrap items-end gap-x-3">
+                <span className="cifra text-7xl sm:text-8xl">{textoCifra({ ...triage, unidad: "" })}</span>
+                <span className="max-w-48 pb-1 text-sm font-semibold">
+                  minutos esperó en promedio un paciente en Triage II en Medellín
+                </span>
+              </p>
+              <Corte fila={triage} />
+            </div>
+          )
+        }
+      >
         <p>Tiempos de espera en urgencias, transporte de pacientes y atención en el sitio del evento.</p>
-      </TituloPagina>
+      </PortadaSirena>
       <Indice secciones={SECCIONES} />
 
       <Seccion
@@ -56,11 +78,13 @@ export default function Urgencias() {
         titulo="Atención en urgencias"
         descripcion="Reportes de las instituciones según la Resolución 256 de 2016."
       >
-        <BloqueIndicador ficha={ficha("res256_p310_triage2")} filas={filas} tono="carmin" />
+        <Relojes filas={filasDe(filas, TRIAGE).filter(esTotal)} indicador={TRIAGE} />
+        <BloqueIndicador ficha={ficha(TRIAGE)} filas={filas} tono="papel" />
         <BloqueIndicador ficha={ficha("res256_p213_reingreso_urgencias_72h")} filas={filas} />
       </Seccion>
 
       <Seccion id="traslados" titulo="Traslado especial de pacientes">
+        <Flota filas={filasDe(filas, "capacidad_instalada", "05001")} />
         <ul className="grid gap-4 sm:grid-cols-3">
           {OFERTA.map(({ id, nombre }, i) => {
             const medellin = ultima(filas, id, "05001");
@@ -115,19 +139,20 @@ export default function Urgencias() {
           La serie tiene meses sin datos y un salto en 2022 que puede deberse a cambios en el
           registro. Llega solo hasta {hasta}.
         </Advertencia>
-        <Barras
-          titulo="Registros por año"
-          unidad="Registros de atención prehospitalaria"
-          series={[SERIE.medellin]}
-          grupos={[...registros].reverse().map((f) => ({
-            clave: f.periodo,
-            etiqueta: f.periodo,
-            detalle: `${numero(meses.get(f.periodo) ?? 0)} meses con datos`,
-            valores: [{ serie: SERIE.medellin, valor: f.valor, texto: textoCifra(f) }],
-          }))}
-        />
+        <Prehospitalaria filas={APH.flatMap((id) => filasDe(filas, id, "05001"))} />
         <Desplegable titulo="Ver las tablas de detalle">
           <div className="space-y-6">
+            <Barras
+              titulo="Registros por año"
+              unidad="Registros de atención prehospitalaria"
+              series={[SERIE.medellin]}
+              grupos={[...registros].reverse().map((f) => ({
+                clave: f.periodo,
+                etiqueta: f.periodo,
+                detalle: `${numero(meses.get(f.periodo) ?? 0)} meses con datos`,
+                valores: [{ serie: SERIE.medellin, valor: f.valor, texto: textoCifra(f) }],
+              }))}
+            />
             <TablaCruzada
               titulo="Registros por naturaleza del evento"
               encabezado="Naturaleza"
