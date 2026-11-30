@@ -80,6 +80,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=111",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -105,6 +106,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=110",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -130,6 +132,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=103",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -155,6 +158,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=104",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -180,6 +184,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=105",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -205,6 +210,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=106",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -230,6 +236,7 @@
       },
       "notas": "Cortes nacionales atípicos en 2023-09 y 2024-03. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=107",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -255,6 +262,7 @@
       },
       "notas": "Corte nacional atípico en 2024-12. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=108",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -280,6 +288,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=109",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -301,6 +310,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=112",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -326,6 +336,7 @@
       },
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=78",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -347,6 +358,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=74",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -368,6 +380,7 @@
       "periodicidad_ficha": "Anual",
       "notas": "Se asigna a la IPS que atiende, no al municipio de residencia. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=75",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -389,6 +402,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=123",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -410,6 +424,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Corte nacional atípico en 2025-09. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=114",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -431,6 +446,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=115",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -452,6 +468,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=116",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -473,6 +490,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=117",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -494,6 +512,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=118",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -515,6 +534,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=119",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -536,6 +556,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=120",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -557,6 +578,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=127",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -578,6 +600,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "Corte nacional atípico en 2024-09. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=128",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -597,8 +620,9 @@
       "denominador": "Número de usuarios que respondieron la pregunta",
       "unidad_ficha": "Por 100 (%)",
       "periodicidad_ficha": "Semestral",
-      "notas": "Solo las sedes de transporte especial habilitadas en Medellín que reportan; son pocas. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
+      "notas": "Solo las sedes de transporte especial que reportan, cruzadas por código con el REPS vigente. En Medellín son pocas. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=127",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -620,6 +644,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "SISPRO no documenta la ventana de cálculo de cada corte trimestral. Los totales territoriales son suma de numeradores sobre suma de denominadores reportados.",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=13",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -641,6 +666,7 @@
       "periodicidad_ficha": "Semestral",
       "notas": "",
       "enlace_ficha": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/fichas-tecnicas-indicadores-resolucion-0256-2016.pdf#page=12",
+      "ficha_oficial": true,
       "desgloses": [
         "ips_codigo_habilitacion"
       ]
@@ -659,7 +685,8 @@
       "denominador": "Nacidos vivos",
       "ficha_codigo": null,
       "notas": "Con menos de 5 muertes el año se oculta y solo se muestra el acumulado de tres años.",
-      "enlace_ficha": "https://www.datos.gov.co/d/22wy-39ih"
+      "enlace_ficha": "https://www.datos.gov.co/d/22wy-39ih",
+      "ficha_oficial": false
     },
     {
       "id": "mortalidad_general_defunciones",
@@ -670,12 +697,13 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Defunciones no fetales por municipio o departamento de residencia.",
-      "formula": null,
+      "formula": "Conteo directo a partir de la fuente",
       "numerador": "Defunciones",
-      "denominador": null,
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "notas": "Las cifras preliminares cubren solo parte del año.",
-      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones"
+      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones",
+      "ficha_oficial": false
     },
     {
       "id": "mortalidad_gran_causa_defunciones",
@@ -686,14 +714,15 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Defunciones por grupo de la lista 6/67 de la OPS, según residencia.",
-      "formula": null,
+      "formula": "Conteo directo a partir de la fuente",
       "numerador": "Defunciones del grupo",
-      "denominador": null,
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "categoria"
       ],
-      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones"
+      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones",
+      "ficha_oficial": false
     },
     {
       "id": "mortalidad_general_tasa",
@@ -709,7 +738,8 @@
       "denominador": "Población proyectada (DANE)",
       "ficha_codigo": null,
       "notas": "Calculada por el observatorio. No se calcula para años parciales.",
-      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones"
+      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones",
+      "ficha_oficial": false
     },
     {
       "id": "mortalidad_gran_causa_tasa",
@@ -725,7 +755,8 @@
       "denominador": "Población proyectada (DANE)",
       "ficha_codigo": null,
       "notas": "Calculada por el observatorio. No se calcula para años parciales.",
-      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones"
+      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones",
+      "ficha_oficial": false
     },
     {
       "id": "defunciones_en_institucion_pct",
@@ -741,7 +772,8 @@
       "denominador": "Total de defunciones (incluye sitio sin información)",
       "ficha_codigo": null,
       "notas": "El DANE no lo publica por municipio en sus cuadros.",
-      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones"
+      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones",
+      "ficha_oficial": false
     },
     {
       "id": "mortalidad_general_comuna",
@@ -752,15 +784,16 @@
       "sentido": "menor_es_mejor",
       "tipo_supresion": "conteo",
       "definicion": "Tasa de mortalidad general por comuna de residencia, publicada por la Alcaldía de Medellín.",
-      "formula": null,
-      "numerador": "Defunciones",
-      "denominador": null,
+      "formula": "Tasa publicada: defunciones ÷ población de la comuna × 100.000",
+      "numerador": "Defunciones de residentes de la comuna",
+      "denominador": "Población de la comuna (la capa no la publica)",
       "ficha_codigo": null,
       "desgloses": [
         "territorio_cod"
       ],
       "notas": "Serie detenida en 2022.",
-      "enlace_ficha": "https://www.medellin.gov.co/servidormapas/rest/services/salud_protec_soc/VC_Datos_Enfermedades/MapServer"
+      "enlace_ficha": "https://www.medellin.gov.co/servidormapas/rest/services/salud_protec_soc/VC_Datos_Enfermedades/MapServer",
+      "ficha_oficial": false
     },
     {
       "id": "poblacion",
@@ -771,11 +804,12 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Proyección de población del DANE (CNPV 2018).",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Proyección publicada por el DANE, área total",
+      "numerador": "Número de habitantes",
+      "denominador": "No aplica",
       "ficha_codigo": null,
-      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion"
+      "enlace_ficha": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+      "ficha_oficial": false
     },
     {
       "id": "afiliados_bdua",
@@ -786,11 +820,12 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Afiliados contributivos y subsidiados registrados en la BDUA por municipio de afiliación.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de afiliados",
+      "denominador": "No aplica",
       "ficha_codigo": null,
-      "enlace_ficha": "https://www.datos.gov.co/d/tq4m-hmg2"
+      "enlace_ficha": "https://www.datos.gov.co/d/tq4m-hmg2",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_tasa_oficial",
@@ -806,7 +841,8 @@
       "denominador": "Promedio de afiliados del año corrido",
       "ficha_codigo": null,
       "notas": "Excluye EPS indígenas. Acumulada, sin anualizar.",
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reps_prestadores_ips",
@@ -817,11 +853,12 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Prestadores de tipo IPS con al menos una sede habilitada.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de prestadores",
+      "denominador": "No aplica",
       "ficha_codigo": null,
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "reps_sedes_ips",
@@ -832,11 +869,12 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Sedes habilitadas de prestadores de tipo IPS.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de sedes",
+      "denominador": "No aplica",
       "ficha_codigo": null,
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "reps_prestadores_transporte",
@@ -847,11 +885,12 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Prestadores habilitados como transporte especial de pacientes.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de prestadores",
+      "denominador": "No aplica",
       "ficha_codigo": null,
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "reps_sedes_transporte",
@@ -862,11 +901,12 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Sedes habilitadas de transporte especial de pacientes.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de sedes",
+      "denominador": "No aplica",
       "ficha_codigo": null,
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "capacidad_instalada",
@@ -877,12 +917,13 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Capacidad instalada declarada en el REPS, por grupo y descripción.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de unidades",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "notas": "Corte de 2022.",
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "camas_total",
@@ -893,12 +934,13 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Suma de las capacidades del grupo CAMAS del REPS.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de camas",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "notas": "Corte de 2022.",
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "camas_cuidado_intensivo",
@@ -909,12 +951,13 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Capacidades del grupo CAMAS cuya descripción indica cuidado intensivo (adulto, pediátrico, neonatal y quemados).",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de camas",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "notas": "Corte de 2022.",
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "ambulancias",
@@ -925,12 +968,13 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Ambulancias básicas y medicalizadas declaradas en el REPS.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de ambulancias",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "notas": "Corte de 2022.",
-      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2"
+      "enlace_ficha": "https://www.datos.gov.co/d/c36g-9fc2",
+      "ficha_oficial": false
     },
     {
       "id": "aph_registros",
@@ -941,12 +985,13 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Registros de atención de urgencias en el sitio del evento, sin los marcados como duplicados.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de registros",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "notas": "Serie 2018–2022 con meses faltantes y un salto en 2022; no es comparable entre años.",
-      "enlace_ficha": "https://medata.app.medellin.gov.co"
+      "enlace_ficha": "https://medata.app.medellin.gov.co",
+      "ficha_oficial": false
     },
     {
       "id": "aph_registros_naturaleza",
@@ -957,14 +1002,15 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Registros por naturaleza del evento.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de registros",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "categoria"
       ],
-      "enlace_ficha": "https://medata.app.medellin.gov.co"
+      "enlace_ficha": "https://medata.app.medellin.gov.co",
+      "ficha_oficial": false
     },
     {
       "id": "aph_registros_finalizacion",
@@ -975,14 +1021,15 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Registros por forma de finalización. Los valores vacíos o mal cargados se agrupan.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de registros",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "categoria"
       ],
-      "enlace_ficha": "https://medata.app.medellin.gov.co"
+      "enlace_ficha": "https://medata.app.medellin.gov.co",
+      "ficha_oficial": false
     },
     {
       "id": "aph_registros_comuna",
@@ -993,14 +1040,15 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Registros por comuna o corregimiento.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de registros",
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "territorio_cod"
       ],
-      "enlace_ficha": "https://medata.app.medellin.gov.co"
+      "enlace_ficha": "https://medata.app.medellin.gov.co",
+      "ficha_oficial": false
     },
     {
       "id": "aph_meses_con_datos",
@@ -1011,11 +1059,12 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Meses del año con al menos un registro.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Conteo directo a partir de la fuente",
+      "numerador": "Número de meses",
+      "denominador": "No aplica",
       "ficha_codigo": null,
-      "enlace_ficha": "https://medata.app.medellin.gov.co"
+      "enlace_ficha": "https://medata.app.medellin.gov.co",
+      "ficha_oficial": false
     },
     {
       "id": "encuesta_eps_experiencia_global",
@@ -1026,12 +1075,13 @@
       "sentido": "neutro",
       "tipo_supresion": "ninguna",
       "definicion": "Distribución de respuestas sobre la experiencia global con la EPS en los últimos seis meses.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Porcentaje publicado en el informe (el informe no entrega los conteos)",
+      "numerador": "Usuarios que eligieron cada respuesta",
+      "denominador": "Usuarios encuestados de la EPS",
       "ficha_codigo": null,
       "notas": "Es sobre EPS, no sobre IPS; sin desagregación para Medellín ni Antioquia.",
-      "enlace_ficha": "https://www.minsalud.gov.co"
+      "enlace_ficha": "https://www.minsalud.gov.co",
+      "ficha_oficial": false
     },
     {
       "id": "encuesta_eps_recomendaria",
@@ -1042,12 +1092,13 @@
       "sentido": "mayor_es_mejor",
       "tipo_supresion": "ninguna",
       "definicion": "Porcentaje que sí recomendaría su EPS.",
-      "formula": null,
-      "numerador": null,
-      "denominador": null,
+      "formula": "Porcentaje publicado en el informe (el informe no entrega los conteos)",
+      "numerador": "Usuarios que sí recomendarían su EPS",
+      "denominador": "Usuarios encuestados de la EPS",
       "ficha_codigo": null,
       "notas": "Es sobre EPS, no sobre IPS; sin desagregación para Medellín ni Antioquia.",
-      "enlace_ficha": "https://www.minsalud.gov.co"
+      "enlace_ficha": "https://www.minsalud.gov.co",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_eps_total",
@@ -1058,12 +1109,13 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Reclamos contra EPS radicados ante la Supersalud en el semestre. Reclamos contra EPS de los regímenes contributivo y subsidiado, sin EPS indígenas.",
-      "formula": null,
+      "formula": "Conteo directo a partir de la fuente",
       "numerador": "Reclamos en salud",
-      "denominador": null,
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [],
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_eps_total_tasa",
@@ -1079,7 +1131,8 @@
       "denominador": "Afiliados BDUA",
       "ficha_codigo": null,
       "notas": "El denominador es la foto más reciente de la BDUA, posterior al semestre de los reclamos. No se calcula con menos de 1.000 afiliados.",
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_por_eps",
@@ -1090,14 +1143,15 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Reclamos por EPS radicados ante la Supersalud en el semestre. Reclamos contra EPS de los regímenes contributivo y subsidiado, sin EPS indígenas.",
-      "formula": null,
+      "formula": "Conteo directo a partir de la fuente",
       "numerador": "Reclamos en salud",
-      "denominador": null,
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "eps_codigo"
       ],
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_por_eps_tasa",
@@ -1113,7 +1167,8 @@
       "denominador": "Afiliados BDUA",
       "ficha_codigo": null,
       "notas": "El denominador es la foto más reciente de la BDUA, posterior al semestre de los reclamos. No se calcula con menos de 1.000 afiliados.",
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_por_macromotivo",
@@ -1124,14 +1179,15 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Reclamos por macromotivo radicados ante la Supersalud en el semestre. Reclamos contra EPS de los regímenes contributivo y subsidiado, sin EPS indígenas.",
-      "formula": null,
+      "formula": "Conteo directo a partir de la fuente",
       "numerador": "Reclamos en salud",
-      "denominador": null,
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "categoria"
       ],
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_por_macromotivo_tasa",
@@ -1147,7 +1203,8 @@
       "denominador": "Afiliados BDUA",
       "ficha_codigo": null,
       "notas": "El denominador es la foto más reciente de la BDUA, posterior al semestre de los reclamos. No se calcula con menos de 1.000 afiliados.",
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_por_motivo",
@@ -1158,14 +1215,15 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Reclamos por motivo general radicados ante la Supersalud en el semestre. Reclamos contra EPS de los regímenes contributivo y subsidiado, sin EPS indígenas.",
-      "formula": null,
+      "formula": "Conteo directo a partir de la fuente",
       "numerador": "Reclamos en salud",
-      "denominador": null,
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "categoria"
       ],
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_por_motivo_tasa",
@@ -1181,7 +1239,8 @@
       "denominador": "Afiliados BDUA",
       "ficha_codigo": null,
       "notas": "El denominador es la foto más reciente de la BDUA, posterior al semestre de los reclamos. No se calcula con menos de 1.000 afiliados.",
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_eps_macromotivo",
@@ -1192,15 +1251,16 @@
       "sentido": "neutro",
       "tipo_supresion": "conteo",
       "definicion": "Reclamos por EPS y macromotivo radicados ante la Supersalud en el semestre. Reclamos contra EPS de los regímenes contributivo y subsidiado, sin EPS indígenas.",
-      "formula": null,
+      "formula": "Conteo directo a partir de la fuente",
       "numerador": "Reclamos en salud",
-      "denominador": null,
+      "denominador": "No aplica",
       "ficha_codigo": null,
       "desgloses": [
         "categoria",
         "eps_codigo"
       ],
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     },
     {
       "id": "reclamos_eps_macromotivo_tasa",
@@ -1216,7 +1276,8 @@
       "denominador": "Afiliados BDUA",
       "ficha_codigo": null,
       "notas": "El denominador es la foto más reciente de la BDUA, posterior al semestre de los reclamos. No se calcula con menos de 1.000 afiliados.",
-      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas"
+      "enlace_ficha": "https://www.supersalud.gov.co/es-co/nuestra-entidad/cifras-y-estadisticas",
+      "ficha_oficial": false
     }
   ],
   "no_disponibles": [

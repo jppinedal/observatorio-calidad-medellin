@@ -60,7 +60,7 @@ RES256 = {
     "res256_p37_cita_cirugia_general": ("P.3.7", "Espera para cita de cirugía general", "seguridad_efectividad", "días", MENOR, "promedio", {}),
     "res256_p314_satisfaccion": ("P.3.14", "Satisfacción global con la IPS", "percepcion_experiencia", "%", MAYOR, "proporcion", {}),
     "res256_p315_recomendaria": ("P.3.15", "Usuarios que recomendarían su IPS", "percepcion_experiencia", "%", MAYOR, "proporcion", {}),
-    "res256_p314_satisfaccion_transporte": ("P.3.14", "Satisfacción global con el transporte especial de pacientes", "urgencias_traslados", "%", MAYOR, "proporcion", {"notas": "Solo las sedes de transporte especial habilitadas en Medellín que reportan; son pocas."}),
+    "res256_p314_satisfaccion_transporte": ("P.3.14", "Satisfacción global con el transporte especial de pacientes", "urgencias_traslados", "%", MAYOR, "proporcion", {"notas": "Solo las sedes de transporte especial que reportan, cruzadas por código con el REPS vigente. En Medellín son pocas."}),
     "res256_d13_mortalidad_infantil": ("D.1.3", "Mortalidad infantil (menores de 1 año)", "mortalidad", "por 1.000 nacidos vivos", MENOR, "proporcion", {"notas": "SISPRO no documenta la ventana de cálculo de cada corte trimestral."}),
     "res256_d12_mortalidad_materna": ("D.1.2", "Razón de mortalidad materna (país, SISPRO)", "mortalidad", "por 100.000 nacidos vivos", MENOR, "proporcion", {}),
 }
@@ -129,11 +129,14 @@ OTROS = {
         "Mortalidad general por comuna y corregimiento", "mortalidad", "gis_comunas",
         "por 100.000 habitantes", MENOR, "conteo",
         "Tasa de mortalidad general por comuna de residencia, publicada por la Alcaldía de Medellín.",
-        "Defunciones", None, desgloses=["territorio_cod"], notas="Serie detenida en 2022.",
+        "Defunciones de residentes de la comuna", "Población de la comuna (la capa no la publica)",
+        "Tasa publicada: defunciones ÷ población de la comuna × 100.000",
+        desgloses=["territorio_cod"], notas="Serie detenida en 2022.",
     ),
     "poblacion": propio(
         "Población proyectada", "contexto", "dane_poblacion", "habitantes", NEUTRO, "ninguna",
         "Proyección de población del DANE (CNPV 2018).",
+        formula="Proyección publicada por el DANE, área total",
     ),
     "afiliados_bdua": propio(
         "Afiliados al sistema de salud (BDUA)", "contexto", "adres_bdua", "afiliados", NEUTRO,
@@ -159,8 +162,8 @@ OTROS = {
     "aph_registros_finalizacion": propio("Atención prehospitalaria por finalización", "urgencias_traslados", APH, "registros", NEUTRO, "conteo", "Registros por forma de finalización. Los valores vacíos o mal cargados se agrupan.", desgloses=["categoria"]),
     "aph_registros_comuna": propio("Atención prehospitalaria por comuna del evento", "urgencias_traslados", APH, "registros", NEUTRO, "conteo", "Registros por comuna o corregimiento.", desgloses=["territorio_cod"]),
     "aph_meses_con_datos": propio("Meses con datos de atención prehospitalaria", "urgencias_traslados", APH, "meses", NEUTRO, "ninguna", "Meses del año con al menos un registro."),
-    "encuesta_eps_experiencia_global": propio("Experiencia global con la EPS (encuesta nacional)", "percepcion_experiencia", ENC, "%", NEUTRO, "ninguna", "Distribución de respuestas sobre la experiencia global con la EPS en los últimos seis meses.", notas="Es sobre EPS, no sobre IPS; sin desagregación para Medellín ni Antioquia."),
-    "encuesta_eps_recomendaria": propio("Usuarios que recomendarían su EPS (encuesta nacional)", "percepcion_experiencia", ENC, "%", MAYOR, "ninguna", "Porcentaje que sí recomendaría su EPS.", notas="Es sobre EPS, no sobre IPS; sin desagregación para Medellín ni Antioquia."),
+    "encuesta_eps_experiencia_global": propio("Experiencia global con la EPS (encuesta nacional)", "percepcion_experiencia", ENC, "%", NEUTRO, "ninguna", "Distribución de respuestas sobre la experiencia global con la EPS en los últimos seis meses.", "Usuarios que eligieron cada respuesta", "Usuarios encuestados de la EPS", "Porcentaje publicado en el informe (el informe no entrega los conteos)", notas="Es sobre EPS, no sobre IPS; sin desagregación para Medellín ni Antioquia."),
+    "encuesta_eps_recomendaria": propio("Usuarios que recomendarían su EPS (encuesta nacional)", "percepcion_experiencia", ENC, "%", MAYOR, "ninguna", "Porcentaje que sí recomendaría su EPS.", "Usuarios que sí recomendarían su EPS", "Usuarios encuestados de la EPS", "Porcentaje publicado en el informe (el informe no entrega los conteos)", notas="Es sobre EPS, no sobre IPS; sin desagregación para Medellín ni Antioquia."),
 }
 
 # Reclamos: conteo desde la base semestral y su tasa por 10.000 afiliados.
@@ -268,13 +271,24 @@ def construir(fichas: dict[str, dict]) -> dict:
                 "fuente": "sispro_res256", "unidad": unidad, "sentido": sentido,
                 "tipo_supresion": supresion, "ficha_codigo": codigo, **ficha, **extras,
                 "notas": notas, "enlace_ficha": f"{URL_FICHAS}#page={pagina}",
+                "ficha_oficial": True,
                 # El total de Medellín es la suma de las IPS: una sola oculta se deduciría.
                 "desgloses": ["ips_codigo_habilitacion"],
             }
         )
     for indicador, datos in OTROS.items():
-        enlace = FUENTES[datos["fuente"]]["url"]
-        indicadores.append({"id": indicador, **datos, "enlace_ficha": enlace})
+        # Estas cifras no tienen ficha técnica oficial: el enlace lleva a la fuente.
+        indicadores.append(
+            {
+                "id": indicador,
+                **datos,
+                "numerador": datos["numerador"] or f"Número de {datos['unidad']}",
+                "denominador": datos["denominador"] or "No aplica",
+                "formula": datos["formula"] or "Conteo directo a partir de la fuente",
+                "enlace_ficha": FUENTES[datos["fuente"]]["url"],
+                "ficha_oficial": False,
+            }
+        )
     return {"avisos": AVISOS, "fuentes": FUENTES, "indicadores": indicadores,
             "no_disponibles": NO_DISPONIBLES}
 

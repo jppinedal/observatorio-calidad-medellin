@@ -74,16 +74,20 @@ def test_ninguna_celda_oculta_queda_sola_en_su_desglose(datos, catalogo):
 def test_todos_los_indicadores_tienen_ficha_y_datos(datos, catalogo):
     publicados = set(datos["indicador_id"].unique())
     assert publicados == set(catalogo.indicadores)
+    campos = ("nombre", "definicion", "formula", "numerador", "denominador", "unidad", "sentido",
+              "fuente", "enlace_ficha")
     for ficha in catalogo.indicadores.values():
-        for campo in ("nombre", "definicion", "unidad", "sentido", "fuente", "enlace_ficha"):
+        for campo in campos:
             assert ficha.get(campo), f"{ficha['id']} sin {campo}"
         assert ficha["fuente"] in catalogo.contenido["fuentes"]
+        assert ficha["ficha_oficial"] == (ficha["fuente"] == "sispro_res256"), ficha["id"]
+        if ficha["ficha_oficial"]:
+            assert "fichas-tecnicas" in ficha["enlace_ficha"] and "#page=" in ficha["enlace_ficha"]
 
 
 def test_los_indicadores_de_la_resolucion_comparan_tres_territorios(datos):
     comparables = datos.filter(
         pl.col("indicador_id").str.starts_with("res256_p")
-        & ~pl.col("indicador_id").str.ends_with("transporte")
         & pl.col("ips_codigo_habilitacion").is_null()
     )
     por_indicador = comparables.group_by("indicador_id").agg(pl.col("territorio_cod").unique().sort())
