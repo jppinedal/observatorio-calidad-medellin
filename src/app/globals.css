@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colores por función. Las tres series pasan la validación de daltonismo y contraste 3:1. */
+:root {
+  --fondo: #f9f9f7;
+  --superficie: #fcfcfb;
+  --realce: #f0efec;
+  --texto: #0b0b0b;
+  --suave: #52514e;
+  --borde: #d6d5ce;
+  --rejilla: #e1e0d9;
+  --acento: #1c5cab;
+  --sobre-acento: #ffffff;
+  --serie-medellin: #2a78d6;
+  --serie-antioquia: #d95926;
+  --serie-colombia: #148f64;
+  --bien: #006300;
+  --alerta: #8a5a00;
+  --mal: #b02a2a;
+  /* Mapa: un solo tono, de claro a oscuro */
+  --mapa-1: #cde2fb;
+  --mapa-2: #9ec5f4;
+  --mapa-3: #5598e7;
+  --mapa-4: #256abf;
+  --mapa-5: #104281;
+}
+
+.dark {
+  --fondo: #0d0d0d;
+  --superficie: #1a1a19;
+  --realce: #262624;
+  --texto: #f0efec;
+  --suave: #c3c2b7;
+  --borde: #454540;
+  --rejilla: #2c2c2a;
+  --acento: #86b6ef;
+  --sobre-acento: #0b0b0b;
+  --serie-medellin: #3987e5;
+  --serie-antioquia: #d95926;
+  --serie-colombia: #199e70;
+  --bien: #4cc94c;
+  --alerta: #fab219;
+  --mal: #f08a8a;
+  --mapa-1: #0d366b;
+  --mapa-2: #184f95;
+  --mapa-3: #2a78d6;
+  --mapa-4: #6da7ec;
+  --mapa-5: #cde2fb;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-realce: var(--realce);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-borde: var(--borde);
+  --color-acento: var(--acento);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-bien: var(--bien);
+  --color-alerta: var(--alerta);
+  --color-mal: var(--mal);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+  }
+  a {
+    color: var(--acento);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Gráficas */
+.grafica .recharts-cartesian-grid line {
+  stroke: var(--rejilla);
+}
+.grafica .recharts-cartesian-axis-line,
+.grafica .recharts-cartesian-axis-tick-line {
+  stroke: var(--borde);
+}
+.grafica .recharts-cartesian-axis-tick-value {
+  fill: var(--suave);
+  font-size: 12px;
+}
+.grafica .recharts-reference-line line {
+  stroke: var(--suave);
+}
+.grafica .recharts-reference-line text {
+  fill: var(--suave);
+  font-size: 11px;
+}
+
+/* Mapa de comunas. Los selectores dobles ganan a la hoja de Leaflet, que se carga después. */
+.mapa-comunas.leaflet-container {
+  background: var(--superficie);
+}
+.mapa-comunas path.comuna {
+  stroke: var(--superficie);
+  stroke-width: 2px;
+  fill-opacity: 1;
+}
+.mapa-comunas path.comuna:hover,
+.mapa-comunas path.comuna:focus {
+  stroke: var(--texto);
+  outline: none;
+}
+.mapa-comunas path.clase-0 { fill: var(--mapa-1); }
+.mapa-comunas path.clase-1 { fill: var(--mapa-2); }
+.mapa-comunas path.clase-2 { fill: var(--mapa-3); }
+.mapa-comunas path.clase-3 { fill: var(--mapa-4); }
+.mapa-comunas path.clase-4 { fill: var(--mapa-5); }
+.mapa-comunas path.sin-dato { fill: var(--realce); stroke-dasharray: 4 3; }
+.mapa-comunas .leaflet-tooltip {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+.mapa-comunas .leaflet-tooltip::before {
+  display: none;
+}
+.mapa-comunas .leaflet-bar a {
+  background: var(--superficie);
+  color: var(--texto);
+  border-color: var(--borde);
+}
+.mapa-comunas.leaflet-container .leaflet-bar a:hover,
+.mapa-comunas.leaflet-container .leaflet-bar a:focus-visible {
+  background: var(--realce);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
