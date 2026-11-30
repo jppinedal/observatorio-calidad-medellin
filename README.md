@@ -277,6 +277,8 @@ agregar un indicador.
 El código y la documentación propia se publican con la [licencia MIT](LICENSE): se pueden
 usar, cambiar y redistribuir conservando el aviso de autoría.
 
+Las tipografías Lexend y Playfair Display tienen la licencia SIL Open Font License 1.1.
+
 La licencia MIT **no cubre los datos** de `data/` y `public/data/` ni los textos tomados de
 las fuentes, como las definiciones de las fichas técnicas. Cada uno conserva las condiciones
 de su fuente (ver «Fuentes y licencias»).

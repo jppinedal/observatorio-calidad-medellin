@@ -168,6 +168,23 @@ docs/           inventario, diccionario, mantenimiento y evidencia
   `docs/mantenimiento.md`: `tests/test_documentacion.py` lo comprueba.
 - No escribir años fijos en la web ni en los lectores: tomarlos de los datos.
 
+## Guía visual
+
+Pedida por el usuario: juvenil, moderna, interactiva y muy visual, pero sobria e
+impactante porque habla de enfermedad y muerte. Referencias: pareja editorial serif y sans,
+portada negra con bloque carmín y secciones numeradas, e infografía de cifras grandes.
+
+- Titulares en Playfair Display (`.titular`); texto y **todas las cifras** en Lexend.
+- Bloques `tono-papel`, `-tinta`, `-carmin`, `-ambar` y `-grafito`. Pocos de color.
+- El semáforo no usa rojo (el carmín es la identidad de Medellín): «peor» es un bloque
+  oscuro con triángulo y texto.
+- Series: Medellín carmín, Antioquia ámbar, Colombia azul. Rampa carmín en el mapa. Al
+  cambiarlas, validar con el guion de la habilidad `dataviz` en ambos temas.
+- Piezas en `componentes/visual/`: `Mosaico`, `BarrasComparadas`, `Cien` y `Chispa`. Las
+  minigráficas parten de cero y no cruzan huecos ni quiebres de serie.
+- Sin fotos, emojis ni cifras animadas que cuenten hacia arriba. Las animaciones respetan
+  «reducir movimiento».
+
 ## Licencia
 
 Código con licencia MIT (`LICENSE`), elegida por el usuario. No cubre los datos ni los textos
@@ -195,4 +212,6 @@ Pequeños, un tema por commit, en español y con prefijo: `feat`, `fix`, `docs`,
   que se defina la variable `AUTOR_DE_DATOS`. Sin probar contra Vercel.
 - Los push hechos con `GITHUB_TOKEN` no disparan flujos: por eso `etl.yml` llama a
   `azure.yml` con el commit nuevo.
+- En una pestaña oculta las transiciones no avanzan y axe da falsos fallos de contraste:
+  desactívelas antes de auditar.
 - Next 16 no tiene `next lint`. Su documentación está en `node_modules/next/dist/docs/`.
