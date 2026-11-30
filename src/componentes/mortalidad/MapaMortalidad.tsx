@@ -52,6 +52,8 @@ export function MapaMortalidad({ geojson, filas }: { geojson: Comunas; filas: Fi
     [delAnio, limites, anio],
   );
 
+  const masAltas = useMemo(() => delAnio.filter((f) => f.valor !== null).slice(0, 5), [delAnio]);
+  const numeradas = useMemo(() => masAltas.map((f) => f.territorio_cod), [masAltas]);
   const comuna = delAnio.find((f) => f.territorio_cod === elegida);
   const historia = filas
     .filter((f) => f.territorio_cod === elegida)
@@ -72,8 +74,37 @@ export function MapaMortalidad({ geojson, filas }: { geojson: Comunas; filas: Fi
             valores={valores}
             elegida={elegida}
             alElegir={setElegida}
+            numeradas={numeradas}
             titulo={`Mapa de Medellín: mortalidad general por comuna y corregimiento, ${anio}`}
           />
+          <div className="tono-duelo rounded-2xl p-5">
+            <h3 className="titular text-xl">Las cinco tasas más altas de {anio}</h3>
+            <p className="tenue mt-1 text-xs">
+              Son los números del mapa. La tasa no está ajustada por edad: sube donde viven más personas
+              mayores y no califica la atención.
+            </p>
+            <ol className="mt-3 space-y-1">
+              {masAltas.map((f, i) => (
+                <li key={f.territorio_cod}>
+                  <button
+                    type="button"
+                    aria-pressed={f.territorio_cod === elegida}
+                    onClick={() => setElegida(f.territorio_cod)}
+                    className="flex w-full items-center gap-3 rounded-lg border-2 border-transparent px-2 py-1.5 text-left hover:bg-black/25 aria-pressed:border-current aria-pressed:bg-black/25"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-white bg-[#111113] text-xs font-semibold text-white"
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm">{f.territorio}</span>
+                    <span className="cifra text-xl">{textoCifra({ ...f, unidad: "" })}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
           <div>
             <p className="text-sm font-semibold">Defunciones por 100.000 habitantes</p>
             <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">

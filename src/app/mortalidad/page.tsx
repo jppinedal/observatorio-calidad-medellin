@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 
 import { SerieIndicador, TablaDeSerie } from "@/componentes/graficas/SerieIndicador";
+import { PortadaDuelo } from "@/componentes/infografia/PortadaDuelo";
 import { Causas } from "@/componentes/mortalidad/Causas";
+import { Instituciones } from "@/componentes/mortalidad/Instituciones";
 import { MapaMortalidad } from "@/componentes/mortalidad/MapaMortalidad";
 import { BloqueIndicador } from "@/componentes/ui/BloqueIndicador";
-import { Cifra, Corte, NoDisponible, Seccion, Tarjeta, TituloPagina } from "@/componentes/ui/Bloques";
+import { Cifra, Corte, NoDisponible, Seccion, Tarjeta } from "@/componentes/ui/Bloques";
+import { Desplegable } from "@/componentes/ui/Desplegable";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
 import { BarrasComparadas } from "@/componentes/visual/BarrasComparadas";
 import { Mosaico } from "@/componentes/visual/Mosaico";
 import { periodo as textoPeriodo } from "@/lib/formato";
-import { extremos, filasDe, serieComparada, ultimoAcumulado } from "@/lib/series";
+import { esTotal, extremos, filasDe, serieComparada, ultimoAcumulado } from "@/lib/series";
 import { comunas, ficha, filasDeDimension, noDisponible } from "@/lib/servidor";
 
 export const metadata: Metadata = { title: "Mortalidad" };
@@ -38,6 +41,8 @@ export default function Mortalidad() {
   const trienioMedellin = trienio.find((f) => f.territorio_cod === "05001");
   const trienioAntioquia = trienio.find((f) => f.territorio_cod === "05");
   const ultimoDeComunas = extremos(de("mortalidad_general_comuna"))?.[1];
+  const muertes = filasDe(filas, "mortalidad_general_defunciones", "05001").filter(esTotal);
+  const muertesRecientes = muertes.at(-1);
 
   const tablaAnual = (id: string, titulo: string) => (
     <TablaDeSerie titulo={titulo} puntos={serieComparada(filasDe(filas, id), id)} tituloVisible />
@@ -45,13 +50,17 @@ export default function Mortalidad() {
 
   return (
     <>
-      <TituloPagina rotulo="Mortalidad" antetitulo="Cifras sobre vidas perdidas" titulo="Mortalidad">
+      <PortadaDuelo
+        titulo="Mortalidad"
+        definitiva={muertes.filter((f) => !f.es_preliminar).at(-1)}
+        preliminar={muertesRecientes?.es_preliminar ? muertesRecientes : undefined}
+      >
         <p>
           Detrás de cada cifra hay personas. Las muertes dependen de muchas cosas además de la
           atención hospitalaria: la edad de la población, la violencia, las condiciones de vida.
           Estas cifras describen; no califican a los hospitales.
         </p>
-      </TituloPagina>
+      </PortadaDuelo>
       <Indice secciones={SECCIONES} />
 
       <Seccion
@@ -64,7 +73,7 @@ export default function Mortalidad() {
             <Mosaico
               ficha={ficha("mortalidad_general_tasa")}
               filas={de("mortalidad_general_tasa")}
-              tono="tinta"
+              tono="duelo"
               titulo="Tasa bruta más reciente"
             />
             <FichaIndicador ficha={ficha("mortalidad_general_tasa")} />
@@ -96,7 +105,7 @@ export default function Mortalidad() {
       >
         <div className="grid gap-4 lg:grid-cols-[20rem_1fr]">
           <div className="space-y-3">
-            <div className="tono-tinta space-y-4 rounded-2xl p-5">
+            <div className="tono-duelo space-y-4 rounded-2xl p-5">
               <h3 className="text-base font-semibold">
                 Acumulado {trienio[0] ? textoPeriodo(trienio[0].periodo) : "de tres años"}
               </h3>
@@ -142,9 +151,10 @@ export default function Mortalidad() {
         titulo="Muertes en instituciones de salud"
         descripcion="Porcentaje de las muertes ocurridas en hospital, clínica o centro de salud. Se cuenta por el lugar donde ocurrió la muerte, no por residencia: no se puede comparar con las cifras de mortalidad general."
       >
-        <Tarjeta>
+        <Instituciones filas={de("defunciones_en_institucion_pct")} />
+        <Desplegable titulo="Ver la tabla de datos">
           {tablaAnual("defunciones_en_institucion_pct", "Muertes ocurridas en una institución de salud (%)")}
-        </Tarjeta>
+        </Desplegable>
         <NoDisponible dato={noDisponible("defunciones_institucion_medellin")} />
         <FichaIndicador ficha={ficha("defunciones_en_institucion_pct")} />
       </Seccion>

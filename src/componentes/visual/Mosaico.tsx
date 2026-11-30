@@ -15,7 +15,7 @@ import { BarrasComparadas } from "./BarrasComparadas";
 import { Chispa } from "./Chispa";
 import { Cien } from "./Cien";
 
-export type Tono = "papel" | "tinta" | "carmin" | "ambar" | "grafito";
+export type Tono = "papel" | "tinta" | "carmin" | "ambar" | "grafito" | "duelo";
 
 export function Mosaico({
   ficha,

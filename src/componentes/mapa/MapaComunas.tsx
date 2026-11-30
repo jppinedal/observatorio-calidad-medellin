@@ -22,12 +22,15 @@ export function MapaComunas({
   titulo,
   elegida,
   alElegir,
+  numeradas,
 }: {
   geojson: Comunas;
   valores: Record<string, ValorComuna>;
   titulo: string;
   elegida: string;
   alElegir: (territorio: string) => void;
+  /** Territorios que llevan un número encima, en orden; la página debe listarlos en texto. */
+  numeradas?: string[];
 }) {
   const contenedor = useRef<HTMLDivElement>(null);
   const figuras = useRef(new Map<string, Element>());
@@ -84,6 +87,17 @@ export function MapaComunas({
           elegir.current(propiedades.territorio_cod);
         });
         registro.set(propiedades.territorio_cod, elemento);
+
+        const puesto = numeradas?.indexOf(propiedades.territorio_cod) ?? -1;
+        if (puesto < 0 || !mapa) return;
+        const numero = document.createElement("span");
+        numero.textContent = String(puesto + 1);
+        const alfiler = L.marker(trazo.getBounds().getCenter(), {
+          icon: L.divIcon({ html: numero, className: "alfiler", iconSize: [26, 26] }),
+          interactive: false,
+          keyboard: false,
+        }).addTo(mapa);
+        alfiler.getElement()?.setAttribute("aria-hidden", "true");
       });
       setDibujos((n) => n + 1);
 
@@ -97,7 +111,7 @@ export function MapaComunas({
       mapa?.remove();
       registro.clear();
     };
-  }, [geojson, valores]);
+  }, [geojson, valores, numeradas]);
 
   // Marca la comuna elegida sin volver a dibujar el mapa.
   useEffect(() => {
