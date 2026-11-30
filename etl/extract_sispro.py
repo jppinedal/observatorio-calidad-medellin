@@ -1,7 +1,8 @@
 """Indicadores de la Resolución 256 de 2016 (SISPRO MOCA, informes Power BI).
 
 Agrega numerador y denominador reportados para Medellín, Antioquia y Colombia, y detalla las
-IPS de Medellín en los últimos periodos.
+instituciones de Medellín en los últimos periodos. Los totales incluyen a todos los que
+reportan; el detalle con nombre se limita a instituciones confirmadas en el REPS.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ import polars as pl
 from etl.common.contexto import Contexto
 from etl.common.periodos import periodo_sispro
 from etl.common.powerbi import InformePowerBI, en
+from etl.common.reps import CLASES, SEDES, prestadores_institucionales
 from etl.config import ANTIOQUIA, COLOMBIA, MEDELLIN
 
 FUENTE = "sispro_res256"
@@ -124,7 +126,12 @@ def _territorios(ctx: Contexto, informe, salida, sispro_id: int, indicador: str,
             )
 
 
-def _detalle_ips(informe, salida, sispro_id: int, indicador: str) -> None:
+def es_institucion(codigo_sede: str, instituciones: set[str]) -> bool:
+    """Los 10 primeros dígitos del código de sede identifican al prestador."""
+    return codigo_sede[:10] in instituciones
+
+
+def _detalle_ips(informe, salida, sispro_id: int, indicador: str, instituciones: set[str]) -> None:
     base = [en("IndicadorID", [sispro_id]), *FILTRO_TERRITORIO[MEDELLIN]]
     disponibles = informe.consultar(["Periodo"], [("conteo", "CodIPS")], base)
     recientes = sorted(disponibles, key=lambda f: periodo_sispro(f["Periodo"])[1])[-PERIODOS_IPS:]
@@ -140,6 +147,8 @@ def _detalle_ips(informe, salida, sispro_id: int, indicador: str) -> None:
             continue
         periodo, corte = periodo_sispro(f["Periodo"])
         codigo = str(f["CodIPS"]).strip().zfill(12)
+        if not es_institucion(codigo, instituciones):  # personas naturales o sin confirmar
+            continue
         nombre = re.sub(r"^\d+\s*-\s*", "", str(f["IPS"])).strip()
         num = _numero(f["suma_Numerador"])
         salida.agregar(
@@ -149,13 +158,38 @@ def _detalle_ips(informe, salida, sispro_id: int, indicador: str) -> None:
         )
 
 
-def codigos_transporte(ctx: Contexto) -> list[str]:
+def codigos_transporte(ctx: Contexto) -> dict[str, list[str]]:
+    """Sedes de transporte especial del REPS vigente, por territorio."""
     filas = ctx.sesion.soda(
-        "c36g-9fc2",
-        select="codigohabilitacionsede",
-        where=f"municipiosede='{MEDELLIN}' and claseprestador='Transporte Especial de Pacientes'",
+        SEDES,
+        select="codigohabilitacionsede, municipiosede",
+        where=f"claseprestador='{CLASES['transporte']}'",
     )
-    return sorted({f["codigohabilitacionsede"].zfill(12) for f in filas})
+    sedes = [(f["codigohabilitacionsede"].zfill(12), f["municipiosede"]) for f in filas]
+    return {
+        MEDELLIN: sorted({c for c, m in sedes if m == MEDELLIN}),
+        ANTIOQUIA: sorted({c for c, m in sedes if m.startswith(ANTIOQUIA)}),
+        COLOMBIA: sorted({c for c, _ in sedes}),
+    }
+
+
+def _satisfaccion_transporte(ctx: Contexto, informe, salida) -> None:
+    """Satisfacción de las sedes de transporte especial, en los tres territorios."""
+    sispro_id, indicador = SATISFACCION_TRANSPORTE
+    for territorio, codigos in codigos_transporte(ctx).items():
+        if not codigos:
+            raise RuntimeError(f"El REPS no devolvió sedes de transporte para {territorio}")
+        filas = informe.consultar(
+            ["Periodo", "Factor"], [*SUMAS, ("distintos", "CodIPS")],
+            [en("IndicadorID", [sispro_id]), en("CodIPS", codigos)],
+        )
+        for periodo, corte, f in serie(filas):
+            num, den = _numero(f["suma_Numerador"]), _numero(f["suma_Denominador"])
+            salida.agregar(
+                indicador, territorio, periodo, corte,
+                valor=calcular(num, den, float(f["Factor"])), numerador=num, denominador=den,
+                n_reportantes=f["distintos_CodIPS"],
+            )
 
 
 def extraer(ctx: Contexto) -> pl.DataFrame:
@@ -166,28 +200,17 @@ def extraer(ctx: Contexto) -> pl.DataFrame:
         raise RuntimeError(f"La página de SISPRO ya no enlaza estos informes: {faltan}")
 
     salida = ctx.constructor(FUENTE, PAGINA)
+    instituciones = prestadores_institucionales(ctx.sesion)
     for clave, indicadores in INDICADORES_IPS.items():
         informe = InformePowerBI(ctx.sesion, disponibles[clave])
         ctx.meta[" / ".join(clave)] = informe.modelo.get("LastRefreshTime")
         for sispro_id, indicador in indicadores.items():
             _territorios(ctx, informe, salida, sispro_id, indicador,
                          (MEDELLIN, ANTIOQUIA, COLOMBIA), "CodIPS")
-            _detalle_ips(informe, salida, sispro_id, indicador)
+            _detalle_ips(informe, salida, sispro_id, indicador, instituciones)
 
         if clave == ("Experiencia", "IPS"):
-            codigos = codigos_transporte(ctx)
-            sispro_id, indicador = SATISFACCION_TRANSPORTE
-            filas = informe.consultar(
-                ["Periodo", "Factor"], [*SUMAS, ("distintos", "CodIPS")],
-                [en("IndicadorID", [sispro_id]), en("CodIPS", codigos)],
-            )
-            for periodo, corte, f in serie(filas):
-                num, den = _numero(f["suma_Numerador"]), _numero(f["suma_Denominador"])
-                salida.agregar(
-                    indicador, MEDELLIN, periodo, corte,
-                    valor=calcular(num, den, float(f["Factor"])), numerador=num, denominador=den,
-                    n_reportantes=f["distintos_CodIPS"],
-                )
+            _satisfaccion_transporte(ctx, informe, salida)
 
     informe = InformePowerBI(ctx.sesion, disponibles[("Efectividad", "DTS")])
     ctx.meta["Efectividad / DTS"] = informe.modelo.get("LastRefreshTime")
