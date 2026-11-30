@@ -60,6 +60,18 @@ export function comparacionReciente(filas: Fila[], indicador: string): Comparaci
   };
 }
 
+/** Las filas del acumulado de varios años (como «2023-2025») más reciente. */
+export function ultimoAcumulado(filas: Fila[]): Fila[] {
+  const ultimo = filas.map((f) => f.periodo).filter((p) => /^\d{4}-\d{4}$/.test(p)).sort().at(-1);
+  return filas.filter((f) => f.periodo === ultimo);
+}
+
+/** Primer y último periodo presentes en las filas. */
+export function extremos(filas: Fila[]): [string, string] | undefined {
+  const periodos = filas.map((f) => f.periodo).sort();
+  return periodos.length ? [periodos[0], periodos[periodos.length - 1]] : undefined;
+}
+
 /** Territorios en los que se excluyeron reportes por inconsistentes. */
 export function reportesExcluidos(
   celdas: Partial<Record<ClaveTerritorio, Fila>>,

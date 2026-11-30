@@ -147,7 +147,7 @@ export function ReportesDeSede({
 
       <h3 className="pt-2 text-lg font-semibold">Capacidad instalada declarada</h3>
       {capacidad.length === 0 ? (
-        <p>No hay capacidad instalada publicada para esta sede en el corte de 2022.</p>
+        <p>No hay capacidad instalada publicada para esta sede.</p>
       ) : (
         <Tabla
           titulo={`Capacidad instalada en el REPS, corte ${fecha(capacidad[0].fecha_corte)}`}

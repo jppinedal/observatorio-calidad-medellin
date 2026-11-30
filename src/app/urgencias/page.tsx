@@ -17,7 +17,7 @@ import { Indice } from "@/componentes/ui/Indice";
 import { Tabla } from "@/componentes/ui/Tabla";
 import { TablaCruzada } from "@/componentes/ui/TablaCruzada";
 import { fecha, numero } from "@/lib/formato";
-import { filasDe, TERRITORIOS, ultima } from "@/lib/series";
+import { extremos, filasDe, TERRITORIOS, ultima } from "@/lib/series";
 import { ficha, filasDeDimension, noDisponible } from "@/lib/servidor";
 
 export const metadata: Metadata = { title: "Urgencias y traslados" };
@@ -39,6 +39,8 @@ export default function Urgencias() {
   const filas = filasDeDimension("seguridad_efectividad", "urgencias_traslados", "oferta");
   const registros = filasDe(filas, "aph_registros", "05001");
   const meses = new Map(filasDe(filas, "aph_meses_con_datos", "05001").map((f) => [f.periodo, f.valor]));
+  const [desde, hasta] = extremos(registros) ?? ["", ""];
+  const anioAmbulancias = ultima(filas, "ambulancias", "05001")?.fecha_corte.slice(0, 4);
 
   return (
     <>
@@ -81,8 +83,8 @@ export default function Urgencias() {
             })}
           />
           <p className="mt-2 text-sm text-suave">
-            Las ambulancias son la última capacidad instalada publicada como dato abierto (2022). Son
-            las declaradas en el registro, no las que están en servicio.
+            Las ambulancias son la última capacidad instalada publicada como dato abierto, la de{" "}
+            {anioAmbulancias}. Son las declaradas en el registro, no las que están en servicio.
           </p>
         </Tarjeta>
         <FichaIndicador ficha={ficha("ambulancias")} />
@@ -90,12 +92,12 @@ export default function Urgencias() {
 
       <Seccion
         id="prehospitalaria"
-        titulo="Atención prehospitalaria en Medellín, 2018–2022"
+        titulo={`Atención prehospitalaria en Medellín, ${desde}–${hasta}`}
         descripcion="Registros de atención en el sitio del evento publicados en MEData."
       >
         <Advertencia titulo="No compare un año con otro">
           La serie tiene meses sin datos y un salto en 2022 que puede deberse a cambios en el
-          registro. Llega solo hasta 2022.
+          registro. Llega solo hasta {hasta}.
         </Advertencia>
         <Barras
           titulo="Registros por año"

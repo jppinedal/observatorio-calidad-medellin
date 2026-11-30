@@ -87,7 +87,10 @@ export default function Experiencia() {
         <FichaIndicador ficha={ficha("reclamos_por_eps_tasa")} conNombre />
       </Seccion>
 
-      <Seccion id="encuesta" titulo="Encuesta nacional de satisfacción sobre las EPS, 2025">
+      <Seccion
+        id="encuesta"
+        titulo={`Encuesta nacional de satisfacción sobre las EPS, ${recomendaria[0]?.periodo ?? "sin datos"}`}
+      >
         <Advertencia titulo="Es nacional y habla de las EPS">
           No tiene cifras de Medellín ni de Antioquia, y no califica hospitales ni clínicas.
         </Advertencia>

@@ -8,7 +8,15 @@ import { fecha, marcaDeEje, numero, oracion, periodo, valorFormateado } from "./
 import { claseDe, cortes } from "./mapa";
 import { GRUPOS_SEGURIDAD, INDICADORES_SEDE, KPIS } from "./secciones";
 import { semaforo } from "./semaforo";
-import { comparacionReciente, datosDeLineas, reportesExcluidos, serieComparada, ultima } from "./series";
+import {
+  comparacionReciente,
+  datosDeLineas,
+  extremos,
+  reportesExcluidos,
+  serieComparada,
+  ultima,
+  ultimoAcumulado,
+} from "./series";
 import type { Catalogo, Fila, Sede } from "./tipos";
 
 function fila(extra: Partial<Fila>): Fila {
@@ -98,6 +106,19 @@ describe("series", () => {
   it("no deja que una línea cruce un quiebre de serie", () => {
     const datos = datosDeLineas(serieComparada(filas, "x", "2025-01"), (p) => p);
     expect(datos.map((d) => [d.medellin_antes, d.medellin])).toEqual([[3, null], [null, 1], [null, null]]);
+  });
+
+  it("toma el acumulado de varios años más reciente", () => {
+    const mezcla = [
+      fila({ periodo: "2025" }),
+      fila({ periodo: "2023-2025" }),
+      fila({ periodo: "2024-2026", valor: 9 }),
+      fila({ periodo: "2024-2026", territorio_cod: "05" }),
+    ];
+    expect(ultimoAcumulado(mezcla).map((f) => f.periodo)).toEqual(["2024-2026", "2024-2026"]);
+    expect(ultimoAcumulado([fila({ periodo: "2025" })])).toEqual([]);
+    expect(extremos(mezcla)).toEqual(["2023-2025", "2025"]);
+    expect(extremos([])).toBeUndefined();
   });
 
   it("dice dónde se excluyeron reportes", () => {

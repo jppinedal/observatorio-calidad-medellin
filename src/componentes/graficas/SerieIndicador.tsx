@@ -64,7 +64,9 @@ export function SerieIndicador({ ficha, filas, titulo }: { ficha: Ficha; filas: 
   return (
     <div className="space-y-3">
       {hayQuiebre && ficha.quiebre_serie && (
-        <Advertencia titulo="Cambio de serie en 2025">{ficha.quiebre_serie.nota}</Advertencia>
+        <Advertencia titulo={`Cambio de serie en ${ficha.quiebre_serie.desde.slice(0, 4)}`}>
+          {ficha.quiebre_serie.nota}
+        </Advertencia>
       )}
       <GraficaLineas
         titulo={nombre}

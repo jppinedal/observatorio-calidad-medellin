@@ -8,7 +8,8 @@ import { Cifra, Corte, NoDisponible, Seccion, Tarjeta, TituloPagina } from "@/co
 import { Comparacion } from "@/componentes/ui/Comparacion";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
-import { filasDe, serieComparada } from "@/lib/series";
+import { periodo as textoPeriodo } from "@/lib/formato";
+import { extremos, filasDe, serieComparada, ultimoAcumulado } from "@/lib/series";
 import { comunas, ficha, filasDeDimension, noDisponible } from "@/lib/servidor";
 
 export const metadata: Metadata = { title: "Mortalidad" };
@@ -32,9 +33,10 @@ export default function Mortalidad() {
     ...de("mortalidad_materna").filter((f) => /^\d{4}$/.test(f.periodo)),
     ...de("res256_d12_mortalidad_materna").map((f) => ({ ...f, indicador_id: "mortalidad_materna" })),
   ];
-  const trienio = de("mortalidad_materna").filter((f) => f.periodo === "2023-2025");
+  const trienio = ultimoAcumulado(de("mortalidad_materna"));
   const trienioMedellin = trienio.find((f) => f.territorio_cod === "05001");
   const trienioAntioquia = trienio.find((f) => f.territorio_cod === "05");
+  const ultimoDeComunas = extremos(de("mortalidad_general_comuna"))?.[1];
 
   const tablaAnual = (id: string, titulo: string) => (
     <TablaDeSerie titulo={titulo} puntos={serieComparada(filasDe(filas, id), id)} tituloVisible />
@@ -93,7 +95,9 @@ export default function Mortalidad() {
         <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
           <div className="space-y-3">
             <Tarjeta className="space-y-2">
-              <h3 className="font-semibold">Acumulado 2023–2025</h3>
+              <h3 className="font-semibold">
+                Acumulado {trienio[0] ? textoPeriodo(trienio[0].periodo) : "de tres años"}
+              </h3>
               <p>
                 <span className="block text-sm text-suave">Medellín</span>
                 <Cifra fila={trienioMedellin} grande />
@@ -142,7 +146,7 @@ export default function Mortalidad() {
       <Seccion
         id="comunas"
         titulo="Mapa por comunas"
-        descripcion="Mortalidad general según la comuna o corregimiento de residencia (Alcaldía de Medellín). La serie llega hasta 2022. Una tasa alta puede deberse a que allí viven más personas mayores."
+        descripcion={`Mortalidad general según la comuna o corregimiento de residencia (Alcaldía de Medellín). La serie llega hasta ${ultimoDeComunas}. Una tasa alta puede deberse a que allí viven más personas mayores.`}
       >
         <MapaMortalidad geojson={comunas()} filas={de("mortalidad_general_comuna")} />
         <FichaIndicador ficha={ficha("mortalidad_general_comuna")} />
