@@ -2,7 +2,7 @@
   "avisos": [
     "Los indicadores de la Resolución 256 de 2016 son autorreportados por las IPS.",
     "Esta aplicación no es un ranking oficial.",
-    "Las celdas con menos de 5 personas o eventos se ocultan."
+    "Las celdas con entre 1 y 4 personas o eventos se ocultan."
   ],
   "fuentes": {
     "sispro_res256": {
@@ -594,7 +594,7 @@
       "ficha_codigo": "P.3.15",
       "definicion": "Expresa la proporción de usuarios que recomendaría su IPS a familiares y amigos",
       "formula": "Se calcula como el cociente entre el número de usuarios que respondieron “definitivamente sí” o “probablemente sí” a la pregunta:” ¿recomendaría a sus familiares y amigos esta IPS?”, y el número de usuarios que respondieron la pregunta, por 100 expresado como porcentaje (%).",
-      "numerador": "Número de usuarios que respondieron “definitivamente sí” o “probablemente sí” a la pregunta:” ¿recomendaría a sus familiares y amigos esta IPS?”,",
+      "numerador": "Número de usuarios que respondieron “definitivamente sí” o “probablemente sí” a la pregunta:” ¿recomendaría a sus familiares y amigos esta IPS?”",
       "denominador": "Número de usuarios que respondieron la pregunta",
       "unidad_ficha": "Por 100 (%)",
       "periodicidad_ficha": "Semestral",

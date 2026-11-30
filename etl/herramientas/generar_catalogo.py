@@ -213,7 +213,7 @@ NO_DISPONIBLES = [
 AVISOS = [
     "Los indicadores de la Resolución 256 de 2016 son autorreportados por las IPS.",
     "Esta aplicación no es un ranking oficial.",
-    "Las celdas con menos de 5 personas o eventos se ocultan.",
+    "Las celdas con entre 1 y 4 personas o eventos se ocultan.",
 ]
 
 
@@ -239,7 +239,7 @@ def leer_fichas(ruta_pdf) -> dict[str, dict]:
             def con_prefijo(prefijo, celdas=celdas):
                 for c in celdas:
                     if c.startswith(prefijo):
-                        return c[len(prefijo):].strip() or None
+                        return c[len(prefijo):].strip().rstrip(",;") or None
                 return None
 
             fichas[codigo] = {
