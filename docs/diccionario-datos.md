@@ -773,7 +773,7 @@ Defunciones por grupo de la lista 6/67 de la OPS, según residencia.
 
 Defunciones de residentes por cada 100.000 habitantes. Tasa bruta, no ajustada por edad.
 
-- **Unidad:** por 100.000 habitantes. **Sentido:** Más bajo es mejor.
+- **Unidad:** por 100.000 habitantes. **Sentido:** Sin juicio de valor: no lleva semáforo.
 - **Fórmula:** numerador / denominador × 100.000
 - **Numerador:** Defunciones del año (DANE, definitivas)
 - **Denominador:** Población proyectada (DANE)
@@ -782,7 +782,7 @@ Defunciones de residentes por cada 100.000 habitantes. Tasa bruta, no ajustada p
 - **Desglose:** ninguno.
 - **Serie:** 2024 a 2025 (último corte 2025-12-31).
 - **Fuente:** `dane_eevv`. [Fuente (sin ficha técnica oficial)](https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones)
-- **Notas:** Calculada por el observatorio. No se calcula para años parciales.
+- **Notas:** Calculada por el observatorio. No se calcula para años parciales. Sin ajuste por edad: una población más envejecida tiene tasas más altas sin que eso diga nada de la atención.
 
 ### Tasa bruta de mortalidad por grandes causas
 
@@ -790,7 +790,7 @@ Defunciones de residentes por cada 100.000 habitantes. Tasa bruta, no ajustada p
 
 Defunciones de cada grupo 6/67 por cada 100.000 habitantes, sin ajuste por edad.
 
-- **Unidad:** por 100.000 habitantes. **Sentido:** Más bajo es mejor.
+- **Unidad:** por 100.000 habitantes. **Sentido:** Sin juicio de valor: no lleva semáforo.
 - **Fórmula:** numerador / denominador × 100.000
 - **Numerador:** Defunciones del grupo (DANE, definitivas)
 - **Denominador:** Población proyectada (DANE)
@@ -799,7 +799,7 @@ Defunciones de cada grupo 6/67 por cada 100.000 habitantes, sin ajuste por edad.
 - **Desglose:** Categoría (Afecciones originadas en el período perinatal, Causas externas, Enfermedades del sistema circulatorio, Enfermedades transmisibles, Neoplasias (tumores), Signos, síntomas y afecciones mal definidas, Todas las demás enfermedades); sin fila de total en este indicador.
 - **Serie:** 2024 a 2025 (último corte 2025-12-31).
 - **Fuente:** `dane_eevv`. [Fuente (sin ficha técnica oficial)](https://www.dane.gov.co/index.php/estadisticas-por-tema/salud/nacimientos-y-defunciones)
-- **Notas:** Calculada por el observatorio. No se calcula para años parciales.
+- **Notas:** Calculada por el observatorio. No se calcula para años parciales. Sin ajuste por edad: una población más envejecida tiene tasas más altas sin que eso diga nada de la atención.
 
 ### Defunciones ocurridas en institución de salud
 
@@ -824,7 +824,7 @@ Porcentaje de defunciones no fetales ocurridas en hospital, clínica o centro de
 
 Tasa de mortalidad general por comuna de residencia, publicada por la Alcaldía de Medellín.
 
-- **Unidad:** por 100.000 habitantes. **Sentido:** Más bajo es mejor.
+- **Unidad:** por 100.000 habitantes. **Sentido:** Sin juicio de valor: no lleva semáforo.
 - **Fórmula:** Tasa publicada: defunciones ÷ población de la comuna × 100.000
 - **Numerador:** Defunciones de residentes de la comuna
 - **Denominador:** Población de la comuna (la capa no la publica)
@@ -833,7 +833,7 @@ Tasa de mortalidad general por comuna de residencia, publicada por la Alcaldía 
 - **Desglose:** ninguno.
 - **Serie:** 2012 a 2022 (último corte 2022-12-31).
 - **Fuente:** `gis_comunas`. [Fuente (sin ficha técnica oficial)](https://www.medellin.gov.co/servidormapas/rest/services/salud_protec_soc/VC_Datos_Enfermedades/MapServer)
-- **Notas:** Serie detenida en 2022.
+- **Notas:** Serie detenida en 2022. La capa no declara ajuste por edad: se lee como tasa bruta.
 
 ## Indicadores: Urgencias y traslados
 

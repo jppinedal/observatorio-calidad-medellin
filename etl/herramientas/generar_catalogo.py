@@ -86,6 +86,8 @@ REPS = "reps_datos_abiertos"
 ENC = "minsalud_pdf"
 NOTA_BDUA = "El denominador es la foto más reciente de la BDUA, posterior al semestre de los reclamos."
 ALCANCE_RECLAMOS = "Reclamos contra EPS de los regímenes contributivo y subsidiado, sin EPS indígenas."
+# Una tasa sin ajuste por edad no permite decir que un territorio esté mejor que otro.
+NOTA_BRUTA = "Sin ajuste por edad: una población más envejecida tiene tasas más altas sin que eso diga nada de la atención."
 
 OTROS = {
     "mortalidad_materna": propio(
@@ -106,18 +108,18 @@ OTROS = {
         "Defunciones del grupo", desgloses=["categoria"],
     ),
     "mortalidad_general_tasa": propio(
-        "Tasa bruta de mortalidad general", "mortalidad", DANE, "por 100.000 habitantes", MENOR,
+        "Tasa bruta de mortalidad general", "mortalidad", DANE, "por 100.000 habitantes", NEUTRO,
         "proporcion", "Defunciones de residentes por cada 100.000 habitantes. Tasa bruta, no ajustada por edad.",
         "Defunciones del año (DANE, definitivas)", "Población proyectada (DANE)",
         "numerador / denominador × 100.000",
-        notas="Calculada por el observatorio. No se calcula para años parciales.",
+        notas="Calculada por el observatorio. No se calcula para años parciales. " + NOTA_BRUTA,
     ),
     "mortalidad_gran_causa_tasa": propio(
         "Tasa bruta de mortalidad por grandes causas", "mortalidad", DANE, "por 100.000 habitantes",
-        MENOR, "proporcion", "Defunciones de cada grupo 6/67 por cada 100.000 habitantes, sin ajuste por edad.",
+        NEUTRO, "proporcion", "Defunciones de cada grupo 6/67 por cada 100.000 habitantes, sin ajuste por edad.",
         "Defunciones del grupo (DANE, definitivas)", "Población proyectada (DANE)",
         "numerador / denominador × 100.000",
-        notas="Calculada por el observatorio. No se calcula para años parciales.",
+        notas="Calculada por el observatorio. No se calcula para años parciales. " + NOTA_BRUTA,
     ),
     "defunciones_en_institucion_pct": propio(
         "Defunciones ocurridas en institución de salud", "mortalidad", DANE, "%", NEUTRO,
@@ -127,11 +129,11 @@ OTROS = {
     ),
     "mortalidad_general_comuna": propio(
         "Mortalidad general por comuna y corregimiento", "mortalidad", "gis_comunas",
-        "por 100.000 habitantes", MENOR, "conteo",
+        "por 100.000 habitantes", NEUTRO, "conteo",
         "Tasa de mortalidad general por comuna de residencia, publicada por la Alcaldía de Medellín.",
         "Defunciones de residentes de la comuna", "Población de la comuna (la capa no la publica)",
         "Tasa publicada: defunciones ÷ población de la comuna × 100.000",
-        desgloses=["territorio_cod"], notas="Serie detenida en 2022.",
+        desgloses=["territorio_cod"], notas="Serie detenida en 2022. La capa no declara ajuste por edad: se lee como tasa bruta.",
     ),
     "poblacion": propio(
         "Población proyectada", "contexto", "dane_poblacion", "habitantes", NEUTRO, "ninguna",
