@@ -30,7 +30,7 @@ jobs:
         run: pip install -r etl/requirements.txt
 
       - name: Pruebas del código
-        run: python -m pytest --ignore=tests/test_salidas.py
+        run: python -m pytest -m "not datos"
 
       # Una fuente caída no detiene el flujo: conserva su último dato válido y queda
       # como advertencia en el resumen de la corrida.
@@ -40,7 +40,7 @@ jobs:
           SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
 
       - name: Controles sobre los datos publicados
-        run: python -m pytest tests/test_salidas.py
+        run: python -m pytest -m datos
 
       # El push a la rama principal dispara el redeploy en Vercel. Los push hechos con
       # GITHUB_TOKEN no activan otros workflows: el de Azure se encadenará con
@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data public/data
+          git add data public/data docs/diccionario-datos.md
           if git diff --cached --quiet; then
             echo "Sin cambios en los datos"
           else
