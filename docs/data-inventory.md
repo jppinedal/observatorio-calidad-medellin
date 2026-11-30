@@ -141,6 +141,8 @@ Ajustes frente a la lista pedida:
 
 Observaciones: riesgo de que cambien las claves o el formato. El ETL debe leer los enlaces desde la página en cada corrida, validar y conservar el último dato bueno. El código de IPS cruza con REPS rellenando con ceros a 12 dígitos (comprobado con las sedes de transporte).
 
+**Corrección (ETL):** el detalle «por IPS» incluye **profesionales independientes**, que son personas naturales con nombre. El ETL solo publica con nombre a las instituciones que el REPS confirma con NIT; los demás cuentan únicamente en los totales.
+
 ### F02. Resolución 256 de 2016 y fichas técnicas ✅
 
 | Campo | Valor |
@@ -295,7 +297,7 @@ Observaciones: la pantalla ofrece un acceso público de invitado. **No inicié s
 
 Observaciones: Medellín 2025, residencia: 17.003 defunciones y 17.279 nacimientos; ocurrencia: 20.624 defunciones. Sitio de la defunción y causas maternas, solo por departamento.
 
-**Corrección (ETL):** el libro definitivo de 2023 está protegido con contraseña; no se abrió. Se publica desde 2024.
+**Corrección (ETL):** los libros definitivos de 2019 a 2023 están protegidos con contraseña; no se abrieron. Las defunciones por causa se publican desde 2024.
 
 ### F13. DANE EEVV, microdatos ❌ automatización
 

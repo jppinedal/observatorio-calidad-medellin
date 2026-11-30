@@ -29,6 +29,9 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
   denominador, sentido, fuente y enlace. Solo la Res. 256 tiene ficha técnica oficial.
 - Solo agregados, sin datos personales. Se ocultan los conteos de 1 a 4 (los ceros se
   muestran), con supresión complementaria.
+- Con nombre propio solo aparecen instituciones que el REPS confirma como IPS o transporte
+  especial con NIT (`common/reps.py`). Los profesionales independientes son personas:
+  cuentan en los totales y nunca en el detalle.
 - Aviso visible: los indicadores de la Res. 256 son autorreportados por las IPS y la app
   no es un ranking oficial.
 - Si una fuente falla, se conserva el último dato válido y se registra el intento.

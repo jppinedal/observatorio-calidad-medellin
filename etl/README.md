@@ -69,7 +69,22 @@ inesperadas o con menos de la mitad de las filas anteriores.
 | `public/data/indicadores.json` | Fichas, fuentes, avisos y lo no disponible |
 | `public/data/estado.json` | Estado y fechas de cada fuente |
 | `public/data/geo/comunas.geojson` | 16 comunas y 5 corregimientos |
+| `public/data/directorio/ips.json` | Sedes de IPS y de transporte especial de Medellín (REPS) |
+| `public/data/directorio/capacidad_sedes.json` | Capacidad declarada por sede (corte de 2022) |
+| `public/data/descargas/observatorio-csv.zip` | Todos los datos en CSV, con fichas y fuentes |
 | `public/data/manifiesto.json` | Fechas de corte y tamaños |
+
+Para el buscador de IPS, cruce `ips_codigo_habilitacion` (indicadores) con
+`codigo_habilitacion` (directorio). Algunas sedes que reportaron ya no están en el REPS
+vigente: tienen indicadores y no ficha de directorio.
+
+## Privacidad: quién aparece con nombre
+
+SISPRO también recibe reportes de **profesionales independientes**, que son personas
+naturales. Cuentan en los totales, pero **nunca** en el detalle: solo se publica nombre y
+detalle de prestadores que el REPS confirma como IPS o transporte especial **con NIT**. Lo
+que no se puede confirmar queda fuera. El directorio no incluye teléfonos, correos ni
+documentos.
 
 Cada JSON de datos tiene la forma
 `{"comunes": {...}, "columnas": [...], "filas": [[...]]}`: una fila completa es `comunes`
@@ -125,7 +140,10 @@ Edite `etl/herramientas/generar_catalogo.py`, no el JSON.
 ## Mantenimiento manual
 
 - **Informes del Ministerio:** las direcciones son de la edición 2025 (`extract_minsalud.py`).
-- **DANE 2023:** el libro definitivo está protegido con contraseña; se publica desde 2024.
+- **DANE 2019–2023:** los libros definitivos están protegidos con contraseña y no se abren;
+  las defunciones por causa empiezan en 2024. Las series largas de mortalidad salen de
+  SISPRO (infantil desde 2016, materna desde 2014), la Gobernación (materna desde 2005) y
+  el mapa de la Alcaldía (por comuna, 2012–2022).
 - **REPS:** vea [`data/manual/reps/README.md`](../data/manual/reps/README.md).
 - **SISPRO y Ranking:** el acceso a Power BI no está documentado y puede cambiar sin aviso.
 - **Licencia DANE:** falta la confirmación escrita antes del lanzamiento público.
