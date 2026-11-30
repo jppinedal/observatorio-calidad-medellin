@@ -1,0 +1,148 @@
+import type { Metadata } from "next";
+
+import { Barras } from "@/componentes/graficas/Barras";
+import { SERIE } from "@/componentes/graficas/Series";
+import { BloqueIndicador } from "@/componentes/ui/BloqueIndicador";
+import {
+  Advertencia,
+  Cifra,
+  NoDisponible,
+  Seccion,
+  Tarjeta,
+  textoCifra,
+  TituloPagina,
+} from "@/componentes/ui/Bloques";
+import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
+import { Indice } from "@/componentes/ui/Indice";
+import { Tabla } from "@/componentes/ui/Tabla";
+import { TablaCruzada } from "@/componentes/ui/TablaCruzada";
+import { fecha, numero } from "@/lib/formato";
+import { filasDe, TERRITORIOS, ultima } from "@/lib/series";
+import { ficha, filasDeDimension, noDisponible } from "@/lib/servidor";
+
+export const metadata: Metadata = { title: "Urgencias y traslados" };
+
+const SECCIONES = [
+  { id: "urgencias", titulo: "Atención en urgencias" },
+  { id: "traslados", titulo: "Traslado especial de pacientes" },
+  { id: "prehospitalaria", titulo: "Atención prehospitalaria" },
+  { id: "ausentes", titulo: "Lo que no está disponible" },
+];
+
+const OFERTA = [
+  { id: "reps_prestadores_transporte", nombre: "Prestadores de transporte especial" },
+  { id: "reps_sedes_transporte", nombre: "Sedes de transporte especial" },
+  { id: "ambulancias", nombre: "Ambulancias declaradas" },
+];
+
+export default function Urgencias() {
+  const filas = filasDeDimension("seguridad_efectividad", "urgencias_traslados", "oferta");
+  const registros = filasDe(filas, "aph_registros", "05001");
+  const meses = new Map(filasDe(filas, "aph_meses_con_datos", "05001").map((f) => [f.periodo, f.valor]));
+
+  return (
+    <>
+      <TituloPagina titulo="Urgencias y traslados">
+        <p>Tiempos de espera en urgencias, transporte de pacientes y atención en el sitio del evento.</p>
+      </TituloPagina>
+      <Indice secciones={SECCIONES} />
+
+      <Seccion
+        id="urgencias"
+        titulo="Atención en urgencias"
+        descripcion="Reportes de las instituciones según la Resolución 256 de 2016."
+      >
+        <BloqueIndicador ficha={ficha("res256_p310_triage2")} filas={filas} />
+        <BloqueIndicador ficha={ficha("res256_p213_reingreso_urgencias_72h")} filas={filas} />
+      </Seccion>
+
+      <Seccion id="traslados" titulo="Traslado especial de pacientes">
+        <BloqueIndicador ficha={ficha("res256_p314_satisfaccion_transporte")} filas={filas} />
+        <Tarjeta>
+          <Tabla
+            titulo="Oferta habilitada en el REPS"
+            columnas={[
+              { titulo: "Concepto" },
+              ...TERRITORIOS.map((t) => ({ titulo: t.nombre, numerica: true })),
+              { titulo: "Corte" },
+            ]}
+            filas={OFERTA.map(({ id, nombre }) => {
+              const medellin = ultima(filas, id, "05001");
+              return {
+                clave: id,
+                celdas: [
+                  nombre,
+                  ...TERRITORIOS.map((t) => (
+                    <Cifra key={t.clave} fila={ultima(filas, id, t.codigo)} conUnidad={false} />
+                  )),
+                  medellin ? fecha(medellin.fecha_corte) : "Sin dato",
+                ],
+              };
+            })}
+          />
+          <p className="mt-2 text-sm text-suave">
+            Las ambulancias son la última capacidad instalada publicada como dato abierto (2022). Son
+            las declaradas en el registro, no las que están en servicio.
+          </p>
+        </Tarjeta>
+        <FichaIndicador ficha={ficha("ambulancias")} />
+      </Seccion>
+
+      <Seccion
+        id="prehospitalaria"
+        titulo="Atención prehospitalaria en Medellín, 2018–2022"
+        descripcion="Registros de atención en el sitio del evento publicados en MEData."
+      >
+        <Advertencia titulo="No compare un año con otro">
+          La serie tiene meses sin datos y un salto en 2022 que puede deberse a cambios en el
+          registro. Llega solo hasta 2022.
+        </Advertencia>
+        <Barras
+          titulo="Registros por año"
+          unidad="Registros de atención prehospitalaria"
+          series={[SERIE.medellin]}
+          grupos={[...registros].reverse().map((f) => ({
+            clave: f.periodo,
+            etiqueta: f.periodo,
+            detalle: `${numero(meses.get(f.periodo) ?? 0)} meses con datos`,
+            valores: [{ serie: SERIE.medellin, valor: f.valor, texto: textoCifra(f) }],
+          }))}
+        />
+        <details className="rounded-lg border border-borde bg-superficie p-3">
+          <summary className="cursor-pointer font-semibold">Ver las tablas de detalle</summary>
+          <div className="mt-3 space-y-6">
+            <TablaCruzada
+              titulo="Registros por naturaleza del evento"
+              encabezado="Naturaleza"
+              filas={filasDe(filas, "aph_registros_naturaleza")}
+              porFila={(f) => f.categoria ?? ""}
+              porColumna={(f) => f.periodo}
+            />
+            <TablaCruzada
+              titulo="Registros por forma de finalización"
+              encabezado="Finalización"
+              filas={filasDe(filas, "aph_registros_finalizacion")}
+              porFila={(f) => f.categoria ?? ""}
+              porColumna={(f) => f.periodo}
+            />
+            <TablaCruzada
+              titulo="Registros por comuna o corregimiento del evento"
+              encabezado="Comuna o corregimiento"
+              filas={[...filasDe(filas, "aph_registros_comuna")].sort((a, b) =>
+                a.territorio_cod.localeCompare(b.territorio_cod),
+              )}
+              porFila={(f) => f.territorio}
+              porColumna={(f) => f.periodo}
+            />
+          </div>
+        </details>
+        <FichaIndicador ficha={ficha("aph_registros")} />
+      </Seccion>
+
+      <Seccion id="ausentes" titulo="Lo que no está disponible">
+        <NoDisponible dato={noDisponible("crue")} />
+        <NoDisponible dato={noDisponible("aph_reciente")} />
+      </Seccion>
+    </>
+  );
+}
