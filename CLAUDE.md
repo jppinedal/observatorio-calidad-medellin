@@ -15,7 +15,10 @@ Por fases. Al terminar cada una: resumir lo hecho y **esperar el OK** antes de s
 | F2 | Diccionario de datos (`docs/diccionario-datos.md`) | Aprobada |
 | F3 | Frontend | Aprobada |
 | F4 | CI/CD y despliegue | Aprobada (sin subir ni probar en GitHub) |
-| F5 | README y documentación (`README.md`, `docs/mantenimiento.md`) | En revisión |
+| F5 | README y documentación (`README.md`, `docs/mantenimiento.md`) | Aprobada |
+
+Las cinco fases del encargo están aprobadas. Publicar es una tarea del usuario (ver
+`README.md`); los cambios nuevos se siguen presentando antes de darlos por terminados.
 
 ## Reglas de datos
 
