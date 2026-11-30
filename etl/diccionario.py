@@ -41,7 +41,8 @@ COLUMNAS_INDICADORES = {
     "url_fuente": "Página, informe o archivo del que sale la cifra.",
     "eps_codigo": "Código de la EPS en Supersalud y BDUA; une reclamos con afiliados. La encuesta no lo trae.",
     "categoria": "Desglose: causa de muerte, motivo de reclamo, tipo de capacidad, naturaleza jurídica, finalización o respuesta. Vacío en totales.",
-    "n_reportantes": "Cuántos prestadores, incluidos profesionales independientes, hay detrás de un total por territorio de la Res. 256. Vacío en las demás filas.",
+    "n_reportantes": "Cuántos prestadores, incluidos profesionales independientes, entran en un total por territorio de la Res. 256, sin contar los excluidos. Vacío en las demás filas.",
+    "n_excluidos": "Reportes excluidos por tener numerador mayor que el denominador (proporciones de la Res. 256). En un total, cuántos; en el detalle por institución, `1` si ese reporte se excluyó y queda sin cifras. Vacío donde la regla no aplica.",
     "suprimido": "`true` si la cifra se ocultó por privacidad o para que otra no se deduzca.",
 }
 
@@ -113,7 +114,8 @@ FORMATOS_PERIODO = (
 
 REGLAS = (
     "Valor vacío con `suprimido = true`: oculto por privacidad. No es cero.",
-    "Valor vacío con `suprimido = false`: no se puede calcular (la mortalidad de la comuna «sin información» no tiene población).",
+    "Valor vacío con `suprimido = false`: no se puede calcular (la mortalidad de la comuna «sin información» no tiene población) o, en el detalle con `n_excluidos = 1`, el reporte se excluyó.",
+    "En las proporciones de la Res. 256 los totales excluyen los reportes con numerador mayor que el denominador; `n_excluidos` dice cuántos. La regla no detecta otros errores de reporte.",
     "Un periodo que no aparece es un periodo sin reporte. No es cero.",
     "No sume ni promedie tasas: vuelva a dividir la suma de numeradores por la de denominadores.",
     "En un desglose con celdas ocultas, la suma de las partes no alcanza el total.",
@@ -154,6 +156,7 @@ CAMPOS_FICHA = {
     "notas": "Advertencias de lectura.",
     "quiebre_serie": "`{desde, nota}`: a partir de ese periodo la serie no es comparable.",
     "desgloses": "Columnas cuyas partes suman un total; guían la supresión complementaria.",
+    "excluye_imposibles": "`true` si se excluyen los reportes con numerador mayor que el denominador.",
 }
 
 OTROS_ARCHIVOS = {

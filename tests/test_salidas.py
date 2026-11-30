@@ -99,6 +99,21 @@ def test_los_indicadores_de_la_resolucion_comparan_tres_territorios(datos):
         assert territorios == ["00", "05", MEDELLIN], indicador
 
 
+def test_ninguna_proporcion_publicada_supera_su_denominador(datos, catalogo):
+    con_regla = [i for i, f in catalogo.indicadores.items() if f.get("excluye_imposibles")]
+    assert con_regla
+    filas = datos.filter(pl.col("indicador_id").is_in(con_regla))
+    assert filas.filter(pl.col("numerador") > pl.col("denominador")).height == 0
+    assert filas["n_excluidos"].null_count() == 0
+    otras = datos.filter(~pl.col("indicador_id").is_in(con_regla))
+    assert otras["n_excluidos"].null_count() == otras.height
+    detalle = filas.filter(pl.col("ips_codigo_habilitacion").is_not_null())
+    excluidos = detalle.filter(pl.col("n_excluidos") > 0)
+    assert excluidos["n_excluidos"].eq(1).all()
+    for columna in ("valor", "numerador", "denominador"):
+        assert excluidos[columna].null_count() == excluidos.height
+
+
 def test_el_detalle_por_ips_es_solo_de_medellin(datos):
     ips = datos.filter(pl.col("ips_codigo_habilitacion").is_not_null())
     assert ips["territorio_cod"].unique().to_list() == [MEDELLIN]

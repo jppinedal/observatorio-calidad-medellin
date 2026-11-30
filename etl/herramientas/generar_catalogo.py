@@ -29,8 +29,6 @@ QUIEBRE = {
 }
 # La serie nacional tiene cortes con valores muy alejados del resto (vistos en noviembre de 2026).
 ATIPICOS = {
-    "res256_p210_eventos_medicamentos_hospitalizacion": "Cortes nacionales atípicos en 2023-09 y 2024-03.",
-    "res256_p211_eventos_medicamentos_urgencias": "Corte nacional atípico en 2024-12.",
     "res256_p31_cita_medicina_general": "Corte nacional atípico en 2025-09.",
     "res256_p315_recomendaria": "Corte nacional atípico en 2024-09.",
 }
@@ -66,6 +64,12 @@ RES256 = {
 }
 
 NOTA_AGREGADO = " Los totales territoriales son suma de numeradores sobre suma de denominadores reportados."
+NOTA_EXCLUSION = (
+    " Se excluyen los reportes de un prestador en un periodo con numerador mayor que el denominador,"
+    " porque no son posibles; cada cifra indica cuántos se excluyeron."
+)
+# El Ministerio los calcula por territorio: no hay reportes de prestadores que revisar.
+CALCULADOS_POR_EL_MINISTERIO = ("res256_d12_mortalidad_materna", "res256_d13_mortalidad_infantil")
 
 
 def propio(nombre, dimension, fuente, unidad, sentido, supresion, definicion, numerador=None,
@@ -267,13 +271,16 @@ def construir(fichas: dict[str, dict]) -> dict:
         notas = " ".join(n for n in (extras.get("notas"), ATIPICOS.get(indicador)) if n)
         if indicador != "res256_d12_mortalidad_materna":
             notas = (notas + NOTA_AGREGADO).strip()
+        excluye = supresion == "proporcion" and indicador not in CALCULADOS_POR_EL_MINISTERIO
+        if excluye:
+            notas += NOTA_EXCLUSION
         indicadores.append(
             {
                 "id": indicador, "nombre": nombre, "dimension": dimension,
                 "fuente": "sispro_res256", "unidad": unidad, "sentido": sentido,
                 "tipo_supresion": supresion, "ficha_codigo": codigo, **ficha, **extras,
                 "notas": notas, "enlace_ficha": f"{URL_FICHAS}#page={pagina}",
-                "ficha_oficial": True,
+                "ficha_oficial": True, "excluye_imposibles": excluye,
                 # El total de Medellín es la suma de las IPS: una sola oculta se deduciría.
                 "desgloses": ["ips_codigo_habilitacion"],
             }

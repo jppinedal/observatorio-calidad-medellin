@@ -78,6 +78,19 @@ def en(propiedad: str, valores: Sequence[str | int]) -> dict:
     }
 
 
+def mayor_que(izquierda: str, derecha: str) -> dict:
+    """Filtro «izquierda > derecha» entre dos columnas, fila por fila. Un vacío cuenta como cero."""
+    return {
+        "Condition": {
+            "Comparison": {
+                "ComparisonKind": 1,
+                "Left": _columna(izquierda),
+                "Right": _columna(derecha),
+            }
+        }
+    }
+
+
 class InformePowerBI:
     def __init__(self, sesion: Sesion, url: str, entidad: str = "Query1") -> None:
         self.sesion = sesion

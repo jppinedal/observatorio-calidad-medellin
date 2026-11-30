@@ -9,6 +9,7 @@ from pathlib import Path
 
 import polars as pl
 
+from etl.common.esquema import COLUMNAS, COLUMNAS_EXTRA
 from etl.config import Rutas
 
 
@@ -31,8 +32,21 @@ class Almacen:
         return self.rutas.cache / f"{fuente}.parquet"
 
     def leer(self, fuente: str) -> pl.DataFrame | None:
+        """La caché de una fuente. Una extensión del esquema agregada después queda vacía."""
         ruta = self._ruta(fuente)
-        return pl.read_parquet(ruta) if ruta.exists() else None
+        if not ruta.exists():
+            return None
+        df = pl.read_parquet(ruta)
+        nuevas = [c for c in COLUMNAS_EXTRA if c not in df.columns]
+        if nuevas and set(df.columns) | set(nuevas) == set(COLUMNAS):
+            vacias = [pl.lit(None, dtype=COLUMNAS[c]).alias(c) for c in nuevas]
+            df = df.with_columns(vacias).select(list(COLUMNAS))
+        return df
+
+    def desactualizada(self, fuente: str) -> bool:
+        """Verdadero si el archivo guardado no tiene las columnas del esquema actual."""
+        ruta = self._ruta(fuente)
+        return ruta.exists() and list(pl.read_parquet_schema(ruta)) != list(COLUMNAS)
 
     def guardar(self, fuente: str, df: pl.DataFrame) -> None:
         ruta = self._ruta(fuente)

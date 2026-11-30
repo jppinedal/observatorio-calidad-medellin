@@ -27,11 +27,13 @@ COLUMNAS_BASE: dict[str, pl.DataType] = {
     "es_preliminar": pl.Boolean,
     "url_fuente": pl.String,
 }
-# Extensiones: código de EPS para cruzar fuentes, desglose, cobertura del reporte y supresión.
+# Extensiones: código de EPS para cruzar fuentes, desglose, cobertura del reporte, reportes
+# excluidos por inconsistentes y supresión.
 COLUMNAS_EXTRA: dict[str, pl.DataType] = {
     "eps_codigo": pl.String,
     "categoria": pl.String,
     "n_reportantes": pl.Int64,
+    "n_excluidos": pl.Int64,
     "suprimido": pl.Boolean,
 }
 COLUMNAS = {**COLUMNAS_BASE, **COLUMNAS_EXTRA}
@@ -60,7 +62,7 @@ def _columna(nombre: str) -> pa.Column:
         comprobaciones.append(pa.Check.str_matches(r"^(00|05|05001|05001-C\d{2})$"))
     elif nombre == "ips_codigo_habilitacion":
         comprobaciones.append(pa.Check.str_matches(r"^\d{12}$"))
-    elif nombre in ("valor", "numerador", "denominador", "n_reportantes"):
+    elif nombre in ("valor", "numerador", "denominador", "n_reportantes", "n_excluidos"):
         comprobaciones.append(pa.Check.ge(0))
     return pa.Column(tipo, checks=comprobaciones, nullable=nombre not in OBLIGATORIAS)
 
@@ -111,6 +113,7 @@ class Constructor:
         eps_codigo: str | None = None,
         categoria: str | None = None,
         n_reportantes: int | None = None,
+        n_excluidos: int | None = None,
         es_preliminar: bool = False,
         url_fuente: str | None = None,
     ) -> None:
@@ -136,6 +139,7 @@ class Constructor:
                 "eps_codigo": eps_codigo,
                 "categoria": categoria,
                 "n_reportantes": None if n_reportantes is None else int(n_reportantes),
+                "n_excluidos": None if n_excluidos is None else int(n_excluidos),
                 "suprimido": False,
             }
         )

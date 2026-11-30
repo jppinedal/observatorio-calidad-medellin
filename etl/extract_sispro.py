@@ -3,6 +3,9 @@
 Agrega numerador y denominador reportados para Medellín, Antioquia y Colombia, y detalla las
 instituciones de Medellín en los últimos periodos. Los totales incluyen a todos los que
 reportan; el detalle con nombre se limita a instituciones confirmadas en el REPS.
+
+En las proporciones, un reporte (la suma de un prestador en un periodo) con numerador mayor
+que el denominador no es posible: se excluye de los totales y del detalle, y se cuenta.
 """
 
 from __future__ import annotations
@@ -14,7 +17,7 @@ import polars as pl
 
 from etl.common.contexto import Contexto
 from etl.common.periodos import periodo_sispro
-from etl.common.powerbi import InformePowerBI, en
+from etl.common.powerbi import InformePowerBI, en, mayor_que
 from etl.common.reps import CLASES, SEDES, prestadores_institucionales
 from etl.config import ANTIOQUIA, COLOMBIA, MEDELLIN
 
@@ -69,6 +72,8 @@ FILTRO_TERRITORIO = {
     COLOMBIA: [],
 }
 SUMAS = (("suma", "Numerador"), ("suma", "Denominador"))
+IMPOSIBLE = mayor_que("Numerador", "Denominador")
+LOTE_PRESTADORES = 500  # códigos por consulta
 
 
 def enlaces(pagina: str) -> dict[tuple[str, str], str]:
@@ -108,23 +113,83 @@ def serie(filas: list[dict], desde: str = PRIMER_PERIODO) -> list[tuple[str, str
     return [salida[c] for c in sorted(salida)]
 
 
-def _territorios(ctx: Contexto, informe, salida, sispro_id: int, indicador: str, territorios,
-                 contar: str | None, desde: str = PRIMER_PERIODO) -> None:
-    agregados = list(SUMAS) + ([("distintos", contar)] if contar else [])
-    for territorio in territorios:
-        filas = informe.consultar(
-            ["Periodo", "Factor"], agregados,
-            [en("IndicadorID", [sispro_id]), *FILTRO_TERRITORIO[territorio]],
+def es_imposible(numerador: float | None, denominador: float | None) -> bool:
+    """La misma regla del filtro IMPOSIBLE: un valor vacío cuenta como cero."""
+    return (numerador or 0) > (denominador or 0)
+
+
+def reportes_imposibles(informe, filtros: list[dict]) -> dict[str, dict]:
+    """periodo -> sumas y número de los prestadores cuyo reporte del periodo es imposible.
+
+    SISPRO puede traer varias filas de un prestador en un periodo (por ejemplo, una con el
+    numerador y otra con el denominador), así que la regla se aplica a su suma. Una suma solo
+    puede ser imposible si alguna fila lo es: basta revisar a esos prestadores.
+    """
+    candidatas = informe.consultar(
+        ["Periodo", "CodIPS"], [("conteo", "CodIPS")], [*filtros, IMPOSIBLE]
+    )
+    pares = {(f["Periodo"], f["CodIPS"]) for f in candidatas}
+    if any(codigo is None for _, codigo in pares):
+        raise ValueError("Hay filas sin código de prestador: no se puede aplicar la exclusión")
+    periodos = sorted({p for p, _ in pares}, key=str)
+    codigos = sorted({c for _, c in pares}, key=str)
+    salida: dict[str, dict] = {}
+    for inicio in range(0, len(codigos), LOTE_PRESTADORES):
+        lote = codigos[inicio : inicio + LOTE_PRESTADORES]
+        sumas = informe.consultar(
+            ["Periodo", "CodIPS"], SUMAS, [*filtros, en("Periodo", periodos), en("CodIPS", lote)]
         )
-        if not filas:
-            ctx.avisos.append(f"{indicador}: sin datos para {territorio}")
-        for periodo, corte, f in serie(filas, desde):
+        for f in sumas:
             num, den = _numero(f["suma_Numerador"]), _numero(f["suma_Denominador"])
-            salida.agregar(
-                indicador, territorio, periodo, corte,
-                valor=calcular(num, den, float(f["Factor"])), numerador=num, denominador=den,
-                n_reportantes=f[f"distintos_{contar}"] if contar else None,
-            )
+            if (f["Periodo"], f["CodIPS"]) in pares and es_imposible(num, den):
+                fuera = salida.setdefault(
+                    f["Periodo"], {"numerador": 0.0, "denominador": 0.0, "reportes": 0}
+                )
+                fuera["numerador"] += num or 0
+                fuera["denominador"] += den or 0
+                fuera["reportes"] += 1
+    return salida
+
+
+def descontar(total: dict, fuera: dict | None) -> tuple[float | None, float | None, int]:
+    """(numerador, denominador, reportes excluidos) de un periodo sin los reportes imposibles."""
+    num, den = _numero(total["suma_Numerador"]), _numero(total["suma_Denominador"])
+    if fuera is None:
+        return num, den, 0
+    num, den = (num or 0) - fuera["numerador"], (den or 0) - fuera["denominador"]
+    if num < 0 or den < 0:
+        raise ValueError("Los reportes excluidos suman más que el total: las consultas no cuadran")
+    return num, den, fuera["reportes"]
+
+
+def excluye_imposibles(ctx: Contexto, indicador: str) -> bool:
+    return bool(ctx.catalogo[indicador].get("excluye_imposibles"))
+
+
+def totales(ctx: Contexto, informe, salida, indicador: str, territorio: str, filtros: list[dict],
+            por_prestador: bool, desde: str = PRIMER_PERIODO) -> int:
+    """Agrega la serie de un territorio y devuelve cuántos periodos llegaron."""
+    excluye = excluye_imposibles(ctx, indicador)
+    agregados = list(SUMAS) + ([("distintos", "CodIPS")] if por_prestador else [])
+    periodos = serie(informe.consultar(["Periodo", "Factor"], agregados, filtros), desde)
+    fuera = reportes_imposibles(informe, filtros) if excluye and periodos else {}
+    for periodo, corte, f in periodos:
+        num, den, excluidos = descontar(f, fuera.get(f["Periodo"]))
+        salida.agregar(
+            indicador, territorio, periodo, corte,
+            valor=calcular(num, den, float(f["Factor"])), numerador=num, denominador=den,
+            n_reportantes=f["distintos_CodIPS"] - excluidos if por_prestador else None,
+            n_excluidos=excluidos if excluye else None,
+        )
+    return len(periodos)
+
+
+def _territorios(ctx: Contexto, informe, salida, sispro_id: int, indicador: str, territorios,
+                 por_prestador: bool, desde: str = PRIMER_PERIODO) -> None:
+    for territorio in territorios:
+        filtros = [en("IndicadorID", [sispro_id]), *FILTRO_TERRITORIO[territorio]]
+        if not totales(ctx, informe, salida, indicador, territorio, filtros, por_prestador, desde):
+            ctx.avisos.append(f"{indicador}: sin datos para {territorio}")
 
 
 def es_institucion(codigo_sede: str, instituciones: set[str]) -> bool:
@@ -132,7 +197,9 @@ def es_institucion(codigo_sede: str, instituciones: set[str]) -> bool:
     return codigo_sede[:10] in instituciones
 
 
-def _detalle_ips(informe, salida, sispro_id: int, indicador: str, instituciones: set[str]) -> None:
+def detalle_ips(ctx: Contexto, informe, salida, sispro_id: int, indicador: str,
+                instituciones: set[str]) -> None:
+    excluye = excluye_imposibles(ctx, indicador)
     base = [en("IndicadorID", [sispro_id]), *FILTRO_TERRITORIO[MEDELLIN]]
     disponibles = informe.consultar(["Periodo"], [("conteo", "CodIPS")], base)
     recientes = sorted(disponibles, key=lambda f: periodo_sispro(f["Periodo"])[1])[-PERIODOS_IPS:]
@@ -143,19 +210,22 @@ def _detalle_ips(informe, salida, sispro_id: int, indicador: str, instituciones:
         [*base, en("Periodo", [f["Periodo"] for f in recientes])],
     )
     for f in filas:
-        den = _numero(f["suma_Denominador"])
-        if not den:  # sin denominador no hay indicador
+        num, den = _numero(f["suma_Numerador"]), _numero(f["suma_Denominador"])
+        excluido = excluye and es_imposible(num, den)
+        if not den and not excluido:  # sin denominador no hay indicador
             continue
         periodo, corte = periodo_sispro(f["Periodo"])
         codigo = str(f["CodIPS"]).strip().zfill(12)
         if not es_institucion(codigo, instituciones):  # personas naturales o sin confirmar
             continue
         nombre = re.sub(r"^\d+\s*-\s*", "", str(f["IPS"])).strip()
-        num = _numero(f["suma_Numerador"])
+        if excluido:  # la fila queda para no confundirla con un periodo sin reporte
+            num = den = None
         salida.agregar(
             indicador, MEDELLIN, periodo, corte,
             valor=calcular(num, den, float(f["Factor"])), numerador=num, denominador=den,
             ips_codigo=codigo, ips_nombre=nombre,
+            n_excluidos=int(excluido) if excluye else None,
         )
 
 
@@ -180,17 +250,8 @@ def _satisfaccion_transporte(ctx: Contexto, informe, salida) -> None:
     for territorio, codigos in codigos_transporte(ctx).items():
         if not codigos:
             raise RuntimeError(f"El REPS no devolvió sedes de transporte para {territorio}")
-        filas = informe.consultar(
-            ["Periodo", "Factor"], [*SUMAS, ("distintos", "CodIPS")],
-            [en("IndicadorID", [sispro_id]), en("CodIPS", codigos)],
-        )
-        for periodo, corte, f in serie(filas):
-            num, den = _numero(f["suma_Numerador"]), _numero(f["suma_Denominador"])
-            salida.agregar(
-                indicador, territorio, periodo, corte,
-                valor=calcular(num, den, float(f["Factor"])), numerador=num, denominador=den,
-                n_reportantes=f["distintos_CodIPS"],
-            )
+        filtros = [en("IndicadorID", [sispro_id]), en("CodIPS", codigos)]
+        totales(ctx, informe, salida, indicador, territorio, filtros, True)
 
 
 def extraer(ctx: Contexto) -> pl.DataFrame:
@@ -207,8 +268,8 @@ def extraer(ctx: Contexto) -> pl.DataFrame:
         ctx.meta[" / ".join(clave)] = informe.modelo.get("LastRefreshTime")
         for sispro_id, indicador in indicadores.items():
             _territorios(ctx, informe, salida, sispro_id, indicador,
-                         (MEDELLIN, ANTIOQUIA, COLOMBIA), "CodIPS")
-            _detalle_ips(informe, salida, sispro_id, indicador, instituciones)
+                         (MEDELLIN, ANTIOQUIA, COLOMBIA), True)
+            detalle_ips(ctx, informe, salida, sispro_id, indicador, instituciones)
 
         if clave == ("Experiencia", "IPS"):
             _satisfaccion_transporte(ctx, informe, salida)
@@ -216,6 +277,6 @@ def extraer(ctx: Contexto) -> pl.DataFrame:
     informe = InformePowerBI(ctx.sesion, disponibles[("Efectividad", "DTS")])
     ctx.meta["Efectividad / DTS"] = informe.modelo.get("LastRefreshTime")
     for sispro_id, indicador, territorios in (INFANTIL, MATERNA):
-        _territorios(ctx, informe, salida, sispro_id, indicador, territorios, None,
+        _territorios(ctx, informe, salida, sispro_id, indicador, territorios, False,
                      PRIMER_PERIODO_MORTALIDAD)
     return salida.tabla()

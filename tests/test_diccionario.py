@@ -122,7 +122,9 @@ def test_numerador_segun_el_tipo_de_conteo(datos):
 
 @con_datos
 def test_celdas_vacias_y_ocultas(datos):
-    sin_calculo = datos.filter(pl.col("valor").is_null() & ~pl.col("suprimido"))
+    sin_calculo = datos.filter(
+        pl.col("valor").is_null() & ~pl.col("suprimido"), pl.col("n_excluidos").fill_null(0) == 0
+    )
     assert set(sin_calculo["territorio_cod"]) <= {"05001-C99"}
     assert set(sin_calculo["indicador_id"]) <= {"mortalidad_general_comuna"}
     denominadores = datos.filter(pl.col("suprimido"))["denominador"].drop_nulls()

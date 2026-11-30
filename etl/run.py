@@ -74,13 +74,16 @@ def ejecutar_fuente(extractor, almacen: Almacen, catalogo: Catalogo, sesion: Ses
 
 
 def reforzar_cache(almacen: Almacen, catalogo: Catalogo, fuentes: list[str]) -> None:
-    """Vuelve a aplicar la supresión a la caché: así un cambio de reglas alcanza datos ya guardados."""
+    """Vuelve a aplicar la supresión a la caché: así un cambio de reglas alcanza datos ya guardados.
+
+    También reescribe los archivos anteriores a una columna nueva del esquema.
+    """
     for fuente in fuentes:
         guardada = almacen.leer(fuente)
         if guardada is None or guardada.columns != list(esquema.COLUMNAS):
             continue
         reforzada = supresion.aplicar(guardada, catalogo)
-        if not reforzada.equals(guardada):
+        if not reforzada.equals(guardada) or almacen.desactualizada(fuente):
             almacen.guardar(fuente, reforzada)
 
 
