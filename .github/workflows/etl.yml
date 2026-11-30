@@ -1,4 +1,4 @@
-name: ETL de datos
+name: Actualización de datos
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: etl
@@ -15,8 +15,15 @@ concurrency:
 
 jobs:
   etl:
+    name: Actualizar los datos
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.guardar.outputs.commit }}
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v7
 
@@ -42,17 +49,49 @@ jobs:
       - name: Controles sobre los datos publicados
         run: python -m pytest -m datos
 
-      # El push a la rama principal dispara el redeploy en Vercel. Los push hechos con
-      # GITHUB_TOKEN no activan otros workflows: el de Azure se encadenará con
-      # «workflow_run» cuando se configure el despliegue.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Si con los datos nuevos la web no pasa sus pruebas o no compila, no se guardan.
+      - name: Probar la web con los datos nuevos
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      # El push a la rama principal es lo que Vercel despliega. Vercel en plan Hobby solo
+      # acepta commits cuyo autor sea el dueño: la variable AUTOR_DE_DATOS, opcional,
+      # con la forma «Nombre <correo>», cambia el autor (ver README).
       - name: Guardar los datos
+        id: guardar
+        env:
+          AUTOR: ${{ vars.AUTOR_DE_DATOS }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data public/data docs/diccionario-datos.md
           if git diff --cached --quiet; then
             echo "Sin cambios en los datos"
-          else
-            git commit -m "datos: actualización automática del ETL"
-            git push
+            exit 0
           fi
+          opciones=()
+          if [ -n "$AUTOR" ]; then opciones+=(--author="$AUTOR"); fi
+          git commit "${opciones[@]}" -m "datos: actualización automática del ETL"
+          git pull --rebase --autostash
+          git push
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Los push hechos con GITHUB_TOKEN no activan otros flujos: Azure se llama aquí.
+  azure:
+    name: Publicar en Azure
+    needs: etl
+    if: needs.etl.outputs.commit != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/azure.yml
+    with:
+      ref: ${{ needs.etl.outputs.commit }}
+    secrets:
+      AZURE_STATIC_WEB_APPS_API_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
