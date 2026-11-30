@@ -26,30 +26,31 @@ export function escenasDe(filas: Fila[]): Escena[] {
     .at(-1);
   const reciente = (indicador: string) => ultima(filas, indicador, "05001");
 
+  // En el mismo orden del menú.
   const temas: [ClaveEscena, string, Fila | undefined, string][] = [
     [
-      "urgencias",
-      "Urgencias",
-      reciente("res256_p310_triage2"),
-      "minutos de espera, en promedio, en Triage II en Medellín",
+      "seguridad",
+      "Seguridad",
+      reciente("res256_p214_reingreso_15d"),
+      "reingresos en menos de 15 días por cada 1.000 egresos",
     ],
     [
       "mortalidad",
       "Mortalidad",
       circulatorio,
-      "muertes de residentes de Medellín por enfermedades del sistema circulatorio",
+      "muertes de residentes por enfermedades del sistema circulatorio",
     ],
     [
-      "seguridad",
-      "Seguridad",
-      reciente("res256_p214_reingreso_15d"),
-      "reingresos en menos de 15 días por cada 1.000 egresos en Medellín",
+      "urgencias",
+      "Urgencias",
+      reciente("res256_p310_triage2"),
+      "minutos de espera, en promedio, en Triage II",
     ],
     [
       "experiencia",
       "Experiencia",
       reciente("res256_p314_satisfaccion"),
-      "de satisfacción global con la IPS en Medellín, según encuestas de las instituciones",
+      "de satisfacción global con la IPS, según encuestas de las instituciones",
     ],
   ];
 
