@@ -182,16 +182,25 @@ portada negra con bloque carmín y secciones numeradas, e infografía de cifras 
   cambiarlas, validar con el guion de la habilidad `dataviz` en ambos temas.
 - Piezas en `componentes/visual/`: `Mosaico`, `BarrasComparadas`, `Cien` y `Chispa`. Las
   minigráficas parten de cero y no cruzan huecos ni quiebres de serie.
-- Mortalidad y urgencias son infografías (`componentes/infografia/`), pedidas por el usuario
-  con referencias propias:
+- Las páginas de tema son infografías (`componentes/infografia/`), pedidas por el usuario con
+  referencias propias. Comparten `PortadaEscena`:
+  - Seguridad: sala de espera, pared crema y cinta amarilla; una banca de sillas por
+    territorio. En las esperas una silla es un día o un minuto.
   - Mortalidad: violeta de duelo y gris de piedra, lápidas, figura con guadaña, hoja de
     calendario, muñecos y mapa con números. La letra gótica (Grenze Gotisch, `.gotico`) solo
     va en el título y en la lápida.
   - Urgencias: luz roja de ambulancia (`.tono-sirena`), trazo de pulso, relojes de una hora y
     una figura por cada ambulancia.
-- En un pictograma la pantalla dice cuánto vale cada figura y la cifra exacta va al lado.
-- Las ilustraciones son propias; no se publican imágenes de terceros sin permiso. La foto de
-  `public/img/urgencias.*` es opcional (ver `docs/mantenimiento.md`).
+  - Experiencia: consulta blanca y cinco caritas, que son los elementos de las visuales. De
+    verde a rojo solo para las respuestas de la encuesta; en los reclamos la carita toma el
+    color del territorio. Las casillas grises no significan insatisfacción.
+  - Buscador: marcador rojo con botiquín sobre el mapa de comunas. El REPS no trae
+    coordenadas: no ubicar sedes ni insinuarlo; solo un enlace externo con la dirección.
+- Figuras repetidas con `Hilera`: la pantalla dice cuánto vale cada una y la cifra exacta va
+  al lado.
+- Las ilustraciones son propias; no se publican imágenes de terceros sin permiso. Las fotos de
+  `public/img/` son opcionales (ver `docs/mantenimiento.md`). Nunca dibujar una cruz roja sobre
+  blanco: es un emblema protegido.
 - Sin emojis ni cifras animadas que cuenten hacia arriba. Las animaciones respetan «reducir
   movimiento» y no destellan.
 

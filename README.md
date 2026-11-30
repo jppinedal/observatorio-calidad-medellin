@@ -31,7 +31,9 @@ alternativa.
   se lee como «similar». Es un criterio de este sitio. No se aplica a tasas sin ajuste por
   edad, a conteos ni a instituciones.
 - **Privacidad.** Se ocultan los conteos de 1 a 4 y las celdas que permitirían deducirlos;
-  los ceros se muestran. Con nombre propio solo aparecen instituciones.
+  los ceros se muestran. Con nombre propio solo aparecen instituciones. El buscador ofrece un
+  enlace para buscar la dirección de una sede en Google Maps: solo al tocarlo se envía esa
+  dirección a ese servicio.
 - **Reclamos.** La tasa oficial es acumulada del año. La semestral la calcula este sitio con
   la foto más reciente de afiliados, y no se calcula para una EPS con menos de 1.000.
 - **Comparaciones.** Las cifras preliminares se marcan. Cuando una serie cambia (en varios

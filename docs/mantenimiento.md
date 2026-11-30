@@ -97,13 +97,14 @@ Algunas series solo guardan lo más reciente, por diseño: la tasa oficial de re
 5. Muéstrelo en la web: [`secciones.ts`](../src/lib/secciones.ts) o la página que corresponda.
 6. Corra todas las pruebas y revise la página en claro, oscuro y a 360 px.
 
-### Poner una foto en la portada de urgencias
+### Poner una foto en una portada
 
-La portada muestra una ilustración propia. Para usar una fotografía, confirme antes que tiene
-permiso para publicarla y guárdela como `public/img/urgencias.webp` (o `.jpg` o `.png`). Si
-exige crédito, escríbalo en `public/img/urgencias.txt`. Compile de nuevo; la foto es
-decorativa, así que no debe contener información que no esté también en el texto, y conviene
-que no muestre personas identificables.
+Las portadas muestran ilustraciones propias. Para usar una fotografía, confirme antes que
+tiene permiso para publicarla y guárdela en `public/img/` con el nombre de la página:
+`seguridad`, `urgencias`, `experiencia` o `buscador`, en `.webp`, `.jpg` o `.png`. Si exige
+crédito, escríbalo en un `.txt` con el mismo nombre. Compile de nuevo; la foto es decorativa,
+así que no debe contener información que no esté también en el texto, y no debe mostrar
+personas identificables sin su autorización.
 
 ### Publicar los datos sin volver a descargarlos
 
