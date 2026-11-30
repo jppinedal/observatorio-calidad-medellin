@@ -1,0 +1,114 @@
+/** Selección y ordenamiento de cifras. Aquí no se calcula ni se estima ningún dato nuevo. */
+
+import type { Fila } from "./tipos";
+
+export const TERRITORIOS = [
+  { codigo: "05001", clave: "medellin", nombre: "Medellín" },
+  { codigo: "05", clave: "antioquia", nombre: "Antioquia" },
+  { codigo: "00", clave: "colombia", nombre: "Colombia" },
+] as const;
+
+export type ClaveTerritorio = (typeof TERRITORIOS)[number]["clave"];
+
+/** Filas totales: sin institución, EPS ni categoría. */
+export function esTotal(f: Fila): boolean {
+  return !f.ips_codigo_habilitacion && !f.eps && !f.categoria;
+}
+
+export function porFecha(a: Fila, b: Fila): number {
+  return a.fecha_corte.localeCompare(b.fecha_corte) || a.periodo.localeCompare(b.periodo);
+}
+
+export function filasDe(filas: Fila[], indicador: string, territorio?: string): Fila[] {
+  return filas
+    .filter(
+      (f) =>
+        f.indicador_id === indicador &&
+        (!territorio || f.territorio_cod === territorio),
+    )
+    .sort(porFecha);
+}
+
+/** La cifra más reciente de un territorio (puede estar oculta por privacidad). */
+export function ultima(filas: Fila[], indicador: string, territorio: string): Fila | undefined {
+  return filasDe(filas, indicador, territorio).filter(esTotal).at(-1);
+}
+
+export interface Comparacion {
+  periodo: string;
+  fecha_corte: string;
+  medellin?: Fila;
+  antioquia?: Fila;
+  colombia?: Fila;
+}
+
+/**
+ * La cifra más reciente de Medellín junto a Antioquia y Colombia del mismo periodo.
+ * Nunca mezcla periodos distintos.
+ */
+export function comparacionReciente(filas: Fila[], indicador: string): Comparacion | undefined {
+  const medellin = ultima(filas, indicador, "05001");
+  if (!medellin) return undefined;
+  const mismo = (codigo: string) =>
+    filasDe(filas, indicador, codigo).find((f) => esTotal(f) && f.periodo === medellin.periodo);
+  return {
+    periodo: medellin.periodo,
+    fecha_corte: medellin.fecha_corte,
+    medellin,
+    antioquia: mismo("05"),
+    colombia: mismo("00"),
+  };
+}
+
+export interface Punto {
+  periodo: string;
+  fecha_corte: string;
+  preliminar: boolean;
+  despuesDelQuiebre: boolean;
+  celdas: Partial<Record<ClaveTerritorio, Fila>>;
+}
+
+/** Une las series de los tres territorios en una lista ordenada de periodos. */
+export function serieComparada(filas: Fila[], indicador: string, quiebre?: string): Punto[] {
+  const puntos = new Map<string, Punto>();
+  for (const territorio of TERRITORIOS) {
+    for (const fila of filasDe(filas, indicador, territorio.codigo).filter(esTotal)) {
+      let punto = puntos.get(fila.periodo);
+      if (!punto) {
+        punto = {
+          periodo: fila.periodo,
+          fecha_corte: fila.fecha_corte,
+          preliminar: false,
+          despuesDelQuiebre: Boolean(quiebre) && fila.fecha_corte >= `${quiebre}-01`,
+          celdas: {},
+        };
+        puntos.set(fila.periodo, punto);
+      }
+      punto.celdas[territorio.clave] = fila;
+      punto.preliminar ||= fila.es_preliminar;
+    }
+  }
+  return [...puntos.values()].sort(
+    (a, b) => a.fecha_corte.localeCompare(b.fecha_corte) || a.periodo.localeCompare(b.periodo),
+  );
+}
+
+export type PuntoDeGrafica = { etiqueta: string } & Record<string, number | string | null>;
+
+/**
+ * Datos para la gráfica de líneas. Los periodos anteriores a un quiebre de serie usan otra
+ * clave (`medellin_antes`), de modo que la línea no pueda cruzar el quiebre.
+ */
+export function datosDeLineas(puntos: Punto[], etiqueta: (periodo: string) => string): PuntoDeGrafica[] {
+  const hayQuiebre = puntos.some((p) => p.despuesDelQuiebre);
+  return puntos.map((p) => {
+    const dato: PuntoDeGrafica = { etiqueta: etiqueta(p.periodo) };
+    for (const { clave } of TERRITORIOS) {
+      const valor = p.celdas[clave]?.valor ?? null;
+      const antes = hayQuiebre && !p.despuesDelQuiebre;
+      dato[clave] = antes ? null : valor;
+      if (hayQuiebre) dato[`${clave}_antes`] = antes ? valor : null;
+    }
+    return dato;
+  });
+}
