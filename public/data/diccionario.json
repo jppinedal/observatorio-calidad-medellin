@@ -1,0 +1,1630 @@
+{
+ "tablas": {
+  "indicadores": {
+   "titulo": "Indicadores (formato largo)",
+   "archivos": [
+    "observatorio.parquet",
+    "series/<dimensión>.json",
+    "ips/<indicador>.json",
+    "observatorio.csv (en el ZIP)"
+   ],
+   "descripcion": "Una fila por indicador, territorio o institución, desglose y periodo.",
+   "columnas": [
+    {
+     "columna": "indicador_id",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Identificador del indicador. Cruza con `id` de indicadores.json."
+    },
+    {
+     "columna": "dimension",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Grupo temático (ver Códigos)."
+    },
+    {
+     "columna": "fuente",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Identificador de la fuente (ver Códigos)."
+    },
+    {
+     "columna": "territorio_cod",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Código del territorio: DIVIPOLA, `00` para el país y `05001-Cnn` para comunas."
+    },
+    {
+     "columna": "territorio",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Nombre del territorio."
+    },
+    {
+     "columna": "ips_codigo_habilitacion",
+     "tipo": "texto",
+     "obligatoria": false,
+     "descripcion": "Código REPS de la sede, 12 dígitos. Solo en el detalle por institución de Medellín."
+    },
+    {
+     "columna": "ips_nombre",
+     "tipo": "texto",
+     "obligatoria": false,
+     "descripcion": "Nombre de la institución según SISPRO. Vacío en filas por territorio."
+    },
+    {
+     "columna": "eps",
+     "tipo": "texto",
+     "obligatoria": false,
+     "descripcion": "Nombre de la EPS; en reclamos incluye el régimen. Vacío cuando la fila no es de una EPS."
+    },
+    {
+     "columna": "periodo",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Periodo de la cifra (ver Formatos de periodo)."
+    },
+    {
+     "columna": "valor",
+     "tipo": "decimal",
+     "obligatoria": false,
+     "descripcion": "Valor en la unidad de la fila. Vacío si está oculto o no se puede calcular."
+    },
+    {
+     "columna": "numerador",
+     "tipo": "decimal",
+     "obligatoria": false,
+     "descripcion": "Numerador de la tasa o del promedio. En los conteos de defunciones, reclamos y registros de atención repite el valor; en la mortalidad por comuna son las defunciones. Vacío si está oculto o no aplica (población, afiliados y oferta)."
+    },
+    {
+     "columna": "denominador",
+     "tipo": "decimal",
+     "obligatoria": false,
+     "descripcion": "Denominador de la tasa o del promedio. En una celda oculta solo se conserva si es de al menos 5. Vacío si no aplica."
+    },
+    {
+     "columna": "unidad",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Unidad de `valor`."
+    },
+    {
+     "columna": "fecha_corte",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Último día que cubre la cifra, AAAA-MM-DD. En REPS y BDUA, la fecha de la foto."
+    },
+    {
+     "columna": "es_preliminar",
+     "tipo": "lógico",
+     "obligatoria": true,
+     "descripcion": "`true` si la fuente marca la cifra como preliminar. `false` también cuando la fuente no hace esa distinción."
+    },
+    {
+     "columna": "url_fuente",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Página, informe o archivo del que sale la cifra."
+    },
+    {
+     "columna": "eps_codigo",
+     "tipo": "texto",
+     "obligatoria": false,
+     "descripcion": "Código de la EPS en Supersalud y BDUA; une reclamos con afiliados. La encuesta no lo trae."
+    },
+    {
+     "columna": "categoria",
+     "tipo": "texto",
+     "obligatoria": false,
+     "descripcion": "Desglose: causa de muerte, motivo de reclamo, tipo de capacidad, naturaleza jurídica, finalización o respuesta. Vacío en totales."
+    },
+    {
+     "columna": "n_reportantes",
+     "tipo": "entero",
+     "obligatoria": false,
+     "descripcion": "Cuántos prestadores, incluidos profesionales independientes, hay detrás de un total por territorio de la Res. 256. Vacío en las demás filas."
+    },
+    {
+     "columna": "suprimido",
+     "tipo": "lógico",
+     "obligatoria": true,
+     "descripcion": "`true` si la cifra se ocultó por privacidad o para que otra no se deduzca."
+    }
+   ]
+  },
+  "ips": {
+   "titulo": "Directorio de instituciones",
+   "archivos": [
+    "directorio/ips.json",
+    "ips.csv (en el ZIP)"
+   ],
+   "descripcion": "Una fila por sede de IPS o de transporte especial de Medellín, solo con NIT.",
+   "columnas": [
+    {
+     "columna": "codigo_habilitacion",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Código REPS de la sede, 12 dígitos. Une con `ips_codigo_habilitacion`."
+    },
+    {
+     "columna": "codigo_prestador",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Primeros 10 dígitos: identifica al prestador, que puede tener varias sedes."
+    },
+    {
+     "columna": "nombre_prestador",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Razón social del prestador."
+    },
+    {
+     "columna": "nombre_sede",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Nombre de la sede; si el REPS no lo trae, repite el del prestador."
+    },
+    {
+     "columna": "clase",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "`IPS` o `Transporte especial de pacientes`."
+    },
+    {
+     "columna": "naturaleza_juridica",
+     "tipo": "texto",
+     "obligatoria": false,
+     "descripcion": "`Pública`, `Privada` o `Mixta`."
+    },
+    {
+     "columna": "es_ese",
+     "tipo": "lógico",
+     "obligatoria": true,
+     "descripcion": "`true` si es una Empresa Social del Estado."
+    },
+    {
+     "columna": "direccion",
+     "tipo": "texto",
+     "obligatoria": false,
+     "descripcion": "Dirección de la sede."
+    },
+    {
+     "columna": "fecha_corte",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Fecha de corte del REPS publicado en datos abiertos."
+    }
+   ]
+  },
+  "capacidad_sedes": {
+   "titulo": "Capacidad instalada por sede",
+   "archivos": [
+    "directorio/capacidad_sedes.json",
+    "capacidad_sedes.csv (en el ZIP)"
+   ],
+   "descripcion": "Una fila por sede y tipo de capacidad. Es una foto antigua (2022) y no equivale a los servicios habilitados.",
+   "columnas": [
+    {
+     "columna": "codigo_habilitacion",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Código REPS de la sede. Une con el directorio."
+    },
+    {
+     "columna": "grupo",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Grupo de capacidad: camas, camillas, salas, consultorios, sillas, ambulancias o unidad móvil."
+    },
+    {
+     "columna": "descripcion",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Tipo dentro del grupo, con los nombres del REPS."
+    },
+    {
+     "columna": "cantidad",
+     "tipo": "entero",
+     "obligatoria": true,
+     "descripcion": "Unidades declaradas."
+    },
+    {
+     "columna": "fecha_corte",
+     "tipo": "texto",
+     "obligatoria": true,
+     "descripcion": "Fecha de corte del dataset de capacidad."
+    }
+   ]
+  }
+ },
+ "codigos": {
+  "dimension": {
+   "seguridad_efectividad": "Seguridad y efectividad",
+   "mortalidad": "Mortalidad",
+   "urgencias_traslados": "Urgencias y traslados",
+   "percepcion_experiencia": "Percepción y experiencia",
+   "oferta": "Contexto de oferta",
+   "contexto": "Denominadores: población y afiliados"
+  },
+  "territorio_cod": {
+   "00": "Colombia",
+   "05": "Antioquia",
+   "05001": "Medellín",
+   "05001-C01": "Comuna 1 · Popular",
+   "05001-C02": "Comuna 2 · Santa Cruz",
+   "05001-C03": "Comuna 3 · Manrique",
+   "05001-C04": "Comuna 4 · Aranjuez",
+   "05001-C05": "Comuna 5 · Castilla",
+   "05001-C06": "Comuna 6 · Doce de Octubre",
+   "05001-C07": "Comuna 7 · Robledo",
+   "05001-C08": "Comuna 8 · Villa Hermosa",
+   "05001-C09": "Comuna 9 · Buenos Aires",
+   "05001-C10": "Comuna 10 · La Candelaria",
+   "05001-C11": "Comuna 11 · Laureles Estadio",
+   "05001-C12": "Comuna 12 · La América",
+   "05001-C13": "Comuna 13 · San Javier",
+   "05001-C14": "Comuna 14 · El Poblado",
+   "05001-C15": "Comuna 15 · Guayabal",
+   "05001-C16": "Comuna 16 · Belén",
+   "05001-C50": "Corregimiento 50 · San Sebastián de Palmitas",
+   "05001-C60": "Corregimiento 60 · San Cristóbal",
+   "05001-C70": "Corregimiento 70 · Altavista",
+   "05001-C80": "Corregimiento 80 · San Antonio de Prado",
+   "05001-C90": "Corregimiento 90 · Santa Elena",
+   "05001-C99": "Sin información de comuna"
+  },
+  "fuente": {
+   "sispro_res256": "SISPRO, Ministerio de Salud: indicadores de la Resolución 256 de 2016",
+   "gobant_materna": "Gobernación de Antioquia: mortalidad materna",
+   "dane_eevv": "DANE: Estadísticas Vitales",
+   "dane_poblacion": "DANE: proyecciones de población",
+   "supersalud_reclamos": "Superintendencia Nacional de Salud: reclamos en salud",
+   "adres_bdua": "ADRES: Base de Datos Única de Afiliados",
+   "reps_datos_abiertos": "Ministerio de Salud: REPS en datos abiertos",
+   "gis_comunas": "Alcaldía de Medellín: servidor de mapas",
+   "medata_aph": "MEData: atención de urgencias en el sitio del evento",
+   "minsalud_pdf": "Ministerio de Salud: informes en PDF"
+  },
+  "sentido": {
+   "mayor_es_mejor": "Más alto es mejor",
+   "menor_es_mejor": "Más bajo es mejor",
+   "neutro": "Sin juicio de valor: no lleva semáforo"
+  },
+  "tipo_supresion": {
+   "conteo": "Se oculta un conteo entre 1 y 4",
+   "proporcion": "Se oculta si el numerador o el denominador están entre 1 y 4",
+   "promedio": "Se oculta si el denominador (personas) está entre 1 y 4",
+   "ninguna": "No se oculta: cifras de oferta, población o porcentajes publicados sin conteos"
+  },
+  "periodo": [
+   {
+    "ejemplo": "2025",
+    "patron": "^\\d{4}$",
+    "significado": "Un año. Si es preliminar y la fecha de corte es anterior al 31 de diciembre, cubre solo hasta esa fecha."
+   },
+   {
+    "ejemplo": "2026-09",
+    "patron": "^\\d{4}-\\d{2}$",
+    "significado": "Mes en que cierra el corte. En SISPRO la ventana de cada corte no está documentada; en la tasa oficial de reclamos es el acumulado desde enero; en REPS y BDUA, el mes de la foto."
+   },
+   {
+    "ejemplo": "2026-S1",
+    "patron": "^\\d{4}-S[12]$",
+    "significado": "Semestre."
+   },
+   {
+    "ejemplo": "2023-2025",
+    "patron": "^\\d{4}-\\d{4}$",
+    "significado": "Acumulado de varios años."
+   }
+  ]
+ },
+ "reglas": [
+  "Valor vacío con `suprimido = true`: oculto por privacidad. No es cero.",
+  "Valor vacío con `suprimido = false`: no se puede calcular (la mortalidad de la comuna «sin información» no tiene población).",
+  "Un periodo que no aparece es un periodo sin reporte. No es cero.",
+  "No sume ni promedie tasas: vuelva a dividir la suma de numeradores por la de denominadores.",
+  "En un desglose con celdas ocultas, la suma de las partes no alcanza el total.",
+  "Los totales de la Res. 256 incluyen a todos los que reportan; el detalle solo a las instituciones. La suma del detalle no alcanza el total.",
+  "No una en una misma serie los periodos separados por un quiebre de serie.",
+  "No compare cifras por lugar de residencia con cifras por lugar de atención u ocurrencia.",
+  "No hay tasa de reclamos para una EPS con menos de 1.000 afiliados en el territorio."
+ ],
+ "cobertura": {
+  "afiliados_bdua": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "eps"
+   ],
+   "desgloses_con_total": [
+    "eps"
+   ],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2026-11",
+   "hasta": "2026-11",
+   "fecha_corte_max": "2026-11-28",
+   "con_preliminares": false
+  },
+  "ambulancias": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2022-11",
+   "hasta": "2022-11",
+   "fecha_corte_max": "2022-11-05",
+   "con_preliminares": false
+  },
+  "aph_meses_con_datos": {
+   "territorios": [
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2018",
+   "hasta": "2022",
+   "fecha_corte_max": "2022-12-31",
+   "con_preliminares": false
+  },
+  "aph_registros": {
+   "territorios": [
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2018",
+   "hasta": "2022",
+   "fecha_corte_max": "2022-12-31",
+   "con_preliminares": false
+  },
+  "aph_registros_comuna": {
+   "territorios": [
+    "comunas"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2018",
+   "hasta": "2022",
+   "fecha_corte_max": "2022-12-31",
+   "con_preliminares": false
+  },
+  "aph_registros_finalizacion": {
+   "territorios": [
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "Alta en el sitio",
+    "Fallece en la atención",
+    "No regulado",
+    "Regulado",
+    "Se niega al traslado",
+    "Sin dato o dato inválido"
+   ],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2018",
+   "hasta": "2022",
+   "fecha_corte_max": "2022-12-31",
+   "con_preliminares": false
+  },
+  "aph_registros_naturaleza": {
+   "territorios": [
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "Accidente de tránsito",
+    "Emergencia médica",
+    "Sin información"
+   ],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2018",
+   "hasta": "2022",
+   "fecha_corte_max": "2022-12-31",
+   "con_preliminares": false
+  },
+  "camas_cuidado_intensivo": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2022-11",
+   "hasta": "2022-11",
+   "fecha_corte_max": "2022-11-05",
+   "con_preliminares": false
+  },
+  "camas_total": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2022-11",
+   "hasta": "2022-11",
+   "fecha_corte_max": "2022-11-05",
+   "con_preliminares": false
+  },
+  "capacidad_instalada": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "AMBULANCIAS · Básica",
+    "AMBULANCIAS · Medicalizada",
+    "CAMAS · Adultos",
+    "CAMAS · Atención del Parto",
+    "CAMAS · Cuidado Agudo Mental",
+    "CAMAS · Cuidado Intensivo Adulto",
+    "CAMAS · Cuidado Intensivo Neonatal",
+    "CAMAS · Cuidado Intensivo Pediátrico",
+    "CAMAS · Cuidado Intermedio Adulto",
+    "CAMAS · Cuidado Intermedio Neonatal",
+    "CAMAS · Cuidado Intermedio Pediátrico",
+    "CAMAS · Cuidado básico neonatal",
+    "CAMAS · Cuna Básico Neonatal",
+    "CAMAS · Cuna Intensiva Neonatal",
+    "CAMAS · Cuna Intensiva Pediátrica",
+    "CAMAS · Cuna Intermedia Neonatal",
+    "CAMAS · Cuna Intermedia Pediátrica",
+    "CAMAS · Farmacodependencia",
+    "CAMAS · Incubadora Básico Neonatal",
+    "CAMAS · Incubadora Intensiva Neonatal",
+    "CAMAS · Incubadora Intermedia Neonatal",
+    "CAMAS · Institución Paciente Crónico",
+    "CAMAS · Intensiva Adultos",
+    "CAMAS · Intensiva Pediátrica",
+    "CAMAS · Intensiva Quemado Adulto",
+    "CAMAS · Intensiva Quemado pediátrica",
+    "CAMAS · Intermedia Adultos",
+    "CAMAS · Intermedia Pediátrica",
+    "CAMAS · Obstetricia",
+    "CAMAS · Paciente crónico con ventilador",
+    "CAMAS · Paciente crónico sin ventilador",
+    "CAMAS · Pediátrica",
+    "CAMAS · Psiquiatría",
+    "CAMAS · SPA Adultos",
+    "CAMAS · SPA Básico Adultos",
+    "CAMAS · SPA Básico Pediátricos",
+    "CAMAS · SPA Pediátricas",
+    "CAMAS · Salud Mental",
+    "CAMAS · Salud Mental Adulto",
+    "CAMAS · Salud Mental Pediátrico",
+    "CAMAS · TPR",
+    "CAMAS · Transplante de progenitores hematopoyeticos",
+    "CAMAS · Unidad de Quemados Adulto",
+    "CAMAS · Unidad de Quemados Pediátrico",
+    "CAMILLAS · Observación Adultos Hombres",
+    "CAMILLAS · Observación Adultos Mujeres",
+    "CAMILLAS · Observación Pediátrica",
+    "CAMILLAS · Otras patologías",
+    "CAMILLAS · SPA",
+    "CAMILLAS · Salud Mental",
+    "CONSULTORIOS · Consulta Externa",
+    "CONSULTORIOS · Urgencias",
+    "SALAS · Partos",
+    "SALAS · Procedimientos",
+    "SALAS · Quirófano",
+    "SALAS · Sala de Cirugía",
+    "SALAS · Sala de Radioterapia",
+    "SILLAS · Otras patologías",
+    "SILLAS · SPA",
+    "SILLAS · Salud Mental",
+    "SILLAS · Sillas de Hemodiálisis",
+    "SILLAS · Sillas de Quimioterapia",
+    "UNIDAD MOVIL · Unidad Móvil"
+   ],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2022-11",
+   "hasta": "2022-11",
+   "fecha_corte_max": "2022-11-05",
+   "con_preliminares": false
+  },
+  "defunciones_en_institucion_pct": {
+   "territorios": [
+    "00",
+    "05"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2024",
+   "hasta": "2025",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "encuesta_eps_experiencia_global": {
+   "territorios": [
+    "00"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "eps",
+    "categoria"
+   ],
+   "desgloses_con_total": [
+    "eps"
+   ],
+   "categorias": [
+    "Bueno",
+    "Malo",
+    "Muy bueno",
+    "Muy malo",
+    "Ni bueno ni malo"
+   ],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2025",
+   "hasta": "2025",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "encuesta_eps_recomendaria": {
+   "territorios": [
+    "00"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "eps"
+   ],
+   "desgloses_con_total": [
+    "eps"
+   ],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2025",
+   "hasta": "2025",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "mortalidad_general_comuna": {
+   "territorios": [
+    "comunas"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2012",
+   "hasta": "2022",
+   "fecha_corte_max": "2022-12-31",
+   "con_preliminares": false
+  },
+  "mortalidad_general_defunciones": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2024",
+   "hasta": "2026",
+   "fecha_corte_max": "2026-07-31",
+   "con_preliminares": true
+  },
+  "mortalidad_general_tasa": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2024",
+   "hasta": "2025",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "mortalidad_gran_causa_defunciones": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "Afecciones originadas en el período perinatal",
+    "Causas externas",
+    "Enfermedades del sistema circulatorio",
+    "Enfermedades transmisibles",
+    "Neoplasias (tumores)",
+    "Signos, síntomas y afecciones mal definidas",
+    "Todas las demás enfermedades"
+   ],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2024",
+   "hasta": "2026",
+   "fecha_corte_max": "2026-07-31",
+   "con_preliminares": true
+  },
+  "mortalidad_gran_causa_tasa": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "Afecciones originadas en el período perinatal",
+    "Causas externas",
+    "Enfermedades del sistema circulatorio",
+    "Enfermedades transmisibles",
+    "Neoplasias (tumores)",
+    "Signos, síntomas y afecciones mal definidas",
+    "Todas las demás enfermedades"
+   ],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2024",
+   "hasta": "2025",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "mortalidad_materna": {
+   "territorios": [
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2023-2025",
+    "2025"
+   ],
+   "desde": "2005",
+   "hasta": "2025",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "poblacion": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2018",
+   "hasta": "2026",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_eps_macromotivo": {
+   "territorios": [
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "eps",
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "BARRERAS EN EL ACCESO A TECNOLOGÍAS Y SERVICIOS DE SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "INSATISFACCIÓN DEL USUARIO CON EL PROCESO ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON INFRAESTRUCTURA Y LOGÍSTICA",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD"
+   ],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_eps_macromotivo_tasa": {
+   "territorios": [
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "eps",
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "BARRERAS EN EL ACCESO A TECNOLOGÍAS Y SERVICIOS DE SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "INSATISFACCIÓN DEL USUARIO CON EL PROCESO ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON INFRAESTRUCTURA Y LOGÍSTICA",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD"
+   ],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_eps_total": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_eps_total_tasa": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_por_eps": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "eps"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_por_eps_tasa": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "eps"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_por_macromotivo": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "BARRERAS EN EL ACCESO A TECNOLOGÍAS Y SERVICIOS DE SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "INSATISFACCIÓN DEL USUARIO CON EL PROCESO ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON INFRAESTRUCTURA Y LOGÍSTICA",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD"
+   ],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_por_macromotivo_tasa": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "BARRERAS EN EL ACCESO A TECNOLOGÍAS Y SERVICIOS DE SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "INSATISFACCIÓN DEL USUARIO CON EL PROCESO ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON INFRAESTRUCTURA Y LOGÍSTICA",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD"
+   ],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_por_motivo": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+    "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+    "INSATISFACCIÓN RELACIONADA CON PROCESOS LOGÍSTICOS QUE AFECTAN LA CALIDAD EN SALUD",
+    "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+    "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS"
+   ],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_por_motivo_tasa": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [],
+   "categorias": [
+    "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+    "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+    "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+    "INSATISFACCIÓN RELACIONADA CON PROCESOS LOGÍSTICOS QUE AFECTAN LA CALIDAD EN SALUD",
+    "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+    "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+    "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS"
+   ],
+   "formatos_periodo": [
+    "2026-S1"
+   ],
+   "desde": "2025-S2",
+   "hasta": "2026-S1",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "reclamos_tasa_oficial": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2026-08",
+   "hasta": "2026-08",
+   "fecha_corte_max": "2026-08-31",
+   "con_preliminares": false
+  },
+  "reps_prestadores_ips": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [
+    "categoria"
+   ],
+   "categorias": [
+    "Mixta",
+    "Privada",
+    "Pública"
+   ],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2026-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-12",
+   "con_preliminares": false
+  },
+  "reps_prestadores_transporte": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [
+    "categoria"
+   ],
+   "categorias": [
+    "Mixta",
+    "Privada",
+    "Pública"
+   ],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2026-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-12",
+   "con_preliminares": false
+  },
+  "reps_sedes_ips": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [
+    "categoria"
+   ],
+   "categorias": [
+    "Mixta",
+    "Privada",
+    "Pública"
+   ],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2026-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-12",
+   "con_preliminares": false
+  },
+  "reps_sedes_transporte": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [
+    "categoria"
+   ],
+   "desgloses_con_total": [
+    "categoria"
+   ],
+   "categorias": [
+    "Mixta",
+    "Privada",
+    "Pública"
+   ],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2026-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-12",
+   "con_preliminares": false
+  },
+  "res256_d12_mortalidad_materna": {
+   "territorios": [
+    "00"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2025"
+   ],
+   "desde": "2014",
+   "hasta": "2024",
+   "fecha_corte_max": "2024-12-31",
+   "con_preliminares": false
+  },
+  "res256_d13_mortalidad_infantil": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09",
+    "2026-S1"
+   ],
+   "desde": "2016-S1",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p13_cesarea": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09",
+    "2026-S1"
+   ],
+   "desde": "2021-S1",
+   "hasta": "2026-06",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "res256_p14_mortalidad_perinatal": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09",
+    "2026-S1"
+   ],
+   "desde": "2021-S1",
+   "hasta": "2026-06",
+   "fecha_corte_max": "2026-06-30",
+   "con_preliminares": false
+  },
+  "res256_p17_reingreso_ira": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09",
+    "2026-S1"
+   ],
+   "desde": "2021-S1",
+   "hasta": "2025-12",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "res256_p206_caidas_hospitalizacion": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-31",
+   "con_preliminares": false
+  },
+  "res256_p207_caidas_urgencias": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-31",
+   "con_preliminares": false
+  },
+  "res256_p208_caidas_consulta_externa": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-31",
+   "con_preliminares": false
+  },
+  "res256_p209_caidas_apoyo_diagnostico": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-31",
+   "con_preliminares": false
+  },
+  "res256_p210_eventos_medicamentos_hospitalizacion": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-31",
+   "con_preliminares": false
+  },
+  "res256_p211_eventos_medicamentos_urgencias": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-31",
+   "con_preliminares": false
+  },
+  "res256_p212_ulceras_presion": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-03",
+   "fecha_corte_max": "2026-03-31",
+   "con_preliminares": false
+  },
+  "res256_p213_reingreso_urgencias_72h": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-06",
+   "hasta": "2025-12",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "res256_p214_reingreso_15d": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-06",
+   "hasta": "2025-12",
+   "fecha_corte_max": "2025-12-31",
+   "con_preliminares": false
+  },
+  "res256_p215_cancelacion_cirugia": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p310_triage2": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p314_satisfaccion": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p314_satisfaccion_transporte": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": false,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p315_recomendaria": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p31_cita_medicina_general": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p32_cita_odontologia": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p33_cita_medicina_interna": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p34_cita_pediatria": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p35_cita_ginecologia": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p36_cita_obstetricia": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  },
+  "res256_p37_cita_cirugia_general": {
+   "territorios": [
+    "00",
+    "05",
+    "05001"
+   ],
+   "detalle_ips": true,
+   "desgloses": [],
+   "desgloses_con_total": [],
+   "categorias": [],
+   "formatos_periodo": [
+    "2026-09"
+   ],
+   "desde": "2021-03",
+   "hasta": "2026-09",
+   "fecha_corte_max": "2026-09-30",
+   "con_preliminares": false
+  }
+ }
+}

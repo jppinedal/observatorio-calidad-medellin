@@ -430,7 +430,8 @@
  },
  "fecha_corte_afiliados_para_tasas": "2026-11-28",
  "archivos": {
-  "descargas/observatorio-csv.zip": 497425,
+  "descargas/observatorio-csv.zip": 498977,
+  "diccionario.json": 39871,
   "directorio/capacidad_sedes.json": 64941,
   "directorio/ips.json": 183965,
   "estado.json": 4108,
