@@ -183,8 +183,9 @@ Se puede usar Vercel, Azure o los dos. Todo cabe en los planes gratuitos.
 
 ### Antes de publicar
 
-1. **Licencia del DANE.** Falta la autorización escrita para redistribuir sus cifras. Hasta
-   tenerla, mantenga el repositorio privado y no difunda el sitio.
+1. **Licencia del DANE.** Falta la autorización escrita para redistribuir sus cifras. El
+   repositorio es público desde el 30 de noviembre de 2026 con esa autorización pendiente:
+   pídala cuanto antes y, mientras no llegue, no difunda el sitio.
 2. **Correo en los commits.** En un repositorio público, el historial muestra el nombre y el
    correo de cada autor. Revise `git config user.name` y `git config user.email`; GitHub
    ofrece una dirección privada (Settings → Emails).
@@ -266,7 +267,8 @@ agregar un indicador.
 ## Pendientes y límites conocidos
 
 - Falta la autorización escrita del DANE.
-- Los flujos y el despliegue no se han probado en GitHub, Vercel ni Azure.
+- En GitHub solo se han comprobado las pruebas; la actualización de datos y el despliegue en
+  Vercel o Azure no se han probado.
 - Los servicios habilitados y las camas recientes solo están en el portal del REPS, con
   inicio de sesión. El ETL detecta las exportaciones manuales, pero aún no las lee.
 - No se contrastaron las cifras con el libro de indicadores de la Secretaría de Salud, cuya
