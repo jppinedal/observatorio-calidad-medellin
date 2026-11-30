@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { buscarSedes } from "./busqueda";
 import { expandir } from "./compacto";
-import { fecha, marcaDeEje, numero, oracion, periodo, valorFormateado } from "./formato";
+import { deCada100, fecha, marcaDeEje, numero, oracion, periodo, valorFormateado } from "./formato";
 import { claseDe, cortes } from "./mapa";
 import { GRUPOS_SEGURIDAD, INDICADORES_SEDE, KPIS } from "./secciones";
 import { semaforo } from "./semaforo";
@@ -14,6 +14,7 @@ import {
   extremos,
   reportesExcluidos,
   serieComparada,
+  trazos,
   ultima,
   ultimoAcumulado,
 } from "./series";
@@ -37,6 +38,10 @@ describe("formato", () => {
     expect(valorFormateado(94.4425, "%")).toBe("94,4 %");
     expect(valorFormateado(0.0278, "por 1.000 personas atendidas")).toBe("0,028");
     expect(valorFormateado(17003, "defunciones")).toBe("17.003");
+  });
+
+  it("convierte un porcentaje en «de cada 100» sin salirse del rango", () => {
+    expect([94.4425, 96.5, 0.2, 100.4, -1].map(deCada100)).toEqual([94, 97, 0, 100, 0]);
   });
 
   it("escribe las marcas de los ejes sin ceros de relleno", () => {
@@ -106,6 +111,22 @@ describe("series", () => {
   it("no deja que una línea cruce un quiebre de serie", () => {
     const datos = datosDeLineas(serieComparada(filas, "x", "2025-01"), (p) => p);
     expect(datos.map((d) => [d.medellin_antes, d.medellin])).toEqual([[3, null], [null, 1], [null, null]]);
+  });
+
+  it("corta la minigráfica en los huecos y en el quiebre de serie", () => {
+    const serie = [
+      fila({ periodo: "2024-03", fecha_corte: "2024-03-31", valor: 1 }),
+      fila({ periodo: "2024-06", fecha_corte: "2024-06-30", valor: 2 }),
+      fila({ periodo: "2024-09", fecha_corte: "2024-09-30", valor: null, suprimido: true }),
+      fila({ periodo: "2024-12", fecha_corte: "2024-12-31", valor: 4 }),
+      fila({ periodo: "2025-03", fecha_corte: "2025-03-31", valor: 5 }),
+    ];
+    expect(trazos(serieComparada(serie, "x", "2025-01"), "medellin")).toEqual([
+      [[0, 1], [1, 2]],
+      [[3, 4]],
+      [[4, 5]],
+    ]);
+    expect(trazos(serieComparada(serie, "x"), "colombia")).toEqual([]);
   });
 
   it("toma el acumulado de varios años más reciente", () => {

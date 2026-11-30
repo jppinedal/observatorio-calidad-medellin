@@ -115,6 +115,26 @@ export function serieComparada(filas: Fila[], indicador: string, quiebre?: strin
   );
 }
 
+/**
+ * Trazos de la minigráfica de un territorio: pares [posición, valor] de periodos seguidos con
+ * dato. Un periodo sin dato o un quiebre de serie cortan el trazo.
+ */
+export function trazos(puntos: Punto[], clave: ClaveTerritorio): [number, number][][] {
+  const salida: [number, number][][] = [];
+  let actual: [number, number][] = [];
+  puntos.forEach((p, i) => {
+    const valor = p.celdas[clave]?.valor;
+    const cruzaQuiebre = i > 0 && p.despuesDelQuiebre !== puntos[i - 1].despuesDelQuiebre;
+    if ((valor == null || cruzaQuiebre) && actual.length) {
+      salida.push(actual);
+      actual = [];
+    }
+    if (valor != null) actual.push([i, valor]);
+  });
+  if (actual.length) salida.push(actual);
+  return salida;
+}
+
 export type PuntoDeGrafica = { etiqueta: string } & Record<string, number | string | null>;
 
 /**

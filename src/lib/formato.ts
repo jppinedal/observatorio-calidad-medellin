@@ -36,6 +36,11 @@ export function marcaDeEje(valor: number): string {
   return texto.replace(/,?0+$/, "");
 }
 
+/** Un porcentaje como «cuántos de cada 100», para dibujarlo; la cifra exacta va al lado. */
+export function deCada100(porcentaje: number): number {
+  return Math.min(100, Math.max(0, Math.round(porcentaje)));
+}
+
 /** La unidad que acompaña al número (el signo % ya va pegado al valor). */
 export function unidadVisible(unidad: string): string {
   return unidad === "%" ? "" : unidad;
