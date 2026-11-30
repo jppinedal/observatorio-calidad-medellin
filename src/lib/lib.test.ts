@@ -18,6 +18,7 @@ import {
 } from "./formato";
 import { fotoOpcional } from "./foto";
 import { claseDe, cortes } from "./mapa";
+import { escenasDe, INDICADOR_DE_CAUSAS } from "./portada";
 import { GRUPOS_SEGURIDAD, INDICADORES_SEDE, KPIS } from "./secciones";
 import { semaforo } from "./semaforo";
 import {
@@ -214,6 +215,24 @@ describe("mapa", () => {
     expect(claseDe(10, limites)).toBe(4);
     expect(cortes([5, 5, 5])).toEqual([5]);
     expect(cortes([])).toEqual([]);
+  });
+});
+
+describe("cifras de la portada", () => {
+  const causa = (extra: Partial<Fila>) =>
+    fila({ indicador_id: INDICADOR_DE_CAUSAS, categoria: "Enfermedades del sistema circulatorio", ...extra });
+
+  it("toma el último año definitivo de muertes y omite lo que no tiene dato", () => {
+    const escenas = escenasDe([
+      causa({ periodo: "2025", fecha_corte: "2025-12-31", valor: 40 }),
+      causa({ periodo: "2026", fecha_corte: "2026-07-31", valor: 20, es_preliminar: true }),
+      fila({ indicador_id: "res256_p314_satisfaccion", valor: 90 }),
+    ]);
+    expect(escenas.map((e) => [e.clave, e.ruta, e.fila.valor])).toEqual([
+      ["mortalidad", "/mortalidad/", 40],
+      ["experiencia", "/experiencia/", 90],
+    ]);
+    expect(escenasDe([])).toEqual([]);
   });
 });
 

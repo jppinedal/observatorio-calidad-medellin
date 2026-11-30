@@ -10,17 +10,13 @@ export function TituloPagina({
   titulo,
   rotulo,
   antetitulo,
-  grande = false,
   children,
-  extra,
 }: {
   titulo: string;
   /** Palabra del bloque vertical; es decorativa. */
   rotulo?: string;
   antetitulo?: string;
-  grande?: boolean;
   children?: React.ReactNode;
-  extra?: React.ReactNode;
 }) {
   return (
     <div className="tono-tinta aparece mb-10 flex overflow-hidden rounded-2xl">
@@ -33,11 +29,8 @@ export function TituloPagina({
       )}
       <div className="min-w-0 flex-1 border-t-8 border-carmin p-5 sm:border-t-0 sm:p-8 lg:p-10">
         {antetitulo && <p className="antetitulo tenue">{antetitulo}</p>}
-        <h1 className={`titular mt-2 ${grande ? "text-4xl sm:text-6xl lg:text-7xl" : "text-3xl sm:text-5xl"}`}>
-          {titulo}
-        </h1>
+        <h1 className="titular mt-2 text-3xl sm:text-5xl">{titulo}</h1>
         {children && <div className="tenue mt-4 max-w-2xl text-sm sm:text-base">{children}</div>}
-        {extra}
       </div>
     </div>
   );

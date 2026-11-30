@@ -1,9 +1,9 @@
-import Link from "next/link";
-
-import { NoDisponible, Seccion, Semaforo, Tarjeta, TituloPagina } from "@/componentes/ui/Bloques";
+import { PortadaAnimada } from "@/componentes/inicio/PortadaAnimada";
+import { NoDisponible, Seccion, Semaforo, Tarjeta } from "@/componentes/ui/Bloques";
 import { Mosaico } from "@/componentes/visual/Mosaico";
 import { fecha } from "@/lib/formato";
 import { KPIS, PAGINAS } from "@/lib/secciones";
+import { escenasDe, INDICADOR_DE_CAUSAS } from "@/lib/portada";
 import { TOLERANCIA } from "@/lib/semaforo";
 import { catalogo, estadoFuentes, ficha, filasDeIndicadores } from "@/lib/servidor";
 
@@ -16,7 +16,7 @@ const TEMAS: Record<string, string> = {
 
 export default function Inicio() {
   const filas = filasDeIndicadores(
-    KPIS.map((k) => k.indicador),
+    [...KPIS.map((k) => k.indicador), INDICADOR_DE_CAUSAS],
     "seguridad_efectividad",
     "percepcion_experiencia",
     "mortalidad",
@@ -30,38 +30,11 @@ export default function Inicio() {
 
   return (
     <>
-      <TituloPagina
-        grande
-        rotulo="Medellín"
-        antetitulo="Observatorio ciudadano · datos abiertos"
-        titulo="La calidad de la atención hospitalaria, en cifras"
-        extra={
-          <>
-            <ul className="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-              {temas.map((p, i) => (
-                <li key={p.ruta} className="border-t border-white/25 pt-2">
-                  <Link href={p.ruta} className="group flex items-baseline gap-2 no-underline">
-                    <span aria-hidden="true" className="text-2xl font-extralight opacity-60">
-                      {String(i + 1).padStart(2, "0")}.
-                    </span>
-                    <span className="text-base font-bold uppercase tracking-tight group-hover:underline">
-                      {p.titulo}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {actualizado && (
-              <p className="tenue antetitulo mt-6">Datos actualizados el {fecha(actualizado)}</p>
-            )}
-          </>
-        }
-      >
-        <p>
-          Seguridad, mortalidad, urgencias y experiencia de las personas usuarias en Medellín,
-          comparadas con Antioquia y Colombia. Cifras oficiales, cada una con su fecha de corte.
-        </p>
-      </TituloPagina>
+      <PortadaAnimada
+        escenas={escenasDe(filas)}
+        paginas={temas}
+        actualizado={actualizado ? fecha(actualizado) : undefined}
+      />
 
       <Seccion
         id="indicadores"
@@ -72,7 +45,7 @@ export default function Inicio() {
           {KPIS.map(({ indicador, ruta, tono, ancho, cien, chispa }, i) => {
             const datos = ficha(indicador);
             return (
-              <li key={indicador} className={`flex [&>*]:w-full ${ancho}`}>
+              <li key={indicador} className={`flex min-w-0 [&>*]:w-full [&>*]:min-w-0 ${ancho}`}>
                 <Mosaico
                   ficha={datos}
                   filas={filas}
