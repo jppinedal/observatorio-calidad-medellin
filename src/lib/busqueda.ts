@@ -12,6 +12,12 @@ export interface Filtros {
   naturaleza: string;
 }
 
+/** Búsqueda de una dirección de Medellín en un mapa externo; solo lleva la dirección. */
+export function enlaceDeMapa(direccion: string): string {
+  const consulta = encodeURIComponent(`${direccion}, Medellín, Colombia`);
+  return `https://www.google.com/maps/search/?api=1&query=${consulta}`;
+}
+
 /** Cada palabra buscada debe aparecer en el nombre, el código o la dirección. */
 export function buscarSedes(sedes: Sede[], { texto, clase, naturaleza }: Filtros): Sede[] {
   const palabras = normalizar(texto).split(/\s+/).filter(Boolean);

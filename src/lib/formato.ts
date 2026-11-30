@@ -45,6 +45,20 @@ export function figuras(cantidad: number, porFigura: number): { completas: numbe
   return { completas: Math.floor(total), resto: total - Math.floor(total) };
 }
 
+/**
+ * Cuánto vale cada figura para que la mayor cantidad quepa en `limite` figuras: 1, 2 o 5 por
+ * una potencia de diez, nunca menos de una milésima. Es la escala del dibujo.
+ */
+export function pasoDeFigura(maximo: number, limite = 30): number {
+  for (let potencia = -3; potencia < 12; potencia++) {
+    for (const base of [1, 2, 5]) {
+      const paso = Number((base * 10 ** potencia).toPrecision(1));
+      if (maximo / paso <= limite) return paso;
+    }
+  }
+  return maximo / limite;
+}
+
 /** Un porcentaje como «cuántos de cada 100», para dibujarlo; la cifra exacta va al lado. */
 export function deCada100(porcentaje: number): number {
   return Math.min(100, Math.max(0, Math.round(porcentaje)));

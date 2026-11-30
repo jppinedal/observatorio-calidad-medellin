@@ -99,6 +99,27 @@ export function Latido(props: PropsIcono) {
   );
 }
 
+/** Silla de sala de espera vista de frente: respaldo perforado, apoyabrazos y patas abiertas. */
+export function SillaEspera(props: PropsIcono) {
+  return (
+    <Lienzo {...props}>
+      <path
+        fillRule="evenodd"
+        d="M7 1.5h10a2 2 0 0 1 2 2V13H5V3.500a2 2 0 0 1 2-2ZM7.500 4v1.800h1.8V4Zm3.600 0v1.8h1.8V4Zm3.600 0v1.8h1.8V4ZM7.5 7.700v1.8h1.8V7.700Zm3.600 0v1.8h1.8V7.700Zm3.600 0v1.8h1.8V7.700Z"
+      />
+      <rect x="2.5" y="14" width="19" height="2.8" rx="1.200" />
+      <path
+        d="M2.2 14v-3.200h2M21.800 14v-3.200h-2M8 16.8 4.500 22.500M16 16.8l3.500 5.700"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.700"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Lienzo>
+  );
+}
+
 /** Icono de cada grupo de causas de la lista 6/67 de la OPS. */
 export const ICONO_DE_CAUSA: Record<string, (props: PropsIcono) => React.ReactNode> = {
   "Enfermedades del sistema circulatorio": Corazon,

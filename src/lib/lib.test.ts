@@ -3,9 +3,19 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { buscarSedes } from "./busqueda";
+import { buscarSedes, enlaceDeMapa } from "./busqueda";
 import { expandir } from "./compacto";
-import { deCada100, fecha, figuras, marcaDeEje, numero, oracion, periodo, valorFormateado } from "./formato";
+import {
+  deCada100,
+  fecha,
+  figuras,
+  marcaDeEje,
+  numero,
+  oracion,
+  pasoDeFigura,
+  periodo,
+  valorFormateado,
+} from "./formato";
 import { fotoOpcional } from "./foto";
 import { claseDe, cortes } from "./mapa";
 import { GRUPOS_SEGURIDAD, INDICADORES_SEDE, KPIS } from "./secciones";
@@ -21,6 +31,7 @@ import {
   ultimoAcumulado,
 } from "./series";
 import type { Catalogo, Fila, Sede } from "./tipos";
+import { trazarMapa } from "./trazado";
 
 function fila(extra: Partial<Fila>): Fila {
   return {
@@ -51,6 +62,12 @@ describe("formato", () => {
     expect(figuras(4901, 100).resto).toBeCloseTo(0.01);
     expect(figuras(72, 100)).toEqual({ completas: 0, resto: 0.72 });
     expect(figuras(-5, 100)).toEqual({ completas: 0, resto: 0 });
+  });
+
+  it("elige cuánto vale cada figura para que la mayor quepa", () => {
+    expect([8.13, 25.3, 30, 31, 0.72, 0.026, 0.012, 0].map((n) => pasoDeFigura(n))).toEqual([
+      0.5, 1, 1, 2, 0.05, 0.001, 0.001, 0.001,
+    ]);
   });
 
   it("escribe las marcas de los ejes sin ceros de relleno", () => {
@@ -197,6 +214,30 @@ describe("mapa", () => {
     expect(claseDe(10, limites)).toBe(4);
     expect(cortes([5, 5, 5])).toEqual([5]);
     expect(cortes([])).toEqual([]);
+  });
+});
+
+describe("dibujo del mapa", () => {
+  const cuadro = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]];
+
+  it("centra las figuras en el lienzo con el norte arriba", () => {
+    const mapa = { features: [{ geometry: { type: "Polygon", coordinates: [cuadro] } }] };
+    const [trazo] = trazarMapa(mapa, 200, 100);
+    expect(trazo.startsWith("M50 100L150 100L150 0L50 0")).toBe(true);
+    expect(trazo.endsWith("Z")).toBe(true);
+  });
+
+  it("une las partes de una figura múltiple y tolera un mapa vacío", () => {
+    const mapa = { features: [{ geometry: { type: "MultiPolygon", coordinates: [[cuadro], [cuadro]] } }] };
+    expect(trazarMapa(mapa, 100, 100)[0].match(/M/g)).toHaveLength(2);
+    expect(trazarMapa({ features: [] }, 100, 100)).toEqual([]);
+  });
+
+  it("el enlace externo solo lleva la dirección y la ciudad", () => {
+    const enlace = new URL(enlaceDeMapa("CL 1 # 2-3 & CR 4"));
+    expect(enlace.hostname).toBe("www.google.com");
+    expect([...enlace.searchParams.keys()]).toEqual(["api", "query"]);
+    expect(enlace.searchParams.get("query")).toBe("CL 1 # 2-3 & CR 4, Medellín, Colombia");
   });
 });
 
