@@ -154,13 +154,14 @@ es comparable de forma directa con la semestral calculada aquí.
 
 Edite `etl/herramientas/generar_catalogo.py`, no el JSON.
 
-## Mantenimiento manual
+## Límites de las fuentes
 
-- **Informes del Ministerio:** las direcciones son de la edición 2025 (`extract_minsalud.py`).
 - **DANE 2019–2023:** los libros definitivos están protegidos con contraseña y no se abren;
   las defunciones por causa empiezan en 2024. Las series largas de mortalidad salen de
   SISPRO (infantil desde 2016, materna desde 2014), la Gobernación (materna desde 2005) y
   el mapa de la Alcaldía (por comuna, 2012–2022).
-- **REPS:** vea [`data/manual/reps/README.md`](../data/manual/reps/README.md).
-- **SISPRO y Ranking:** el acceso a Power BI no está documentado y puede cambiar sin aviso.
+- **SISPRO:** el acceso a Power BI no está documentado y puede cambiar sin aviso.
 - **Licencia DANE:** falta la confirmación escrita antes del lanzamiento público.
+
+Qué hacer cuando una fuente falla y las tareas de cada año están en la
+[guía de mantenimiento](../docs/mantenimiento.md).

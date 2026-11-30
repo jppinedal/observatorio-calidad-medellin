@@ -461,16 +461,16 @@ Usarlo para contrastar cifras y enlazarlo, sin republicar sus tablas.
 
 ---
 
-## 5. Decisiones pendientes
+## 5. Decisiones planteadas en la fase 0
 
-| # | Decisión | Recomendación |
-|---|---|---|
-| 1 | ¿Leer F01 y F22 por los puntos públicos no documentados de Power BI? | Sí, con validación y último dato válido |
-| 2 | Servicios y camas | Descarga manual suya desde el REPS a `data/manual/`; mientras tanto, «No disponible» y camas 2022 con su fecha |
-| 3 | Mortalidad materna con n < 5 | Acumulado de 3 años (2023–2025: 11 casos) y suprimir el año suelto |
-| 4 | Licencia del DANE | Publicar solo agregados con cita y pedir confirmación escrita al DANE antes del lanzamiento |
-| 5 | Series antiguas (comuna 2022, APH 2022) | Mostrarlas con rótulo visible de antigüedad |
-| 6 | Texto del encargo cortado en «2. **Seguridad y» | Reenviar las páginas y lo que seguía |
+| # | Decisión | Recomendación | En qué quedó |
+|---|---|---|---|
+| 1 | ¿Leer F01 y F22 por los puntos públicos no documentados de Power BI? | Sí, con validación y último dato válido | F01 se lee así; el ranking (F22) no se publica |
+| 2 | Servicios y camas | Descarga manual suya desde el REPS a `data/manual/`; mientras tanto, «No disponible» y camas 2022 con su fecha | Aplicado; falta una muestra para escribir el lector |
+| 3 | Mortalidad materna con n < 5 | Acumulado de 3 años (2023–2025: 11 casos) y suprimir el año suelto | Aplicado |
+| 4 | Licencia del DANE | Publicar solo agregados con cita y pedir confirmación escrita al DANE antes del lanzamiento | Falta la autorización |
+| 5 | Series antiguas (comuna 2022, APH 2022) | Mostrarlas con rótulo visible de antigüedad | Aplicado |
+| 6 | Texto del encargo cortado en «2. **Seguridad y» | Reenviar las páginas y lo que seguía | Recibido completo |
 
 ## 6. Evidencia
 
