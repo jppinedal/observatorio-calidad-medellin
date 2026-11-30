@@ -1,14 +1,15 @@
 """Controles sobre los datos publicados en el repositorio (public/data y data/cache)."""
 
 import json
+import zipfile
 
 import polars as pl
 import pytest
 
-from etl.common import esquema
+from etl.common import directorio, esquema
 from etl.common.catalogo import Catalogo
 from etl.config import MEDELLIN, UMBRAL_SUPRESION, Rutas
-from etl.load import TAMANO_MAXIMO_JSON
+from etl.load import TAMANO_MAXIMO_JSON, ZIP_CSV
 
 RUTAS = Rutas()
 PARQUET = RUTAS.publico / "observatorio.parquet"
@@ -113,6 +114,32 @@ def test_los_json_son_validos_y_livianos(datos):
     assert filas == datos.height
 
 
+def test_el_detalle_con_nombre_es_solo_de_instituciones(datos):
+    instituciones = directorio.leer(RUTAS)["ips"]
+    directorio.INSTITUCIONES.validate(instituciones)
+    conocidos = set(instituciones["codigo_prestador"])
+    detalle = set(datos["ips_codigo_habilitacion"].drop_nulls().str.slice(0, 10))
+    assert detalle <= conocidos, sorted(detalle - conocidos)[:5]
+
+
+def test_la_capacidad_por_sede_cruza_con_el_directorio():
+    tablas = directorio.leer(RUTAS)
+    directorio.CAPACIDAD.validate(tablas["capacidad_sedes"])
+    sedes = set(tablas["ips"]["codigo_habilitacion"])
+    assert set(tablas["capacidad_sedes"]["codigo_habilitacion"]) <= sedes
+
+
+def test_la_descarga_csv_trae_todos_los_datos(datos, catalogo):
+    with zipfile.ZipFile(RUTAS.publico / ZIP_CSV) as paquete:
+        assert set(paquete.namelist()) == {
+            "LEEME.txt", "capacidad_sedes.csv", "indicadores.csv", "ips.csv", "observatorio.csv"
+        }
+        completo = pl.read_csv(paquete.read("observatorio.csv"), infer_schema=False)
+        fichas = pl.read_csv(paquete.read("indicadores.csv"), infer_schema=False)
+    assert completo.height == datos.height and completo.columns == datos.columns
+    assert fichas.height == len(catalogo.indicadores)
+
+
 def test_estan_las_comunas():
     mapa = json.loads((RUTAS.publico / "geo" / "comunas.geojson").read_text(encoding="utf-8"))
     assert len(mapa["features"]) == 21
@@ -123,4 +150,4 @@ def test_no_quedan_descargas_crudas_en_los_datos():
         r for carpeta in (RUTAS.publico, RUTAS.cache, RUTAS.pdf_csv)
         for r in carpeta.rglob("*") if r.suffix.lower() in {".zip", ".txt", ".pdf", ".xlsx", ".xls"}
     ]
-    assert sospechosos == []
+    assert sospechosos == [RUTAS.publico / ZIP_CSV]  # la única: nuestra descarga en CSV
