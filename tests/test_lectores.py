@@ -80,7 +80,8 @@ def test_dane_prefiere_la_cifra_definitiva():
 
 def _bloque(codigos, nombre, etiqueta_total, valores):
     filas = [[*codigos, nombre, "", etiqueta_total, str(sum(valores))]]
-    filas += [[*codigos, "", "", f"{d}01 Causa {d}", str(v)] for d, v in zip("0123456", valores)]
+    filas += [[*codigos, "", "", f"{d}01 Causa {d}", str(v)]
+              for d, v in zip("0123456", valores, strict=True)]
     return filas
 
 

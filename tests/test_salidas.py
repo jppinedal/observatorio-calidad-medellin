@@ -13,7 +13,10 @@ from etl.load import TAMANO_MAXIMO_JSON, ZIP_CSV
 
 RUTAS = Rutas()
 PARQUET = RUTAS.publico / "observatorio.parquet"
-pytestmark = pytest.mark.skipif(not PARQUET.exists(), reason="aún no se ha corrido el ETL")
+pytestmark = [
+    pytest.mark.datos,
+    pytest.mark.skipif(not PARQUET.exists(), reason="aún no se ha corrido el ETL"),
+]
 
 
 @pytest.fixture(scope="module")
@@ -132,7 +135,8 @@ def test_la_capacidad_por_sede_cruza_con_el_directorio():
 def test_la_descarga_csv_trae_todos_los_datos(datos, catalogo):
     with zipfile.ZipFile(RUTAS.publico / ZIP_CSV) as paquete:
         assert set(paquete.namelist()) == {
-            "LEEME.txt", "capacidad_sedes.csv", "indicadores.csv", "ips.csv", "observatorio.csv"
+            "LEEME.txt", "capacidad_sedes.csv", "diccionario.csv", "indicadores.csv", "ips.csv",
+            "observatorio.csv",
         }
         completo = pl.read_csv(paquete.read("observatorio.csv"), infer_schema=False)
         fichas = pl.read_csv(paquete.read("indicadores.csv"), infer_schema=False)
