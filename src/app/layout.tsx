@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 // Fuentes libres (OFL) servidas por el propio sitio.
 import "@fontsource-variable/lexend";
 import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/grenze-gotisch";
 import "./globals.css";
 
 import { AvisoGlobal } from "@/componentes/marco/AvisoGlobal";

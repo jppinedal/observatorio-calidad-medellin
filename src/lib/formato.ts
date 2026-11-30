@@ -36,6 +36,15 @@ export function marcaDeEje(valor: number): string {
   return texto.replace(/,?0+$/, "");
 }
 
+/**
+ * Cuántas figuras dibujar cuando cada una representa `porFigura`: las completas y la parte
+ * de la última. Solo sirve para dibujar; la cifra exacta va al lado.
+ */
+export function figuras(cantidad: number, porFigura: number): { completas: number; resto: number } {
+  const total = Math.max(0, cantidad) / porFigura;
+  return { completas: Math.floor(total), resto: total - Math.floor(total) };
+}
+
 /** Un porcentaje como «cuántos de cada 100», para dibujarlo; la cifra exacta va al lado. */
 export function deCada100(porcentaje: number): number {
   return Math.min(100, Math.max(0, Math.round(porcentaje)));

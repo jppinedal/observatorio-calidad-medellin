@@ -40,9 +40,18 @@
   --mapa-3: #bb2339;
   --mapa-4: #8b1226;
   --mapa-5: #560713;
+  /* Mortalidad: violeta de duelo y gris de piedra. */
+  --duelo: #36203f;
+  --sobre-duelo: #f4eef7;
+  --duelo-claro: #d4bde2;
+  --piedra: #d9d5de;
+  --sobre-piedra: #17131c;
 }
 
 .dark {
+  --duelo: #2b1934;
+  --piedra: #2c2932;
+  --sobre-piedra: #efebf3;
   --fondo: #09090a;
   --superficie: #151517;
   --realce: #232327;
@@ -90,6 +99,12 @@
   --color-alerta: var(--alerta);
   --font-sans: "Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-titular: "Playfair Display Variable", Georgia, "Times New Roman", serif;
+  --font-gotico: "Grenze Gotisch Variable", "Playfair Display Variable", serif;
+  --color-duelo: var(--duelo);
+  --color-sobre-duelo: var(--sobre-duelo);
+  --color-duelo-claro: var(--duelo-claro);
+  --color-piedra: var(--piedra);
+  --color-sobre-piedra: var(--sobre-piedra);
 }
 
 @layer base {
@@ -185,20 +200,83 @@
     --tenue: var(--sobre-grafito);
     --marca: var(--sobre-grafito);
   }
+  .tono-duelo {
+    background: var(--duelo);
+    color: var(--sobre-duelo);
+    --tenue: var(--duelo-claro);
+    --marca: var(--duelo-claro);
+  }
+  .tono-piedra {
+    background: var(--piedra);
+    color: var(--sobre-piedra);
+    --tenue: var(--sobre-piedra);
+    --marca: #8c1228;
+  }
+  .dark .tono-piedra {
+    --marca: #ff7184;
+  }
+  /* Luz roja del interior de una ambulancia. */
+  .tono-sirena {
+    background: radial-gradient(120% 100% at 50% 0%, #98101b 0%, #52070e 48%, #140205 100%);
+    color: #fff4f4;
+    --tenue: #f7cfd2;
+    --marca: #ffd3d6;
+  }
   .tono-tinta a,
   .tono-carmin a,
   .tono-ambar a,
-  .tono-grafito a {
+  .tono-grafito a,
+  .tono-duelo a,
+  .tono-sirena a {
     color: inherit;
   }
   .tono-tinta :focus-visible,
   .tono-carmin :focus-visible,
   .tono-ambar :focus-visible,
-  .tono-grafito :focus-visible {
+  .tono-grafito :focus-visible,
+  .tono-duelo :focus-visible,
+  .tono-sirena :focus-visible,
+  .tono-piedra :focus-visible {
     outline-color: currentColor;
   }
   .tenue {
     color: var(--tenue, var(--suave));
+  }
+
+  /* Titular gótico: solo en la infografía de mortalidad. */
+  .gotico {
+    font-family: var(--font-gotico);
+    font-weight: 800;
+    line-height: 0.95;
+  }
+  /* Lápida: arco arriba y base recta. */
+  .lapida {
+    border-radius: 50% 50% 0.5rem 0.5rem / 6.5rem 6.5rem 0.5rem 0.5rem;
+    box-shadow: inset 0 0 0 5px color-mix(in srgb, currentColor 14%, transparent);
+  }
+  /* Botón con forma de lápida pequeña. */
+  .losa {
+    border: 2px solid transparent;
+    border-bottom: 6px solid #0d0b10;
+    border-radius: 50% 50% 0.5rem 0.5rem / 3rem 3rem 0.5rem 0.5rem;
+    transition: transform 150ms, background-color 150ms;
+  }
+  .losa:hover {
+    transform: translateY(-3px);
+  }
+  .losa[aria-pressed="true"] {
+    background: var(--duelo);
+    border-color: var(--texto);
+    color: var(--sobre-duelo);
+    transform: translateY(-6px);
+  }
+  /* Trazo de monitor que se descubre una vez, a cualquier ancho. */
+  .pulso {
+    animation: trazar 2.8s ease-out both;
+  }
+  /* Resplandor lento de la lámpara; sin destellos. */
+  .resplandor {
+    animation: resplandor 4s ease-in-out infinite;
   }
 
   /* Botones tipo píldora para filtrar y elegir. */
@@ -266,6 +344,19 @@
     scale: 0 1;
   }
 }
+@keyframes trazar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes resplandor {
+  50% {
+    opacity: 0.65;
+  }
+}
 
 /* Gráficas */
 .grafica .recharts-cartesian-grid line {
@@ -311,6 +402,19 @@
 .mapa-comunas path.clase-3 { fill: var(--mapa-4); }
 .mapa-comunas path.clase-4 { fill: var(--mapa-5); }
 .mapa-comunas path.sin-dato { fill: var(--realce); stroke-dasharray: 4 3; }
+/* Número sobre una comuna. */
+.mapa-comunas .alfiler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #111113;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 .mapa-comunas .leaflet-tooltip {
   background: var(--superficie);
   color: var(--texto);

@@ -1,10 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { buscarSedes } from "./busqueda";
 import { expandir } from "./compacto";
-import { deCada100, fecha, marcaDeEje, numero, oracion, periodo, valorFormateado } from "./formato";
+import { deCada100, fecha, figuras, marcaDeEje, numero, oracion, periodo, valorFormateado } from "./formato";
+import { fotoOpcional } from "./foto";
 import { claseDe, cortes } from "./mapa";
 import { GRUPOS_SEGURIDAD, INDICADORES_SEDE, KPIS } from "./secciones";
 import { semaforo } from "./semaforo";
@@ -42,6 +44,13 @@ describe("formato", () => {
 
   it("convierte un porcentaje en «de cada 100» sin salirse del rango", () => {
     expect([94.4425, 96.5, 0.2, 100.4, -1].map(deCada100)).toEqual([94, 97, 0, 100, 0]);
+  });
+
+  it("reparte una cantidad en figuras completas y la parte de la última", () => {
+    expect(figuras(4901, 100).completas).toBe(49);
+    expect(figuras(4901, 100).resto).toBeCloseTo(0.01);
+    expect(figuras(72, 100)).toEqual({ completas: 0, resto: 0.72 });
+    expect(figuras(-5, 100)).toEqual({ completas: 0, resto: 0 });
   });
 
   it("escribe las marcas de los ejes sin ceros de relleno", () => {
@@ -188,6 +197,22 @@ describe("mapa", () => {
     expect(claseDe(10, limites)).toBe(4);
     expect(cortes([5, 5, 5])).toEqual([5]);
     expect(cortes([])).toEqual([]);
+  });
+});
+
+describe("fotografía opcional", () => {
+  it("solo se usa si existe y lleva su crédito", () => {
+    const publica = mkdtempSync(path.join(tmpdir(), "foto-"));
+    try {
+      expect(fotoOpcional("urgencias", publica)).toBeUndefined();
+      mkdirSync(path.join(publica, "img"));
+      writeFileSync(path.join(publica, "img", "urgencias.jpg"), "");
+      expect(fotoOpcional("urgencias", publica)).toEqual({ ruta: "/img/urgencias.jpg", credito: "" });
+      writeFileSync(path.join(publica, "img", "urgencias.txt"), "  Autora de ejemplo  ");
+      expect(fotoOpcional("urgencias", publica)?.credito).toBe("Autora de ejemplo");
+    } finally {
+      rmSync(publica, { recursive: true, force: true });
+    }
   });
 });
 
