@@ -143,7 +143,8 @@ docs/           inventario, diccionario, mantenimiento y evidencia
 - Las comparaciones usan siempre el mismo periodo. El semáforo compara Medellín con
   Colombia con una tolerancia de ±5 % (criterio propio). No se aplica a indicadores
   neutros, como las tasas sin ajuste por edad, ni a instituciones.
-- Toda cifra muestra periodo y fecha de corte. Lo ausente usa `NoDisponible`.
+- Toda cifra muestra periodo y fecha de corte. Lo ausente usa `NoDisponible` o, si son
+  varias juntas, `ListaNoDisponible`.
 - Toda gráfica tiene su tabla; las series se distinguen por color y forma. El color nunca
   es la única señal.
 - No usar `Intl` para formatear: el texto compilado y el del navegador deben coincidir.
@@ -182,13 +183,15 @@ portada negra con bloque carmín y secciones numeradas, e infografía de cifras 
   cambiarlas, validar con el guion de la habilidad `dataviz` en ambos temas.
 - Piezas en `componentes/visual/`: `Mosaico`, `BarrasComparadas`, `Cien` y `Chispa`. Las
   minigráficas parten de cero y no cruzan huecos ni quiebres de serie.
-- Inicio: portada animada (`componentes/inicio/`), la visual principal. Cuatro escenas propias
-  (monitor, corazón, cuerpo digital y toma de la tensión) se relevan con transiciones; cada una
-  muestra una cifra publicada, elegida en `lib/portada.ts`. La barra de avance marca el ritmo.
-  Tiene botón de pausa, se detiene fuera de pantalla y no se mueve si se pide «reducir
-  movimiento». Los dibujos no llevan cifras, rostros ni personas reconocibles. El índice de
-  abajo apenas señala la escena activa. Lo que se mueva solo más de cinco segundos debe poder
+- Inicio: portada animada (`componentes/inicio/`), la visual principal; el usuario pide que
+  llame la atención y se vea profesional. Arriba, titular y cuatro escenas propias (cuerpo en
+  el escáner, corazón, monitor y manómetro) sobre fondo oscuro, con una sola transición. Abajo,
+  cuatro cifras publicadas (`lib/portada.ts`) que son también el índice: la activa lleva la
+  barra que marca el relevo y señalarla muestra su escena. Tiene botón de pausa, se detiene
+  fuera de pantalla y no se mueve si se pide «reducir movimiento». Los dibujos no llevan
+  cifras ni personas reconocibles. Lo que se mueva solo más de cinco segundos debe poder
   pausarse.
+- En los indicadores del inicio hay pocos bloques de color.
 - Las páginas de tema son infografías (`componentes/infografia/`), pedidas por el usuario con
   referencias propias. Comparten `PortadaEscena`:
   - Seguridad: sala de espera, pared crema y cinta amarilla; una banca de sillas por
