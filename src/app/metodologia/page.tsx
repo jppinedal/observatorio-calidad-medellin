@@ -5,6 +5,7 @@ import { Desplegable } from "@/componentes/ui/Desplegable";
 import { FichaIndicador } from "@/componentes/ui/FichaIndicador";
 import { Indice } from "@/componentes/ui/Indice";
 import { Tabla } from "@/componentes/ui/Tabla";
+import { CREDITOS } from "@/lib/creditos";
 import { fecha, numero } from "@/lib/formato";
 import { TOLERANCIA } from "@/lib/semaforo";
 import { catalogo, diccionario, estadoFuentes, manifiesto } from "@/lib/servidor";
@@ -18,6 +19,7 @@ const SECCIONES = [
   { id: "indicadores", titulo: "Indicadores" },
   { id: "diccionario", titulo: "Diccionario de datos" },
   { id: "ausentes", titulo: "Lo que no está disponible" },
+  { id: "creditos", titulo: "Créditos" },
 ];
 
 const DESCARGAS = [
@@ -224,6 +226,26 @@ export default function Metodologia() {
             </li>
           ))}
         </ul>
+      </Seccion>
+
+      <Seccion id="creditos" titulo="Créditos">
+        <Tarjeta className="space-y-3 text-sm">
+          <p>
+            Proyecto del <strong>{CREDITOS.reto}</strong>, {CREDITOS.catedra}, {CREDITOS.universidad},{" "}
+            {CREDITOS.anio}.
+          </p>
+          <ul className="grid gap-1 sm:grid-cols-2">
+            {CREDITOS.autores.map((autor) => (
+              <li key={autor} className="font-semibold">
+                {autor}
+              </li>
+            ))}
+          </ul>
+          <p className="text-suave">
+            Se construyó con la ayuda de Claude (Anthropic); el README explica cómo se usó. Los datos
+            son de las entidades citadas en «Fuentes».
+          </p>
+        </Tarjeta>
       </Seccion>
     </>
   );

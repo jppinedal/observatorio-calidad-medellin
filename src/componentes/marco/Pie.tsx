@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LINEA_DE_CREDITOS } from "@/lib/creditos";
 import { fecha } from "@/lib/formato";
 import { catalogo, estadoFuentes } from "@/lib/servidor";
 
@@ -25,6 +26,7 @@ export function Pie() {
             Sitio ciudadano e independiente, hecho solo con datos abiertos oficiales. No representa a
             ninguna entidad.
           </p>
+          <p>Trabajo académico: {LINEA_DE_CREDITOS}.</p>
           {actualizado && <p>Última actualización de los datos: {fecha(actualizado)}.</p>}
           {[...new Set(citas)].map((cita) => (
             <p key={cita}>{cita}</p>
