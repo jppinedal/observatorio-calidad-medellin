@@ -92,6 +92,16 @@ def test_las_reglas_con_numeros_coinciden_con_el_codigo(readme):
     assert f"con menos de {MIN_AFILIADOS_TASA:,}".replace(",", ".") in texto
 
 
+def test_el_readme_acredita_a_los_autores_del_sitio(readme):
+    codigo = leer(RAIZ / "src" / "lib" / "creditos.ts")
+    autores = re.findall(r'^\s+"([^"]+)",$', codigo.split("autores:")[1].split("]")[0], re.M)
+    assert len(autores) >= 4
+    seccion = " ".join(readme.split("## Créditos")[1].split("\n## ")[0].split())
+    assert all(autor in seccion for autor in autores)
+    for campo in ("reto", "catedra", "universidad"):
+        assert re.search(rf'{campo}: "([^"]+)"', codigo).group(1) in seccion
+
+
 def test_la_licencia_del_codigo_es_la_declarada(readme):
     assert leer(RAIZ / "LICENSE").startswith("MIT License")
     assert json.loads(leer(RAIZ / "package.json"))["license"] == "MIT"

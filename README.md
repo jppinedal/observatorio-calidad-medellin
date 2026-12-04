@@ -1,5 +1,8 @@
 # Observatorio ciudadano de calidad de la atención hospitalaria, Medellín
 
+Proyecto del **Reto Datos Abiertos con IA** · Cátedra TI · Universidad Nacional de Colombia,
+Sede Medellín · 2026.
+
 Sitio estático y gratuito con indicadores de calidad de la atención hospitalaria en Medellín,
 comparados con Antioquia y Colombia, hecho solo con datos abiertos oficiales. Muestra siempre
 la fecha de corte. No inventa ni estima cifras: lo que no existe se dice, con la fuente
@@ -514,6 +517,21 @@ verificó está en los [pendientes](#pendientes-y-límites-conocidos).
 - La accesibilidad se revisó con axe, no con lectores de pantalla, y la vista en celular se
   revisó con ventanas de ese tamaño, no en teléfonos físicos.
 - El acceso a SISPRO usa un servicio de Power BI sin documentar, que puede cambiar sin aviso.
+
+## Créditos
+
+Proyecto del **Reto Datos Abiertos con IA**, Cátedra TI, Universidad Nacional de Colombia,
+Sede Medellín, 2026.
+
+| Autor | Correo |
+|---|---|
+| Andres Felipe Arismendi Alzate | aarismendi@unal.edu.co |
+| Jeferson Orley Restrepo Bedoya | Jorestrepob@unal.edu.co |
+| Jose Luis Rueda Mayorga | Joruedam@unal.edu.co |
+| Juan Pablo Pineda Lopera | jppinedal@unal.edu.co |
+
+Se construyó con la ayuda de Claude (Anthropic); ver [Cómo usamos la IA](#cómo-usamos-la-ia).
+Los datos son de las entidades citadas en [Fuentes y licencias](#fuentes-y-licencias).
 
 ## Licencia
 
