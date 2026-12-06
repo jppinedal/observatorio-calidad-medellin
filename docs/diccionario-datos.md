@@ -1355,7 +1355,7 @@ Afiliados contributivos y subsidiados registrados en la BDUA por municipio de af
 - **Privacidad:** Se oculta un conteo entre 1 y 4.
 - **Territorios:** Colombia, Antioquia, Medellín.
 - **Desglose:** EPS; el total es la fila con `eps` vacío.
-- **Serie:** 2026-11 (último corte 2026-11-28).
+- **Serie:** 2026-11 a 2026-12 (último corte 2026-12-06).
 - **Fuente:** `adres_bdua`. [Fuente (sin ficha técnica oficial)](https://www.datos.gov.co/d/tq4m-hmg2)
 
 ## No disponible como dato abierto

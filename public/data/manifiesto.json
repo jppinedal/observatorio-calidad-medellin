@@ -1,10 +1,10 @@
 {
  "indicadores": {
   "afiliados_bdua": {
-   "filas": 109,
-   "fecha_corte_max": "2026-11-28",
+   "filas": 225,
+   "fecha_corte_max": "2026-12-06",
    "fecha_corte_min": "2026-11-28",
-   "suprimidas": 6,
+   "suprimidas": 19,
    "con_detalle_ips": false
   },
   "ambulancias": {
@@ -428,13 +428,13 @@
    "con_detalle_ips": true
   }
  },
- "fecha_corte_afiliados_para_tasas": "2026-11-28",
+ "fecha_corte_afiliados_para_tasas": "2026-12-06",
  "archivos": {
-  "descargas/observatorio-csv.zip": 502638,
+  "descargas/observatorio-csv.zip": 503793,
   "diccionario.json": 40494,
   "directorio/capacidad_sedes.json": 64941,
   "directorio/ips.json": 183965,
-  "estado.json": 4108,
+  "estado.json": 4179,
   "geo/comunas.geojson": 84788,
   "indicadores.json": 75896,
   "ips/res256_p13_cesarea.json": 18528,
@@ -460,11 +460,11 @@
   "ips/res256_p35_cita_ginecologia.json": 37387,
   "ips/res256_p36_cita_obstetricia.json": 14662,
   "ips/res256_p37_cita_cirugia_general.json": 23113,
-  "observatorio.parquet": 238929,
-  "series/contexto.json": 26883,
+  "observatorio.parquet": 239521,
+  "series/contexto.json": 49055,
   "series/mortalidad.json": 143712,
   "series/oferta.json": 32535,
-  "series/percepcion_experiencia.json": 309066,
+  "series/percepcion_experiencia.json": 309067,
   "series/seguridad_efectividad.json": 146376,
   "series/urgencias_traslados.json": 57175
  }
